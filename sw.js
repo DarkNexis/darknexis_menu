@@ -1,5 +1,5 @@
 /* Кулинарная книга: офлайн-кэш */
-const CACHE = 'ration-v46';
+const CACHE = 'ration-v47';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
   './styles.css', './recipes.js', './config.js', './app.js',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -13,7 +13,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks =>
-    Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+    Promise.all(ks.filter(k => k.startsWith('ration-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 /* сеть с таймаутом: не дождались ответа за 3.5 с - открываем из кэша.
    cache: 'no-cache' заставляет браузер сверять файл с сервером (If-Modified-Since),
@@ -28,17 +28,20 @@ function netFirst(request){
       caches.open(CACHE).then(c => c.put(request, cl));
       return resp;
     }
-    return caches.match(request, {ignoreSearch: true}).then(hit => hit || caches.match('./index.html'));
+    return caches.open(CACHE).then(async c => (await c.match(request, {ignoreSearch:true})) || (request.mode === 'navigate' ? await c.match('./index.html') : null) || new Response('Offline', {status:503}));
   });
 }
 self.addEventListener('fetch', e => {
   if(e.request.method !== 'GET') return;
-  const path = new URL(e.request.url).pathname;
+  const url = new URL(e.request.url);
+  if(url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
+  const path = url.pathname;
   const isNetFirst = e.request.mode === 'navigate' || NET_FIRST.some(f => path.endsWith('/' + f));
   if(isNetFirst){ e.respondWith(netFirst(e.request)); return; }
   // иконки и manifest: сначала кэш
   e.respondWith(
-    caches.match(e.request, {ignoreSearch: true}).then(hit => hit || fetch(e.request).then(resp => {
+    caches.open(CACHE).then(c => c.match(e.request, {ignoreSearch:true})).then(hit => hit || fetch(e.request).then(resp => {
+      if(!resp.ok) return resp;
       const cl = resp.clone();
       caches.open(CACHE).then(c => c.put(e.request, cl));
       return resp;

@@ -84,12 +84,14 @@ const LS_KEY = 'cookbook-artem-v3';
 function defaultState(){
   return {
     fav:{}, cooked:{}, stock:{}, menu:{}, shopCustom:[], shopExtra:[], shopDone:{}, openDays:{}, shopHide:{}, skipStock:true, stockFilter:'all', customStock:[], cookLog:[],
-    settings:{availSort:false, name:'', theme:'light'},
+    settings:{availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[]},
     recipes:null, customBooks:[], deletedNums:[], targets:null, seedVersion:null
   };
 }
 function migrateState(d){
-  d.settings = Object.assign({availSort:false, name:'', theme:'light'}, d.settings || {});
+  d.settings = Object.assign({availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[]}, d.settings || {});
+  if(!['mixed','classic','smooth'].includes(d.settings.breakfastMode)) d.settings.breakfastMode = 'mixed';
+  if(!Array.isArray(d.settings.sharedDays)) d.settings.sharedDays = [];
   if(d.settings.theme !== 'dark') d.settings.theme = 'light';
   if(!Array.isArray(d.customBooks)) d.customBooks = [];
   if(!Array.isArray(d.deletedNums)) d.deletedNums = [];
@@ -119,9 +121,17 @@ function migrateState(d){
   return d;
 }
 /* сложить две записи одного блюда: у растёт количество порций (у своих блюд - штук) */
+function ownPortions(dish){
+  const total = dish.p || 1;
+  return typeof dish.own === 'number' && Number.isFinite(dish.own) ? Math.max(0, Math.min(total, dish.own)) : total;
+}
 function stackDishes(target, extra){
   if(target.t === 'c') target.qty = Math.min(20, (target.qty||1) + (extra.qty||1));
-  else target.p = Math.min(8, Math.round(((target.p||1) + (extra.p||1)) * 2) / 2);
+  else {
+    const personal = ownPortions(target) + ownPortions(extra);
+    target.p = Math.min(8, Math.round(((target.p||1) + (extra.p||1)) * 2) / 2);
+    target.own = Math.min(target.p, personal);
+  }
   return target;
 }
 /* подтянуть обновления сборника: новые карточки добавляем, неизменённые -
@@ -200,7 +210,7 @@ function renderBrand(){
 }
 
 /* ---------- фильтры (не сохраняются) ---------- */
-const F = {book:'all', tags:new Set(), time:'any', q:'', fav:false, sort:'def'};
+const F = {book:'all', tags:new Set(), time:'any', q:'', fav:false, sort:'def', quick:''};
 
 /* ---------- навигация ---------- */
 function currentView(){
@@ -242,32 +252,39 @@ function kbjuLine(k, perPortion){
 
 /* ---------- наличие по запасам ---------- */
 function availInfo(r){
-  let mapped = 0; const out = [], low = [];
-  const customSet = new Set(S.customStock || []);
+  const out=[], low=[], unknown=[], seen=new Set(), customSet=new Set(S.customStock || []);
+  let mapped=0;
   for(const ing of r.ingredients){
-    const prod = DATA.ing2stock[ing.n] || (customSet.has(ing.n) ? ing.n : null);
-    if(!prod) continue;
-    const st = S.stock[prod];
-    if(!st) continue;
-    mapped++;
-    if(st === 'out') out.push(ing.n);
-    else if(st === 'low') low.push(ing.n);
+    if(DATA.noBuy.includes(ing.n)) continue;
+    const prod=DATA.ing2stock[ing.n] || (customSet.has(ing.n) ? ing.n : null);
+    const key=prod || ing.n;
+    if(seen.has(key)) continue;
+    seen.add(key);
+    const st=prod ? S.stock[prod] : null;
+    if(st==='ok') mapped++;
+    else if(st==='out'){mapped++;out.push(ing.n);}
+    else if(st==='low'){mapped++;low.push(ing.n);}
+    else unknown.push(ing.n);
   }
-  return {mapped, out, low, missing: out.length + low.length};
+  return {mapped,out,low,unknown,missing:out.length+low.length+unknown.length};
 }
 function availHTML(r){
-  const av = availInfo(r);
-  if(!av.mapped) return '';
+  const av=availInfo(r);
   let cls, txt;
-  if(!av.missing){ cls = 'ok'; txt = 'всё в наличии'; }
-  else if(av.out.length){ cls = 'bad'; txt = 'нет' + NBSP + av.missing + ' поз.'; }
-  else { cls = 'part'; txt = 'мало' + NBSP + av.missing + ' поз.'; }
-  return '<span class="avail '+cls+'"><span class="dot"></span>'+txt+'</span>';
+  if(!av.missing){cls='ok';txt='всё в наличии';}
+  else if(av.out.length){cls='bad';txt='нет '+av.out.length+' поз.';}
+  else if(av.low.length){cls='part';txt='мало '+av.low.length+' поз.';}
+  else {cls='part';txt='не проверено '+av.unknown.length+' поз.';}
+  if(av.unknown.length && (av.out.length || av.low.length)) txt+=' · неизвестно '+av.unknown.length;
+  return '<span class="avail '+cls+'"><span class="dot"></span>'+esc(txt)+'</span>';
 }
 
 /* ---------- РЕЦЕПТЫ ---------- */
 function filtered(){
   let list = RECIPES.filter(r => {
+    if(F.quick==='stock' && availInfo(r).missing!==0) return false;
+    if(F.quick==='almost' && availInfo(r).missing>2) return false;
+    if(F.quick==='couple' && r.portionsBase!==2) return false;
     if(F.fav && !S.fav[r.num]) return false;
     if(F.book !== 'all' && r.book !== F.book) return false;
     if(F.time !== 'any' && r.timeTotal > +F.time) return false;
@@ -282,6 +299,10 @@ function filtered(){
   switch(F.sort){
     case 'time': list.sort((a,b) => (a.timeTotal||0) - (b.timeTotal||0)); break;
     case 'kcal': list.sort((a,b) => (a.kbju.k||0) - (b.kbju.k||0)); break;
+    case 'recent': {
+      const last={}; (S.cookLog||[]).forEach((x,i)=>{last[x.n]=i+1;});
+      list=list.filter(r=>last[r.num]).sort((a,b)=>last[b.num]-last[a.num]); break;
+    }
     case 'cooked': list.sort((a,b) => (S.cooked[b.num]||0) - (S.cooked[a.num]||0)); break;
     case 'name': list.sort((a,b) => a.title.localeCompare(b.title, 'ru')); break;
   }
@@ -341,6 +362,8 @@ function shortPortions(p){
 }
 function renderRecipes(){
   renderBookChips(); renderTagChips();
+  const quick=$('#quickPresets');
+  if(quick) quick.innerHTML=[['','Все'],['breakfast','Быстрый завтрак'],['couple','На двоих'],['stock','Всё дома'],['almost','До 2 позиций проверить'],['fast','До 15 мин'],['cold','Без плиты'],['batch','На несколько дней']].map(([id,label])=>'<button class="tchip'+(F.quick===id?' active':'')+'" data-action="quick-preset" data-v="'+id+'">'+label+'</button>').join('');
   $('#timeFilter').value = F.time;
   $('#sortSel').value = F.sort;
   $('#availSort').checked = !!S.settings.availSort;
@@ -806,6 +829,7 @@ function openSlotChooser(num, portP, preset){
       '<div class="sect-h">Приём пищи</div><div class="slots" style="grid-template-columns:1fr 1fr">' +
         SLOT_IDS.map((s,i) => '<button class="btn btn-ghost slot-pick" data-action="pick-slot" data-slot="'+s+'" style="justify-content:center">'+SLOT_NAMES[i]+'</button>').join('') +
       '</div>' +
+      '<label class="ed-l">Моя порция (остальное для другого человека)</label><input id="pickOwn" class="inp" type="number" min="0" max="'+(portP||1)+'" step="0.5" value="'+(portP||1)+'">'+
       '<div class="set-hint">Если блюдо уже стоит в выбранном приёме пищи - добавление увеличит количество порций, дубликат не появится.</div>' +
     '</div>' +
     '<div class="panel-foot"><button class="btn btn-primary" data-action="pick-confirm" data-num="'+num+'" data-p="'+(portP||'')+'" style="margin-left:auto">Добавить</button><span id="pickChoice" class="kbju-line" style="color:var(--muted)"></span></div></div>', {center:true});
@@ -856,7 +880,7 @@ function dayTotals(d){
         continue;
       }
       const r = REC_BY_NUM[dish.n]; if(!r) continue;
-      const p = dish.p || 1;
+      const p = ownPortions(dish);
       t.k += r.kbju.k * p; t.p += r.kbju.p * p; t.f += r.kbju.f * p; t.c += r.kbju.c * p;
     }
   }
@@ -885,7 +909,7 @@ function dishHTML(dish, i, d, sl){
     return '<div class="dish"><div class="dish-top"><span class="num gone">'+esc(dish.n)+'</span><span class="nm">рецепт удалён</span>' +
       '<button class="del" data-action="dish-del" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">'+I('x',12)+'</button></div></div>';
   }
-  const kc = Math.round(r.kbju.k * (dish.p||1));
+  const kc = Math.round(r.kbju.k * ownPortions(dish));
   return '<div class="dish">' +
     '<div class="dish-top"><button class="num" data-action="open" data-num="'+r.num+'" title="Открыть карточку рецепта">'+r.num+'</button>' + dishBuyBadge(r) + '<span class="nm" title="'+esc(r.title)+'">'+esc(r.title)+'</span>' +
     '<button class="x2btn" data-action="dish-x2" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'" title="Поставить то же блюдо на следующий день">х2</button>' +
@@ -894,13 +918,14 @@ function dishHTML(dish, i, d, sl){
     '<div class="dish-bot"><span class="kc">'+fmtN(r.kbju.k)+NBSP+'ккал/порция'+(r.kbju.note?DOT+esc(r.kbju.note):'')+'</span>' +
     '<span class="stepper"><button data-action="dish-dec" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">'+I('minus',11)+'</button><span class="pv">'+(dish.p||1)+'</span><button data-action="dish-inc" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">'+I('plus',11)+'</button></span>' +
     '<span class="kc"><b style="color:var(--ink2)">'+fmtN(kc)+'</b>'+NBSP+'ккал</span></div>' +
+    '<div class="dish-bot"><span class="kc">Готовлю: '+(dish.p||1)+' · Мне: '+ownPortions(dish)+'</span><button class="btn-linklike" data-action="dish-own" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">Изменить мою порцию</button></div>' +
   '</div>';
 }
 function dishBuyBadge(r){
   const av = availInfo(r);
-  if(!av.mapped || !av.missing) return '';
-  const names = av.out.concat(av.low).join(', ');
-  return '<button class="buybadge" data-action="dish-buy" data-num="'+r.num+'" title="Нет или мало в запасах: ' + esc(names) + '. Нажми - добавлю список продуктов в покупки">докупи' + NBSP + av.missing + '</button>';
+  if(!av.missing) return '';
+  const names = av.out.concat(av.low, av.unknown).join(', ');
+  return '<button class="buybadge" data-action="dish-buy" data-num="'+r.num+'" title="Нет, мало или неизвестно в запасах: ' + esc(names) + '. Нажми - добавлю список продуктов в покупки">проверь' + NBSP + av.missing + '</button>';
 }
 function renderMenu(){
   const TT = targets();
@@ -950,21 +975,24 @@ function openCollectModal(){
   openModal('<div class="panel small">' +
     '<div class="panel-head"><div class="htxt"><div class="panel-title">Собрать меню на неделю</div><div class="panel-sub">Автоплан по книгам - сейчас пустых приёмов пищи: ' + empties + '</div></div><button class="close-x" data-action="close">'+I('x',17)+'</button></div>' +
     '<div class="panel-body" style="padding:14px 20px">' +
-      '<div class="set-hint" style="margin:0 0 8px">Завтраки: смузи и ночная овсянка в будни, горячее в выходные. Обеды: пакетная готовка - блюдо держится два дня подряд. Ужины: основные блюда, в субботу стейки из книги М с гарниром. Перекусы: творожный блок и десерты.</div>' +
+      '<label class="ed-l">Тип завтраков</label><select class="inp" id="breakfastMode">'+[['mixed','Смешанный вариант'],['classic','Обычные быстрые завтраки'],['smooth','Смузи и ночная овсянка']].map(([v,t])=>'<option value="'+v+'"'+(S.settings.breakfastMode===v?' selected':'')+'>'+t+'</option>').join('')+'</select>'+
+      '<div class="sect-h" style="margin-top:12px">Завтракаем вдвоём</div><div style="display:flex;flex-wrap:wrap;gap:8px">'+DAY_IDS.map((d,i)=>'<label><input type="checkbox" class="sharedDay" value="'+d+'"'+(S.settings.sharedDays.includes(d)?' checked':'')+'> '+DAY_NAMES[i]+'</label>').join('')+'</div>'+
+      '<div class="set-hint" style="margin:8px 0">Для выбранных дней покупки на 2 порции, личное КБЖУ на 1. Обеды: пакетная готовка, ужины: основные блюда, в субботу мясо с гарниром, перекусы: творог и десерты.</div>'+
       '<div class="set-hint" style="margin:0">«Заполнить пустое» не трогает собранные приёмы пищи. «Пересобрать всё» строит неделю заново - типы дней сохраняются.</div>' +
     '</div>' +
     '<div class="panel-foot"><button class="btn btn-ghost" data-action="collect-fill">Заполнить пустое</button><button class="btn btn-primary" data-action="collect-rebuild" style="margin-left:auto">Пересобрать всё</button></div></div>', {center:true});
 }
 function menuPools(){
-  return {
-    bWeek: ['З-01','З-02','З-05','З-10','З-11','З-12'],
-    bWknd: ['З-03','З-04','З-06','З-07','З-09','З-13'],
-    l: ['П-01','П-02','П-03','П-04','П-05','П-06','П-07','П-08'],
-    d: ['О-01','О-02','О-03','О-04','О-05','О-06','О-07','О-08','О-09','О-10','О-11','О-12','О-13','О-14','О-15'],
-    meat: ['М-01','М-02','М-03','М-04','М-05'],
-    garn: ['Г-02','Г-05','Г-06','Г-07','Г-08','Г-09','Г-10','Г-11'],
-    x: ['З-08','Д-02','Д-03','Д-04','Д-05','Д-06','Д-07','Д-08','Д-09','Д-10','Д-11']
-  };
+  const ids=(book,test=()=>true)=>RECIPES.filter(r=>r.book===book && test(r)).map(r=>r.num);
+  const classic=ids('zav',r=>r.tags.includes('быстрый завтрак'));
+  const smooth=ids('zav',r=>r.tags.includes('напиток') || r.num==='З-05');
+  const mode=S.settings.breakfastMode || 'mixed';
+  const fallback=ids('zav');
+  const week=mode==='classic'?classic:mode==='smooth'?smooth:[...classic,...smooth];
+  const weekend=mode==='smooth'?smooth:mode==='classic'?classic:ids('zav',r=>!smooth.includes(r.num));
+  return {bWeek:week.length?week:fallback,bWknd:weekend.length?weekend:fallback,
+    l:ids('paket'),d:ids('osn'),meat:ids('myaso'),garn:ids('garn',r=>!r.tags.includes('для гостей')),
+    x:[...ids('zav',r=>r.num==='З-08'),...ids('des')]};
 }
 function shuffled(arr){
   const a = arr.slice();
@@ -974,6 +1002,10 @@ function shuffled(arr){
 function pickFresh(pool, used){
   const fresh = shuffled(pool).filter(n => !used.has(n));
   return fresh.length ? fresh[0] : shuffled(pool)[0];
+}
+function saveCollectOptions(){
+  const sel=$('#breakfastMode');
+  if(sel){S.settings.breakfastMode=sel.value;S.settings.sharedDays=$('.sharedDay:checked').map(x=>x.value);}
 }
 function autoMenu(mode){
   const P = menuPools();
@@ -989,12 +1021,15 @@ function autoMenu(mode){
       if(!REC_BY_NUM[n]) return;
       if(mode !== 'all' && (ds.slots[sl]||[]).length) return;
       if(mode === 'fill' && used[sl].has(n)) n = pickFresh(pool, used[sl]);
+      if(!REC_BY_NUM[n]) return;
       used[sl].add(n);
-      ds.slots[sl] = [{t:'r', n:n, p:1}];
+      const shared=sl==='b' && S.settings.sharedDays.includes(d);
+      ds.slots[sl] = [{t:'r', n:n, p:shared?2:1, own:1}];
     };
-    place('b', P.bWeek, di < 5 ? pickFresh(P.bWeek, used.b) : eb[(di - 5) % eb.length]);
+    const bp=di<5?P.bWeek:P.bWknd;
+    place('b', bp, pickFresh(bp, used.b));
     place('l', P.l, lp[Math.floor(di / 2) % lp.length]);
-    if(d === 'sat' && (mode === 'all' || !(ds.slots.d || []).length)){
+    if(d === 'sat' && P.meat.length && P.garn.length && (mode === 'all' || !(ds.slots.d || []).length)){
       const m = pickFresh(P.meat, used.d); used.d.add(m);
       const g = pickFresh(P.garn, used.d); used.d.add(g);
       ds.slots.d = [{t:'r', n:m, p:1}, {t:'r', n:g, p:1}];
@@ -1527,7 +1562,7 @@ function menuReport(){
             return;
           }
           const r = REC_BY_NUM[dish.n]; if(!r) return;
-          lines.push('  ' + SLOT_NAMES[si] + ': ' + r.num + ' ' + r.title + ' x' + (dish.p||1) + ' (' + fmtN(r.kbju.k * (dish.p||1)) + ' ккал)');
+          lines.push('  ' + SLOT_NAMES[si] + ': ' + r.num + ' ' + r.title + ' x' + (dish.p||1) + ' (мне ' + ownPortions(dish) + ', ' + fmtN(r.kbju.k * ownPortions(dish)) + ' ккал)');
         });
       });
     }
@@ -1665,6 +1700,15 @@ document.addEventListener('click', e => {
       renderTagChips();
       renderRecipes();
       break;
+    }
+    case 'quick-preset': {
+      F.quick=el.dataset.v; F.book='all'; F.tags.clear(); F.time='any'; F.fav=false; F.q=''; F.sort='def';
+      $('#searchInput').value='';
+      if(F.quick==='breakfast'){F.book='zav';F.tags.add('быстрый завтрак');}
+      if(F.quick==='fast') F.time='15';
+      if(F.quick==='cold') F.tags.add('без плиты');
+      if(F.quick==='batch') F.book='paket';
+      renderRecipes(); break;
     }
     case 'random': {
       const l = filtered();
@@ -1839,7 +1883,9 @@ document.addEventListener('click', e => {
       const sl = window.__pickSlot;
       const day = window.__pickDay;
       const wasThere = (dayState(day).slots[sl]||[]).some(x => x && x.t === 'r' && x.n === n);
-      const twin = addDishToSlot(day, sl, {t:'r', n: n, p: pp});
+      const own = $('#pickOwn');
+      const personal = own ? Math.max(0, Math.min(pp, Number(own.value))) : pp;
+      const twin = addDishToSlot(day, sl, {t:'r', n: n, p: pp, own: Number.isFinite(personal) ? personal : pp});
       save(); renderNav();
       closeModal();
       refreshModalFav(n);
@@ -1917,6 +1963,16 @@ document.addEventListener('click', e => {
         : ('Скопировано на ' + DAY_NAMES[di + 1] + ' - готовь двойную порцию'));
       break;
     }
+    case 'dish-own': {
+      e.stopPropagation();
+      const dish=dayState(el.dataset.day).slots[el.dataset.slot][+el.dataset.i];
+      if(!dish || dish.t!=='r') break;
+      const v=prompt('Сколько порций из '+(dish.p||1)+' съешь ты? (0- '+(dish.p||1)+')',String(ownPortions(dish)));
+      if(v===null || !v.trim()) break;
+      const n=Number(v.replace(',','.'));
+      if(!Number.isFinite(n)||n<0||n>(dish.p||1)){toast('Укажи число от 0 до числа приготовленных порций');break;}
+      dish.own=n; save(); renderMenu(); break;
+    }
     case 'dish-dec': case 'dish-inc': case 'dish-del': {
       e.stopPropagation();
       const d = el.dataset.day, sl = el.dataset.slot, i = +el.dataset.i;
@@ -1928,18 +1984,21 @@ document.addEventListener('click', e => {
         let q = (dish.qty || 1) + (a === 'dish-inc' ? 0.5 : -0.5);
         dish.qty = Math.max(0.5, Math.min(20, q));
       } else {
-        let p = (dish.p || 1) + (a === 'dish-inc' ? 0.5 : -0.5);
+        const previous=dish.p||1, personal=ownPortions(dish);
+        let p = previous + (a === 'dish-inc' ? 0.5 : -0.5);
         dish.p = Math.max(0.5, Math.min(8, Math.round(p * 2) / 2));
+        if(dish.own !== undefined && personal!==previous) dish.own=Math.min(personal,dish.p);
+        else if(dish.own!==undefined) dish.own=dish.p;
       }
       save(); renderMenu(); renderNav();
       break;
     }
     case 'copy-menu': copyText(menuReport(), 'Меню скопировано'); break;
     case 'collect-menu': openCollectModal(); break;
-    case 'collect-fill': closeAllModals(); autoMenu('fill'); break;
+    case 'collect-fill': saveCollectOptions(); closeAllModals(); autoMenu('fill'); break;
     case 'collect-rebuild': {
-      closeAllModals();
       if(!confirm('Пересобрать всё меню? Текущие блюда на неделе будут заменены.')) break;
+      saveCollectOptions(); closeAllModals();
       const types0 = {};
       DAY_IDS.forEach(d => { types0[d] = dayState(d).type; });
       S.menu = {};

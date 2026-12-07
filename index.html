@@ -25,7 +25,7 @@
       <div class="brand-mark serif">К</div>
       <div>
         <div class="brand-name">Кулинарная книга</div>
-        <div class="brand-sub" id="brandSub">Мой рацион&nbsp;·&nbsp;издание 4.3</div>
+        <div class="brand-sub" id="brandSub">Мой рацион&nbsp;·&nbsp;издание 4.9</div>
       </div>
     </div>
     <nav class="nav-desktop" id="navDesktop"></nav>
@@ -44,6 +44,7 @@
 <main>
   <section class="view" id="view-recipes">
     <div class="bookchips" id="bookChips"></div>
+    <div id="quickPresets" aria-label="Быстрые сценарии" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px"></div>
     <div class="toolrow">
       <button class="tchip tags-toggle" data-action="toggle-tags">Фильтры по тегам</button>
       <div class="tagchips" id="tagChips"></div>
@@ -59,6 +60,7 @@
           <option value="time">Сначала быстрые</option>
           <option value="kcal">Сначала легче</option>
           <option value="cooked">Чаще готовил</option>
+          <option value="recent">Недавно готовил</option>
           <option value="name">По алфавиту</option>
         </select>
         <label class="sortlbl"><input type="checkbox" id="availSort"> сперва те, на что хватает запасов</label>
