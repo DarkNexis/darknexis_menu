@@ -74,7 +74,29 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.0';
+const APP_VERSION = '5.1';
+const RECIPE_PHOTOS = Object.freeze({
+  "З-19": {
+    "file": "images/recipes/zav-19.webp",
+    "rev": "b12dcf2376",
+    "signature": "40493b62"
+  },
+  "З-21": {
+    "file": "images/recipes/zav-21.webp",
+    "rev": "0a7bc6b799",
+    "signature": "1347360c"
+  },
+  "З-29": {
+    "file": "images/recipes/zav-29.webp",
+    "rev": "e246f242f1",
+    "signature": "e3de37d2"
+  },
+  "О-20": {
+    "file": "images/recipes/osn-20.webp",
+    "rev": "03b9520ad7",
+    "signature": "3557fd49"
+  }
+});
 const DAY_IDS = DATA.days.map(d => d[0]);
 const DAY_NAMES = DATA.days.map(d => d[1]);
 const SLOT_IDS = DATA.slots.map(s => s[0]);
@@ -85,16 +107,17 @@ const LS_KEY = 'cookbook-artem-v3';
 function defaultState(){
   return {
     fav:{}, cooked:{}, stock:{}, menu:{}, shopCustom:[], shopExtra:[], shopDone:{}, openDays:{}, shopHide:{}, skipStock:true, stockFilter:'all', customStock:[], cookLog:[],
-    settings:{availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[]},
+    settings:{availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[], photoMode:'both'},
     recipes:null, customBooks:[], deletedNums:[], targets:null, seedVersion:null, cooking:emptyCooking()
   };
 }
 function migrateState(d){
   d.cooking=normalizeCooking(d.cooking);
-  d.settings = Object.assign({availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[]}, d.settings || {});
+  d.settings = Object.assign({availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[], photoMode:'both'}, d.settings || {});
   if(!['mixed','classic','smooth'].includes(d.settings.breakfastMode)) d.settings.breakfastMode = 'mixed';
   if(!Array.isArray(d.settings.sharedDays)) d.settings.sharedDays = [];
   if(d.settings.theme !== 'dark') d.settings.theme = 'light';
+  if(!['both','detail','off'].includes(d.settings.photoMode)) d.settings.photoMode='both';
   if(!Array.isArray(d.customBooks)) d.customBooks = [];
   if(!Array.isArray(d.deletedNums)) d.deletedNums = [];
   if(!d.shopHide || typeof d.shopHide !== 'object' || Array.isArray(d.shopHide)) d.shopHide = {};
@@ -347,10 +370,34 @@ function renderTagChips(){
     '<button class="tchip'+(F.tags.has(t)?' active':'')+'" data-action="tag" data-tag="'+esc(t)+'">'+esc(t)+'</button>').join('');
   $('#tagChips').classList.add('open');
 }
+
+function recipePhotoSignature(r){
+  const s=JSON.stringify([r.title,r.ingredients.map(i=>[i.n,i.a]),r.steps]);
+  let h=2166136261;
+  for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;
+  return h.toString(16).padStart(8,'0');
+}
+function recipePhoto(r,place){
+  const mode=S.settings.photoMode;
+  if(mode==='off'||(place==='thumb'&&mode!=='both'))return '';
+  const info=Object.prototype.hasOwnProperty.call(RECIPE_PHOTOS,r.num)?RECIPE_PHOTOS[r.num]:null;
+  if(!info||!Array.isArray(r.ingredients)||!Array.isArray(r.steps)||recipePhotoSignature(r)!==info.signature)return '';
+  const img='<img class="recipe-photo-img" src="'+esc(info.file+'?v='+info.rev)+'" width="480" height="480" loading="lazy" decoding="async" alt="Иллюстрация подачи: '+esc(r.title)+'">';
+  if(place==='thumb')return '<span class="recipe-photo recipe-thumb">'+img+'</span>';
+  return '<figure class="recipe-photo recipe-detail-photo">'+img+'<figcaption>Иллюстрация подачи · сгенерировано</figcaption></figure>';
+}
+document.addEventListener('error',e=>{
+  const img=e.target;
+  if(img&&img.classList&&img.classList.contains('recipe-photo-img')){
+    const wrap=img.closest('.recipe-photo');
+    if(wrap){const card=wrap.closest('.card-photo-row');wrap.remove();if(card)card.classList.remove('has-photo');}
+  }
+},true);
 function cardHTML(r){
   const b = BOOK[r.book] || {color:'var(--terra)', bg:'var(--terra-soft)'};
   const fav = !!S.fav[r.num];
   const cooked = S.cooked[r.num] || 0;
+  const photo=recipePhoto(r,'thumb');
   const tags = r.tags.slice(0,3).map(t => '<span class="minitag">'+esc(t)+'</span>').join('') + (r.tags.length>3 ? '<span class="minitag">+'+(r.tags.length-3)+'</span>' : '');
   return '<article class="card" style="--book-color:'+b.color+'" data-action="open" data-num="'+r.num+'">' +
     '<div class="card-in">' +
@@ -359,8 +406,10 @@ function cardHTML(r){
         '<span class="card-num">'+r.num+'</span><span class="spacer"></span>' +
         '<button class="favbtn'+(fav?' on':'')+'" data-action="fav" data-num="'+r.num+'" aria-label="В избранное">'+I('heart',16)+'</button>' +
       '</div>' +
-      '<h3 class="card-title">'+esc(r.title)+'</h3>' +
-      '<p class="card-intro">'+esc(r.intro)+'</p>' +
+      '<div class="card-photo-row'+(photo?' has-photo':'')+'">'+photo+'<div class="card-photo-text">'+
+        '<h3 class="card-title">'+esc(r.title)+'</h3>' +
+        '<p class="card-intro">'+esc(r.intro)+'</p>' +
+      '</div></div>' +
       '<div class="meta">' +
         '<span>'+I('clock',13)+r.timeTotal+NBSP+'мин</span>' +
         '<span>'+I('users',13)+esc(shortPortions(r.portionsText))+'</span>' +
@@ -486,7 +535,7 @@ function openRecipeModal(num){
           '<div class="sect-h">Инвентарь</div><div class="inv-line">'+I('chef',15)+esc(r.inventory)+'</div>' +
           (tags ? '<div class="tagline">'+tags+'</div>' : '') +
         '</div>' +
-        '<div class="rcol">' +
+        '<div class="rcol">' + recipePhoto(r,'detail') +
           '<p class="intro-p">'+esc(r.intro)+'</p>' +
           '<div class="sect-h">Как готовить</div>' +
           '<ol class="steps">'+steps+'</ol>' +
@@ -1450,6 +1499,9 @@ function openSettings(){
           '<button class="'+(S.settings.theme!=='dark'?'on':'')+'" data-action="set-theme" data-v="light">'+I('sun',14)+' Тёплая</button>' +
           '<button class="'+(S.settings.theme==='dark'?'on':'')+'" data-action="set-theme" data-v="dark">'+I('moon',14)+' Тёмная</button>' +
         '</div></div>' +
+      '<div class="set-sect"><div class="sect-h">Фото рецептов</div>' +
+        '<label class="ed-l" for="photoMode">Показывать изображения</label><select class="inp" id="photoMode">'+[['both','В списке и карточке'],['detail','Только в карточке'],['off','Без фото']].map(([v,t])=>'<option value="'+v+'"'+(S.settings.photoMode===v?' selected':'')+'>'+t+'</option>').join('')+'</select>'+
+        '<div class="set-hint">Фото - сгенерированные иллюстрации подачи, не точный результат приготовления. Загружаются по мере просмотра. Карточки без изображения работают как прежде.</div></div>' +
       '<div class="set-sect"><div class="sect-h">Цели на день: ккал / Б / Ж / У (г)</div>' +
         '<label class="ed-l">Обычный день</label><div class="k-row">' +
         tgInp('tgN','k',fmtN(tg.norm.k).replace(/\u2009/g,''))+tgInp('tgN','p',tg.norm.p)+tgInp('tgN','f',tg.norm.f)+tgInp('tgN','c',tg.norm.c)+'</div>' +
@@ -2222,6 +2274,7 @@ document.addEventListener('change', e => {
   else if(t.id==='almostAvailable'){F.quick=t.checked?'almost':'';renderRecipes();}
   else if(t.id === 'sortSel'){ F.sort = t.value; renderRecipes(); }
   else if(t.id === 'availSort'){ S.settings.availSort = t.checked; save(); renderRecipes(); }
+  else if(t.id==='photoMode'&&['both','detail','off'].includes(t.value)){S.settings.photoMode=t.value;save();renderRecipes();}
   else if(t.dataset && t.dataset.cookField){changeCookingField(t);}
   else if(t.id === 'setName'){ S.settings.name = cleanDash(t.value.trim()); save(); renderBrand(); }
   else if(t.dataset && t.dataset.action === 'shop-check'){
@@ -2271,7 +2324,7 @@ function normalizeCooking(value){
     const remaining=clampCookNumber(t.remaining,0,duration,duration);
     if(t.status==='running'&&!Number.isFinite(t.endAt))continue;
     timerIds.add(t.id);
-    out.timers.push({id:t.id,label:String(t.label||'Таймер').slice(0,120),dishId:seen.has(t.dishId)?t.dishId:null,duration,remaining,status:t.status,endAt:t.status==='running'?t.endAt:null});
+    out.timers.push({id:t.id,label:String(t.label||'Таймер').slice(0,120),dishId:seen.has(t.dishId)?t.dishId:null,duration,remaining,status:t.status,endAt:t.status==='running'?t.endAt:null,pendingAlarm:t.status==='done'&&t.pendingAlarm===true});
   }
   return out;
 }
@@ -2319,18 +2372,18 @@ function cookingTimerRemaining(t,now){
 function advanceCookingTimers(session,now){
   const expired=[];
   for(const t of session.timers)if(t.status==='running'&&cookingTimerRemaining(t,now)===0){
-    t.status='done';t.remaining=0;t.endAt=null;expired.push(t.label);
+    t.status='done';t.remaining=0;t.endAt=null;t.pendingAlarm=true;expired.push(t.label);
   }
   return expired;
 }
 function newCookingTimer(session,label,ms,dishId,now,id){
   if(session.timers.length>=30||!Number.isFinite(ms)||ms<1000||ms>86400000)return null;
-  const t={id,label:String(label||'Таймер').slice(0,120),dishId:session.dishes.some(d=>d.id===dishId)?dishId:null,duration:ms,remaining:ms,endAt:now+ms,status:'running'};
+  const t={id,label:String(label||'Таймер').slice(0,120),dishId:session.dishes.some(d=>d.id===dishId)?dishId:null,duration:ms,remaining:ms,endAt:now+ms,status:'running',pendingAlarm:false};
   session.timers.push(t);return t;
 }
 function pauseCookingTimer(t,now){
   if(t.status!=='running')return;
-  t.remaining=cookingTimerRemaining(t,now);t.endAt=null;t.status=t.remaining?'paused':'done';
+  t.remaining=cookingTimerRemaining(t,now);t.endAt=null;t.status=t.remaining?'paused':'done';if(!t.remaining)t.pendingAlarm=true;
 }
 function resumeCookingTimer(t,now){
   if(t.status!=='paused'||t.remaining<=0)return;
@@ -2348,29 +2401,54 @@ function saveCooking(){
   try{localStorage.setItem(LS_KEY,JSON.stringify(S));}
   catch(e){toast('Не удалось сохранить прогресс: проверь память браузера');}
 }
-let cookAudio=null,cookWake=null,cookWakePending=false;
+let cookAudio=null,cookAlarmMedia=null,cookWake=null,cookWakePending=false;
 function unlockCookAudio(){
   try{
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC)return;
-    if(!cookAudio)cookAudio=new AC();
-    if(cookAudio.state==='suspended')cookAudio.resume().catch(()=>{});
+    if(!cookAudio||cookAudio.state==='closed')cookAudio=new AC();
+    if(cookAudio.state!=='running')cookAudio.resume().catch(()=>{});
   }catch(e){}
 }
-function ringCooking(){
+function ringCookingFallback(){
   try{
-    if(navigator.vibrate)navigator.vibrate([250,100,250]);
-    if(!cookAudio||cookAudio.state!=='running')return;
+    if(!cookAudio||cookAudio.state!=='running')return false;
     const now=cookAudio.currentTime;
     for(let i=0;i<3;i++){
-      const osc=cookAudio.createOscillator(),gain=cookAudio.createGain(),at=now+i*0.32;
+      const osc=cookAudio.createOscillator(),gain=cookAudio.createGain(),at=now+i*0.25;
       osc.frequency.value=880;
       gain.gain.setValueAtTime(0.0001,at);
-      gain.gain.exponentialRampToValueAtTime(0.12,at+0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001,at+0.24);
-      osc.connect(gain);gain.connect(cookAudio.destination);osc.start(at);osc.stop(at+0.25);
+      gain.gain.exponentialRampToValueAtTime(0.4,at+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,at+0.19);
+      osc.connect(gain);gain.connect(cookAudio.destination);osc.start(at);osc.stop(at+0.21);
     }
-  }catch(e){}
+    return true;
+  }catch(e){return false;}
+}
+function playCookAlarm(){
+  try{
+    if(!cookAlarmMedia){
+      cookAlarmMedia=new window.Audio('./audio/timer.wav');
+      cookAlarmMedia.preload='auto';
+    }
+    cookAlarmMedia.pause();
+    cookAlarmMedia.currentTime=0;
+    cookAlarmMedia.muted=false;
+    cookAlarmMedia.volume=1;
+    return Promise.resolve(cookAlarmMedia.play()).then(()=>true).catch(()=>ringCookingFallback());
+  }catch(e){return Promise.resolve(ringCookingFallback());}
+}
+function prepareCookAlarm(test){
+  unlockCookAudio();
+  // Audible playback starts inside the user's tap to satisfy iOS media policies.
+  playCookAlarm().then(ok=>{
+    if(test)toast(ok?'Проверь, слышен ли сигнал':'Браузер заблокировал звук');
+    else if(!ok)toast('Звук недоступен - проверь его в разделе таймеров');
+  });
+}
+function ringCooking(){
+  try{if(navigator.vibrate)navigator.vibrate([250,100,250]);}catch(e){}
+  return playCookAlarm();
 }
 function wantCookWake(){
   return currentView()==='cook'&&S.cooking.wake&&S.cooking.dishes.length>0&&document.visibilityState==='visible';
@@ -2423,7 +2501,7 @@ function renderCooking(){
   const c=S.cooking,d=c.dishes.find(d=>d.id===c.active)||c.dishes[0];
   const count=c.dishes.length;
   const head='<div class="cook-toolbar">'+cookingBtn('picker',I('plus',15)+'Добавить блюдо','btn-primary')+(count?cookingBtn('finish',I('check',15)+'Завершить','btn-soft'):'')+'</div>';
-  const timers='<section class="cook-box" id="cookTimerSection"><div class="cook-section-head"><h2>Таймеры</h2>'+cookingBtn('timer-form',I('plus',14)+'Таймер','btn-soft')+'</div><div id="cookTimerList">'+timerListHTML()+'</div><p class="set-hint">Звук работает в открытом приложении, если браузер его разрешил. При блокировке телефона сигнал не гарантирован. Время окончания сохраняется.</p></section>';
+  const timers='<section class="cook-box" id="cookTimerSection"><div class="cook-section-head"><h2>Таймеры</h2>'+cookingBtn('timer-form',I('plus',14)+'Таймер','btn-soft')+'</div><div id="cookTimerList">'+timerListHTML()+'</div><p class="set-hint">При запуске звучит короткий сигнал. При сворачивании или блокировке телефона звуковое оповещение не гарантируется. Если таймер закончился в фоне, уведомление появится при возвращении.</p>'+cookingBtn('sound-test',I('clock',14)+' Проверить звук','btn-ghost')+'</section>';
   if(!d){
     wrap.innerHTML=head+'<div class="empty cook-empty"><div class="big">🍳</div><div class="t serif">Что готовим?</div><p>Добавь несколько блюд. Шаги, порции и таймеры сохраняются независимо от меню и избранного.</p></div>'+timers;
     updateCookingTimers();return;
@@ -2455,7 +2533,14 @@ function renderCookTimers(){
 function updateCookingTimers(){
   const c=S.cooking;
   const expired=advanceCookingTimers(c,Date.now());
-  if(expired.length){saveCooking();renderCookTimers();ringCooking();toast('Время вышло: '+expired.join(', '),'К таймерам',()=>go('cook'));}
+  if(expired.length){saveCooking();renderCookTimers();}
+  const pending=c.timers.filter(t=>t.status==='done'&&t.pendingAlarm);
+  if(pending.length&&document.visibilityState==='visible'){
+    pending.forEach(t=>{t.pendingAlarm=false;});
+    saveCooking();
+    ringCooking();
+    toast(pending.length===1?'Таймер завершён':'Таймеры завершены');
+  }
   const byId=new Map(c.timers.map(t=>[t.id,t]));
   for(const el of $$('[data-timer-clock]')){
     const t=byId.get(el.dataset.timerClock);
@@ -2510,6 +2595,7 @@ function handleCookingAction(a,el){
   const c=S.cooking,id=el.dataset.id,t=c.timers.find(x=>x.id===id);
   if(a==='cook-pick'){pickCookingDish(el.dataset.num);return;}
   if(a==='cook-picker'){openCookPicker();return;}
+  if(a==='cook-sound-test'){prepareCookAlarm(true);return;}
   if(a==='cook-jump'){const dest=$('#'+(el.dataset.target==='timers'?'cookTimerSection':'cookDishTabs'));if(dest)dest.scrollIntoView({block:'start',behavior:'smooth'});else openCookPicker();return;}
   if(a==='cook-add'){
     const r=REC_BY_NUM[el.dataset.num],inp=$('#cookPickPortions'),p=clampCookNumber(inp?.value,0.5,100,NaN,0.5);
@@ -2541,14 +2627,14 @@ function handleCookingAction(a,el){
   if(a==='cook-timer-start'){
     const m=Number($('#cookTimerMinutes').value),s=Number($('#cookTimerSeconds').value);
     if(!Number.isInteger(m)||!Number.isInteger(s)||m<0||s<0||s>59||m*60+s<1||m*60+s>86400){toast('Укажи время от 1 секунды до 24 часов');return;}
-    unlockCookAudio();
     if(!newCookingTimer(c,$('#cookTimerLabel').value.trim(),(m*60+s)*1000,el.dataset.dish,Date.now(),cookingId())){toast('Не больше 30 таймеров');return;}
+    prepareCookAlarm(false);
     saveCooking();closeModal();renderCookTimers();updateCookingTimers();return;
   }
   if(!t)return;
   if(a==='cook-timer-pause')pauseCookingTimer(t,Date.now());
-  else if(a==='cook-timer-resume'){unlockCookAudio();resumeCookingTimer(t,Date.now());}
-  else if(a==='cook-timer-restart'){unlockCookAudio();t.remaining=t.duration;t.endAt=Date.now()+t.duration;t.status='running';}
+  else if(a==='cook-timer-resume'){resumeCookingTimer(t,Date.now());if(t.status==='running')prepareCookAlarm(false);}
+  else if(a==='cook-timer-restart'){t.remaining=t.duration;t.endAt=Date.now()+t.duration;t.status='running';t.pendingAlarm=false;prepareCookAlarm(false);}
   else if(a==='cook-timer-remove')c.timers=c.timers.filter(x=>x.id!==id);
   else return;
   saveCooking();renderCookTimers();updateCookingTimers();

@@ -519,3 +519,16 @@ button.num:hover{background:var(--terra); color:#fff}
 #cookDishTabs,#cookTimerSection{scroll-margin-top:135px}
 @media (max-width:1050px){.nav-desktop{display:none}.bottomnav{display:block}main{padding-bottom:96px}.cook-dock,.cook-return{bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media print{.cook-dock{display:none!important}}
+
+/* 5.1: only illustrated cards get a compact thumbnail; no empty placeholder. */
+.card-photo-row{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.card-photo-text{flex:1;min-width:0}
+.card-photo-text .card-intro{margin-top:7px}
+.recipe-thumb{display:block;width:94px;height:94px;flex:0 0 94px;overflow:hidden;border-radius:11px;background:var(--panel2)}
+.recipe-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.recipe-detail-photo{margin:0 auto 15px;max-width:380px}
+.recipe-detail-photo img{width:100%;height:auto;max-height:380px;object-fit:contain;display:block;border-radius:14px;background:var(--panel2)}
+.recipe-detail-photo figcaption{font-size:11.5px;color:var(--muted);margin:5px 0 0;text-align:center}
+@media(max-width:860px){.recipe-thumb{width:82px;height:82px;flex-basis:82px}.card-photo-row.has-photo .card-title{min-height:0;-webkit-line-clamp:3}}
+@media(max-width:560px){.recipe-thumb{width:100px;height:100px;flex-basis:100px}.recipe-detail-photo{max-width:320px}}
+@media print{.recipe-photo{display:none!important}}
