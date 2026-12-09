@@ -74,7 +74,7 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.1';
+const APP_VERSION = '5.1.1';
 const RECIPE_PHOTOS = Object.freeze({
   "З-19": {
     "file": "images/recipes/zav-19.webp",
