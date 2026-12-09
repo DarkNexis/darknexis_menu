@@ -251,39 +251,57 @@ function kbjuLine(k, perPortion){
 }
 
 /* ---------- наличие по запасам ---------- */
+function ingredientStockName(n){
+  const mapped=DATA.ing2stock[n] || n;
+  const known=DATA.stock.some(p=>p.name===mapped) || (DATA.legacyStock||[]).some(p=>p.name===mapped) || (S.customStock||[]).includes(mapped);
+  return known ? mapped : null;
+}
+function expandIngredient(ing){
+  const parts=(DATA.ingComponents||{})[ing.n];
+  if(!parts) return [ing];
+  const salt=String(ing.a).match(/(\d+(?:[.,]\d+)?)\s*г/);
+  return parts.map(n=>({n,a:n==='Соль'&&salt?salt[1]+' г':ing.a==='щепотка'?'щепотка':'по вкусу'}));
+}
+function stockCatalog(){
+  const referenced=new Set(RECIPES.flatMap(r=>(r.ingredients||[]).flatMap(expandIngredient).map(i=>ingredientStockName(i.n))));
+  const base=DATA.stock.concat((DATA.legacyStock||[]).filter(p=>referenced.has(p.name)));
+  const seen=new Set(base.map(p=>p.name.toLowerCase()));
+  return base.concat((S.customStock||[]).filter(n=>!seen.has(n.toLowerCase())).map(n=>({name:n,cat:'Мои продукты',pack:'',freq:''})));
+}
 function availInfo(r){
-  const out=[], low=[], unknown=[], seen=new Set(), customSet=new Set(S.customStock || []);
+  const out=[], low=[], unset=[], unlinked=[], seen=new Set();
   let mapped=0;
-  for(const ing of r.ingredients){
+  for(const ing of r.ingredients.flatMap(expandIngredient)){
     if(DATA.noBuy.includes(ing.n)) continue;
-    const prod=DATA.ing2stock[ing.n] || (customSet.has(ing.n) ? ing.n : null);
+    const prod=ingredientStockName(ing.n);
     const key=prod || ing.n;
     if(seen.has(key)) continue;
     seen.add(key);
-    const st=prod ? S.stock[prod] : null;
-    if(st==='ok') mapped++;
-    else if(st==='out'){mapped++;out.push(ing.n);}
-    else if(st==='low'){mapped++;low.push(ing.n);}
-    else unknown.push(ing.n);
+    if(!prod){unlinked.push(ing.n);continue;}
+    mapped++;
+    const st=S.stock[prod];
+    if(st==='out')out.push(prod);
+    else if(st==='low')low.push(prod);
+    else if(st!=='ok')unset.push(prod);
   }
-  return {mapped,out,low,unknown,missing:out.length+low.length+unknown.length};
+  return {mapped,out,low,unset,unlinked,unknown:unset.concat(unlinked),missing:out.length+low.length+unset.length+unlinked.length};
 }
 function availHTML(r){
-  const av=availInfo(r);
-  let cls, txt;
-  if(!av.missing){cls='ok';txt='всё в наличии';}
-  else if(av.out.length){cls='bad';txt='нет '+av.out.length+' поз.';}
-  else if(av.low.length){cls='part';txt='мало '+av.low.length+' поз.';}
-  else {cls='part';txt='не проверено '+av.unknown.length+' поз.';}
-  if(av.unknown.length && (av.out.length || av.low.length)) txt+=' · неизвестно '+av.unknown.length;
-  return '<span class="avail '+cls+'"><span class="dot"></span>'+esc(txt)+'</span>';
+  const av=availInfo(r), labels=[];
+  if(av.out.length)labels.push('нет '+av.out.length);
+  if(av.low.length)labels.push('мало '+av.low.length);
+  if(av.unset.length)labels.push('не отмечено '+av.unset.length);
+  if(av.unlinked.length)labels.push('не привязано '+av.unlinked.length);
+  const cls=av.out.length||av.unlinked.length?'bad':av.missing?'part':'ok';
+  const details=[...av.out.map(n=>n+': нет'),...av.low.map(n=>n+': мало'),...av.unset.map(n=>n+': не отмечено'),...av.unlinked.map(n=>n+': не привязано')].join('; ');
+  return '<span class="avail '+cls+'" title="'+esc(details)+'"><span class="dot"></span>'+esc(labels.join(' · ')||'всё в наличии')+'</span>';
 }
 
 /* ---------- РЕЦЕПТЫ ---------- */
 function filtered(){
   let list = RECIPES.filter(r => {
     if(F.quick==='stock' && availInfo(r).missing!==0) return false;
-    if(F.quick==='almost' && availInfo(r).missing>2) return false;
+    if(F.quick==='almost' && (availInfo(r).missing>2 || availInfo(r).unlinked.length)) return false;
     if(F.quick==='couple' && r.portionsBase!==2) return false;
     if(F.fav && !S.fav[r.num]) return false;
     if(F.book !== 'all' && r.book !== F.book) return false;
@@ -404,11 +422,10 @@ function closeAllModals(){ modalStack.forEach(o => o.remove()); modalStack = [];
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
 function stockDot(prod){
-  const st = S.stock[prod];
-  if(!st) return '';
-  const c = st === 'ok' ? 'var(--ok)' : st === 'low' ? 'var(--warn)' : 'var(--bad)';
-  const t = st === 'ok' ? 'есть' : st === 'low' ? 'мало' : 'нет';
-  return '<span class="sdot" style="background:'+c+'" title="'+t+'"></span>';
+  const st=S.stock[prod];
+  const c=st==='ok'?'var(--ok)':st==='low'?'var(--warn)':st==='out'?'var(--bad)':'var(--muted)';
+  const t=st==='ok'?'есть':st==='low'?'мало':st==='out'?'нет':'не отмечено';
+  return '<span class="sdot" style="background:'+c+'" title="'+t+'" aria-label="'+t+'"></span>';
 }
 function modalFootHTML(num, fav, cooked){
   const inShop = (S.shopExtra || []).some(x => x.num === num);
@@ -459,7 +476,7 @@ function openRecipeModal(num){
             '<button class="port-btn" data-action="port-inc" aria-label="Больше">'+I('plus',13)+'</button>' +
             '<span class="port-base">базово: '+esc(r.portionsText)+'</span></div>' +
           '<div class="sect-h">Ингредиенты</div><div id="ingsWrap"></div><div id="pkgWrap"></div>' +
-          (av.mapped ? '<div class="kbju-note" style="margin-top:9px">Точки рядом с продуктами - статус из раздела «Запасы»: зелёная есть, жёлтая мало, красная нет.</div>' : '') +
+          (av.mapped || av.unlinked.length ? '<div class="kbju-note" style="margin-top:9px">Запасы: зелёная точка - есть, жёлтая - мало, красная - нет, серая - не отмечено. «Не привязан» означает отсутствие связи с каталогом.</div>' : '') +
           '<div class="sect-h">Инвентарь</div><div class="inv-line">'+I('chef',15)+esc(r.inventory)+'</div>' +
           (tags ? '<div class="tagline">'+tags+'</div>' : '') +
         '</div>' +
@@ -501,9 +518,11 @@ function renderModalScale(r){
   pv.textContent = p;
   const scale = p / (r.portionsBase || 1);
   pt.innerHTML = 'Итого на ' + p + NBSP + pluralPort(p) + ': <b>' + fmtN(r.kbju.k * p) + '</b>' + NBSP + 'ккал' + DOT + 'Б ' + fmtN(r.kbju.p * p) + DOT + 'Ж ' + fmtN(r.kbju.f * p) + DOT + 'У ' + fmtN(r.kbju.c * p);
-  iw.innerHTML = r.ingredients.map(i => {
-    const prod = DATA.ing2stock[i.n] || (((S.customStock||[]).indexOf(i.n) >= 0) ? i.n : '');
-    return '<div class="ing-row">' + (prod ? stockDot(prod) : '') + '<span class="ing-name">' + esc(i.n) + '</span><span class="ing-amt">' + esc(scaledAmt(i.a, scale)) + '</span></div>';
+  iw.innerHTML = r.ingredients.flatMap(expandIngredient).map(i => {
+    const prod=ingredientStockName(i.n), exempt=DATA.noBuy.includes(i.n);
+    const status=exempt?'':prod?stockDot(prod):'<span class="sdot" style="background:var(--bad)" title="Не привязан к запасам"></span>';
+    const info=exempt?'':!prod?' (не привязан)':!S.stock[prod]?' (не отмечено)':'';
+    return '<div class="ing-row">'+status+'<span class="ing-name">'+esc(i.n)+(info?'<small style="color:var(--muted)">'+esc(info)+'</small>':'')+'</span><span class="ing-amt">'+esc(scaledAmt(i.a,scale))+'</span></div>';
   }).join('');
   pw.innerHTML = meatHintHTML(r, p);
 }
@@ -924,7 +943,7 @@ function dishHTML(dish, i, d, sl){
 function dishBuyBadge(r){
   const av = availInfo(r);
   if(!av.missing) return '';
-  const names = av.out.concat(av.low, av.unknown).join(', ');
+  const names = [...av.out.map(n=>n+' (нет)'),...av.low.map(n=>n+' (мало)'),...av.unset.map(n=>n+' (не отмечено)'),...av.unlinked.map(n=>n+' (не привязан)')].join(', ');
   return '<button class="buybadge" data-action="dish-buy" data-num="'+r.num+'" title="Нет, мало или неизвестно в запасах: ' + esc(names) + '. Нажми - добавлю список продуктов в покупки">проверь' + NBSP + av.missing + '</button>';
 }
 function renderMenu(){
@@ -1005,7 +1024,7 @@ function pickFresh(pool, used){
 }
 function saveCollectOptions(){
   const sel=$('#breakfastMode');
-  if(sel){S.settings.breakfastMode=sel.value;S.settings.sharedDays=$('.sharedDay:checked').map(x=>x.value);}
+  if(sel){S.settings.breakfastMode=sel.value;S.settings.sharedDays=$$('.sharedDay:checked').map(x=>x.value).filter(d=>DAY_IDS.includes(d));}
 }
 function autoMenu(mode){
   const P = menuPools();
@@ -1058,9 +1077,9 @@ function aggregateRecipes(entries, isExtra){
   for(const e of entries){
     const r = REC_BY_NUM[e.num]; if(!r) continue;
     const scale = (e.p == null) ? 1 : (e.p || 1) / (r.portionsBase || 1);
-    for(const ing of r.ingredients){
+    for(const ing of r.ingredients.flatMap(expandIngredient)){
       if(DATA.noBuy.includes(ing.n)) continue;
-      const canon = DATA.ing2stock[ing.n] || ing.n;
+      const canon = ingredientStockName(ing.n) || ing.n;
       const cat = DATA.ingCat[ing.n] || 'Прочее';
       const am = parseAmount(ing.a);
       const key = canon + '|' + am.unit;
@@ -1217,9 +1236,9 @@ function confirmAllHave(num, mp){
   const av = availInfo(r);
   if(!(av.mapped > 0 && av.missing === 0)) return false;
   const names = [];
-  for(const ing of r.ingredients){
-    const prod = DATA.ing2stock[ing.n] || (((S.customStock||[]).indexOf(ing.n) >= 0) ? ing.n : null);
-    if(prod) names.push(prod);
+  for(const ing of r.ingredients.flatMap(expandIngredient)){
+    const prod=ingredientStockName(ing.n);
+    if(prod && !DATA.noBuy.includes(ing.n)) names.push(prod);
   }
   const uniq = Array.from(new Set(names));
   const listTxt = uniq.length <= 6 ? uniq.join(', ') : uniq.slice(0,6).join(', ') + ' и ещё ' + (uniq.length - 6);
@@ -1243,7 +1262,7 @@ function stkChip(v, label, n, color){
 function renderStock(){
   const q = ($('#stockSearch').value || '').toLowerCase();
   $('#addStockBtn').innerHTML = I('plus',15) + 'Добавить';
-  const allProds = DATA.stock.concat((S.customStock || []).map(n => ({name:n, cat:'Мои продукты', pack:'', freq:''})));
+  const allProds = stockCatalog();
   if(['all','ok','low','out','unset'].indexOf(S.stockFilter) < 0) S.stockFilter = 'all';
   const cnt = {ok:0, low:0, out:0, unset:0};
   allProds.forEach(p => { const st = S.stock[p.name]; if(st && cnt[st] !== undefined) cnt[st]++; else if(!st) cnt.unset++; });
@@ -1512,7 +1531,7 @@ function copyText(text, msg){
 
 /* ---------- текстовые отчёты ---------- */
 function stockReport(){
-  const allProds = DATA.stock.concat((S.customStock || []).map(x => ({name:x})));
+  const allProds = stockCatalog();
   const groups = {ok:[], low:[], out:[]};
   allProds.forEach(p => { const st = S.stock[p.name]; if(st && groups[st]) groups[st].push(p.name); });
   const d = new Date().toLocaleDateString('ru-RU');
@@ -1684,7 +1703,7 @@ document.addEventListener('click', e => {
     case 'open-settings': openSettings(); break;
     case 'close': closeModal(); break;
     case 'book': {
-      F.book = el.dataset.book;
+      F.quick=''; F.book = el.dataset.book;
       e.stopPropagation();
       renderRecipes();
       break;
@@ -1695,7 +1714,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'tag': {
-      const t = el.dataset.tag;
+      F.quick=''; const t = el.dataset.tag;
       if(F.tags.has(t)) F.tags.delete(t); else F.tags.add(t);
       renderTagChips();
       renderRecipes();
@@ -2022,7 +2041,9 @@ document.addEventListener('click', e => {
       const fresh = cands.filter(r => !usedWeek.has(r.num));
       const pool = fresh.length ? fresh : cands;
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      dish.n = pick.num;
+      const arr=dayState(d).slots[sl];
+      const twin=arr.find((x,j)=>j!==i && x.t==='r' && x.n===pick.num);
+      if(twin){stackDishes(twin,dish);arr.splice(i,1);}else dish.n=pick.num;
       save(); renderMenu(); renderNav();
       toast('Заменил на: ' + pick.title);
       break;
@@ -2087,7 +2108,7 @@ document.addEventListener('click', e => {
       const v = cleanDash((inp && inp.value || '').trim());
       if(!v){ toast('Впиши название продукта'); break; }
       if(!tapGuard('astock')) break;
-      const dup = DATA.stock.some(p => p.name.toLowerCase() === v.toLowerCase()) || (S.customStock || []).some(x => x.toLowerCase() === v.toLowerCase());
+      const dup = stockCatalog().some(p => p.name.toLowerCase() === v.toLowerCase()) || (S.customStock || []).some(x => x.toLowerCase() === v.toLowerCase());
       if(dup){ toast('Такой продукт уже есть в запасах'); break; }
       S.customStock.push(v);
       S.customStock.sort((a,b) => a.localeCompare(b, 'ru'));
@@ -2173,7 +2194,7 @@ document.addEventListener('click', e => {
 });
 function fillIngPicker(){
   const sel = $('#ed-ing-pick'); if(!sel) return;
-  const names = DATA.stock.map(p => p.name).concat(S.customStock || []).sort((a,b) => a.localeCompare(b, 'ru'));
+  const names = stockCatalog().map(p => p.name).sort((a,b) => a.localeCompare(b, 'ru'));
   sel.innerHTML = '<option value="">- выбери продукт -</option>' + names.map(n => '<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
 }
 function fillFormFromRecipe(r){
@@ -2197,7 +2218,7 @@ function fillFormFromRecipe(r){
 }
 document.addEventListener('change', e => {
   const t = e.target;
-  if(t.id === 'timeFilter'){ F.time = t.value; renderRecipes(); }
+  if(t.id === 'timeFilter'){ F.quick=''; F.time = t.value; renderRecipes(); }
   else if(t.id === 'sortSel'){ F.sort = t.value; renderRecipes(); }
   else if(t.id === 'availSort'){ S.settings.availSort = t.checked; save(); renderRecipes(); }
   else if(t.id === 'setName'){ S.settings.name = cleanDash(t.value.trim()); save(); renderBrand(); }
