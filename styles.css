@@ -456,3 +456,66 @@ button.num:hover{background:var(--terra); color:#fff}
   .sitem.done{display:none}
   .day-card{box-shadow:none; border-color:#ccc; break-inside:avoid}
 }
+
+/* 5.0: компактные фильтры и сессия готовки */
+.simple-tools{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}
+.advanced-filters{margin-bottom:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.advanced-filters summary,.advanced-tags summary{cursor:pointer;padding:9px 12px;color:var(--ink2);font-weight:700;font-size:13px}
+.advanced-content{padding:0 12px 10px}
+.advanced-content .tools-right{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.advanced-tags{margin-bottom:10px}
+.advanced-tags .tagchips{display:flex;min-width:0;padding:4px 0 8px}
+.cook-toolbar,.cook-section-head,.cook-timer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cook-toolbar{margin:0 0 12px}
+.cook-section-head{justify-content:space-between;margin-bottom:8px}
+.cook-section-head h2{flex:1;min-width:0}
+.cook-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:10px}
+.cook-tab{flex:0 0 auto;max-width:250px;min-width:145px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;color:var(--ink);font-size:13px}
+.cook-tab small{display:block;color:var(--muted);margin-top:3px}
+.cook-tab.on{border-color:var(--terra);background:var(--terra-soft)}
+.cook-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.cook-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;min-width:0}
+.cook-box h2{font-family:'Lora',Georgia,serif;font-size:18px;line-height:1.35}
+.cook-box h3{font-size:15px;margin:14px 0 8px;color:var(--ink2)}
+.cook-box p{overflow-wrap:anywhere}
+.cook-port{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;font-weight:700}
+.cook-port input{width:90px;min-height:42px;padding:6px;border:1px solid var(--line2);border-radius:9px;background:var(--panel2);color:var(--ink);font-size:16px}
+.cook-ing,.cook-step label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.cook-ing{padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.cook-ing span{flex:1;min-width:0}
+.cook-ing .sdot{display:inline-block;margin-left:6px;vertical-align:middle}
+.cook-ing b{flex:0 0 auto;max-width:42%;text-align:right;font-size:13px}
+.cook-ing input,.cook-step input,.cook-wake input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--terra)}
+.cook-step{padding:13px 0;border-bottom:1px solid var(--line)}
+.cook-step label{font-size:17px;line-height:1.55}
+.cook-step input{margin-top:4px}
+.cook-step .btn{margin:6px 0 0 30px}
+.cook-step.done label span,.cook-ing.done span,.cook-ing.done b{color:var(--muted);text-decoration:line-through}
+.cook-picker{padding:14px 18px}
+.cook-picker-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.cook-picker-row>div{flex:1;min-width:0}
+.cook-picker-row small{display:block;color:var(--muted)}
+.cook-time-input{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.cook-time-input input{width:100%;font-size:16px}
+.cook-timer{padding:12px 0;border-bottom:1px solid var(--line)}
+.cook-timer-label{font-weight:700;overflow-wrap:anywhere}
+.cook-clock{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25;color:var(--terra)}
+.cook-timer.expired .cook-clock,.cook-done{color:var(--ok);font-weight:800}
+.cook-timer-actions{margin-top:6px}
+.cook-timer-actions .btn{padding:6px 9px}
+.cook-container-total{padding-top:8px;color:var(--terra);font-weight:700}
+.cook-wake{display:flex;align-items:center;gap:8px;font-weight:700}
+.cook-return{position:fixed;bottom:18px;right:18px;max-width:calc(100% - 36px);z-index:58;padding:10px 16px;border-radius:20px;background:var(--terra);color:white;box-shadow:var(--shadow);font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cook-return[hidden]{display:none}
+@media(max-width:800px){.cook-layout{grid-template-columns:1fr}.cook-return{bottom:calc(72px + env(safe-area-inset-bottom));right:12px}.cook-tab{max-width:210px}.cook-box{padding:13px}.cook-step label{font-size:16px}.nav-pill{padding:8px 9px}}
+@media print{.cook-return,.cook-toolbar,.advanced-filters,.simple-tools,.cook-timer-actions{display:none!important}}
+
+/* Shortcuts stay accessible when scrolling through a long recipe. */
+.cook-dock{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:58;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
+.cook-dock button{padding:9px 13px;border-radius:12px;background:var(--terra);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;min-height:40px}
+.cook-dock button:first-child{background:var(--panel2);color:var(--ink2)}
+.cook-dock[hidden]{display:none}
+#view-cook{padding-bottom:64px}
+#cookDishTabs,#cookTimerSection{scroll-margin-top:135px}
+@media (max-width:1050px){.nav-desktop{display:none}.bottomnav{display:block}main{padding-bottom:96px}.cook-dock,.cook-return{bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media print{.cook-dock{display:none!important}}
