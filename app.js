@@ -74,7 +74,7 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.4.1';
+const APP_VERSION = '5.4.2';
 const RECIPE_PHOTOS = Object.freeze({
   "З-01": {"file":"images/recipes/zav-01.webp","rev":"4736fbed","signature":"ad47ace7"},
   "З-02": {"file":"images/recipes/zav-02.webp","rev":"1146e3fd","signature":"b8027ea0"},
@@ -204,7 +204,21 @@ const RECIPE_PHOTOS = Object.freeze({
   "О-39": {"file":"images/recipes/osn-39.webp","rev":"a038e89e","signature":"2085de98"},
   "О-40": {"file":"images/recipes/osn-40.webp","rev":"19de85e9","signature":"b2f335b2"},
   "О-41": {"file":"images/recipes/osn-41.webp","rev":"49526799","signature":"1d806f13"},
-  "О-42": {"file":"images/recipes/osn-42.webp","rev":"9b8a5e6b","signature":"a5cbd75e"}
+  "О-42": {"file":"images/recipes/osn-42.webp","rev":"9b8a5e6b","signature":"a5cbd75e"},
+  "О-43": {"file":"images/recipes/osn-43.webp","rev":"c97af59a","signature":"c901fff0"},
+  "О-44": {"file":"images/recipes/osn-44.webp","rev":"c8262c8e","signature":"90e72f30"},
+  "О-45": {"file":"images/recipes/osn-45.webp","rev":"31172600","signature":"cce164d0"},
+  "О-46": {"file":"images/recipes/osn-46.webp","rev":"a4a72050","signature":"f0cd06f3"},
+  "О-47": {"file":"images/recipes/osn-47.webp","rev":"a01b563f","signature":"8813c7ce"},
+  "О-48": {"file":"images/recipes/osn-48.webp","rev":"23d0f383","signature":"53b412cb"},
+  "С-01": {"file":"images/recipes/sauce-01.webp","rev":"37d63d5d","signature":"8a4e0447"},
+  "С-02": {"file":"images/recipes/sauce-02.webp","rev":"55ddd6fe","signature":"3e6b0720"},
+  "С-03": {"file":"images/recipes/sauce-03.webp","rev":"3133f986","signature":"49ea686a"},
+  "С-04": {"file":"images/recipes/sauce-04.webp","rev":"4b7cc853","signature":"163a65d5"},
+  "С-05": {"file":"images/recipes/sauce-05.webp","rev":"40a1d414","signature":"bdf9c720"},
+  "С-06": {"file":"images/recipes/sauce-06.webp","rev":"944ccd3d","signature":"b313dc9d"},
+  "С-07": {"file":"images/recipes/sauce-07.webp","rev":"69f17422","signature":"64b7cf4f"},
+  "С-08": {"file":"images/recipes/sauce-08.webp","rev":"e23b0958","signature":"3365f229"}
 });
 
 /* ---------- 5.3: reviewed quantity references and a shared formatter ---------- */
