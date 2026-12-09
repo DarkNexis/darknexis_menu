@@ -74,27 +74,107 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.1.1';
+const APP_VERSION = '5.2';
 const RECIPE_PHOTOS = Object.freeze({
+  "О-20": {
+    "file": "images/recipes/osn-20.webp",
+    "rev": "73b6285c",
+    "signature": "3557fd49"
+  },
   "З-19": {
     "file": "images/recipes/zav-19.webp",
-    "rev": "b12dcf2376",
+    "rev": "89a61c6f",
     "signature": "40493b62"
+  },
+  "З-20": {
+    "file": "images/recipes/zav-20.webp",
+    "rev": "1a5443a1",
+    "signature": "e7845e61"
   },
   "З-21": {
     "file": "images/recipes/zav-21.webp",
-    "rev": "0a7bc6b799",
+    "rev": "94f424ac",
     "signature": "1347360c"
+  },
+  "З-22": {
+    "file": "images/recipes/zav-22.webp",
+    "rev": "5b5e7911",
+    "signature": "952464af"
+  },
+  "З-23": {
+    "file": "images/recipes/zav-23.webp",
+    "rev": "62015bac",
+    "signature": "26f513c0"
+  },
+  "З-24": {
+    "file": "images/recipes/zav-24.webp",
+    "rev": "d2dd406d",
+    "signature": "a7c7f7f3"
+  },
+  "З-25": {
+    "file": "images/recipes/zav-25.webp",
+    "rev": "daf8cf9f",
+    "signature": "d72d4fb1"
+  },
+  "З-26": {
+    "file": "images/recipes/zav-26.webp",
+    "rev": "68bf971a",
+    "signature": "ab7dbc98"
+  },
+  "З-27": {
+    "file": "images/recipes/zav-27.webp",
+    "rev": "e5ea2ca3",
+    "signature": "ca2ed30a"
+  },
+  "З-28": {
+    "file": "images/recipes/zav-28.webp",
+    "rev": "4698e27b",
+    "signature": "af4bf3b5"
   },
   "З-29": {
     "file": "images/recipes/zav-29.webp",
-    "rev": "e246f242f1",
+    "rev": "0f2422f9",
     "signature": "e3de37d2"
   },
-  "О-20": {
-    "file": "images/recipes/osn-20.webp",
-    "rev": "03b9520ad7",
-    "signature": "3557fd49"
+  "З-30": {
+    "file": "images/recipes/zav-30.webp",
+    "rev": "d3d52b5d",
+    "signature": "7c285859"
+  },
+  "З-31": {
+    "file": "images/recipes/zav-31.webp",
+    "rev": "71093b00",
+    "signature": "1b1fc428"
+  },
+  "З-32": {
+    "file": "images/recipes/zav-32.webp",
+    "rev": "b78bbcc1",
+    "signature": "c1460534"
+  },
+  "З-33": {
+    "file": "images/recipes/zav-33.webp",
+    "rev": "794847f2",
+    "signature": "56fc7f64"
+  },
+  "З-34": {
+    "file": "images/recipes/zav-34.webp",
+    "rev": "83cb2b3a",
+    "signature": "8b26023f"
+  },
+  "З-35": {
+    "file": "images/recipes/zav-35.webp",
+    "rev": "1cd9e604",
+    "signature": "95c43a67"
+  },
+  "З-36": {
+    "file": "images/recipes/zav-36.webp",
+    "rev": "f15a4b40",
+    "signature": "1712e887"
+  },
+  "З-37": {
+    "file": "images/recipes/zav-37.webp",
+    "rev": "5b83cb8f",
+    "signature": "5ece833b"
   }
 });
 const DAY_IDS = DATA.days.map(d => d[0]);
@@ -371,6 +451,59 @@ function renderTagChips(){
   $('#tagChips').classList.add('open');
 }
 
+
+/* ---------- Возможные замены: справочные, без пересчёта рецепта ---------- */
+function recipeSubstitutions(r){
+  if(!r||!Array.isArray(r.ingredients))return [];
+  const out=[],seen=new Set(),book=String(r.num||'').charAt(0),title=String(r.title||'').toLowerCase();
+  const names=r.ingredients.map(i=>i.n);
+  const has=n=>names.some(x=>x===n);
+  const add=(key,from,to,tip)=>{
+    if(seen.has(key))return;
+    seen.add(key);out.push({from,to,tip});
+  };
+  for(const i of r.ingredients){
+    const n=String(i.n||''),lower=n.toLowerCase(),canon=DATA.ing2stock[n]||n;
+    if(canon==='Филе куриной грудки / индейки'){
+      if(/бедр|стейк.*индейк/i.test(n)){
+        add('poultry',n,'Филе того же отруба курицы или индейки','Сохрани сырой вес и толщину кусков. Время подстрой по готовности; внутри птицы не менее 74 °C.');
+      }else if(!/готов|запеч|из рукава/i.test(n)){
+        add('poultry',n,'Грудка курицы ↔ грудка индейки','Сохрани сырой вес, нарежь одинаково. Время зависит от толщины; внутри птицы не менее 74 °C.');
+      }
+    }
+    if(canon==='Фарш из птицы')add('mince',n,'Куриный фарш ↔ фарш индейки','1:1 по сырому весу. Жирность и сочность могут отличаться; доведи фарш до 74 °C внутри.');
+    if(canon==='Готовое запеченное филе грудки')add('cooked',n,'Готовое филе курицы ↔ индейки','1:1 по готовому весу. Используй заранее приготовленное и правильно хранившееся филе, не сырое.');
+    if(canon==='Сыр гауда'||canon==='Сыр чеддер'||canon==='Моцарелла для пиццы'){
+      const to=canon==='Моцарелла для пиццы'?'Гауда или чеддер':canon==='Сыр чеддер'?'Гауда или моцарелла для пиццы':'Моцарелла для пиццы или чеддер';
+      add('melting',n,to,'Начни с того же веса. Для плавления бери моцареллу с низкой влажностью; пармезан не заменяет её тягучесть. У чеддера более выраженный вкус.');
+    }
+    if(canon==='Сыр пармезан')add('parmesan',n,'Другой выдержанный твёрдый сыр','Например, грана падано. Начни с того же или меньшего веса, учитывая солёность. Для тягучей начинки нужен отдельный плавящийся сыр.');
+    if((book==='Г'||/салат|черри с моцареллой/i.test(title))&&(canon==='Моцарелла'||canon==='Фета')){
+      add('salad-cheese',n,canon==='Фета'?'Моцарелла в рассоле':'Фета','Примерно тот же вес; слей рассол. Фета солонее, дополнительно солить не обязательно.');
+    }
+    if(canon==='Томаты черри')add('tomato',n,'Обычные спелые помидоры','Тот же вес, нарежь небольшими кусочками. Для тостов, пиццы и тортильи убери лишний сок.');
+    if(canon==='Паста из твердых сортов (фузилли, спагетти)')add('pasta',n,'Другая форма пасты из твёрдых сортов','Тот же сухой вес. Время варки - по упаковке, для запеканок выбирай короткую форму.');
+    if(canon==='Рис круглозерный или жасмин')add('rice',n,'Рис жасмин ↔ круглозерный','Тот же сухой вес; скорректируй воду и время по инструкции на упаковке. Для блюд с рисом в одной форме учитывай его впитывание.');
+    if(canon==='Бананы'&&/смузи|шейк|овсянк/i.test(title))add('banana',n,'Свежий или замороженный банан','Тот же очищенный вес. Для смузи можно использовать замороженные ломтики, для каши разморозить заранее.');
+    if(canon==='Голубика свежая')add('blueberry',n,'Замороженная голубика/черника','Тот же вес; для холодной подачи сначала прогрей замороженные ягоды до кипения и остуди.');
+    if(canon==='Ягоды замороженные (вишня, клубника, черника)'||/ягоды замороженные|вишня замороженная|клубника замороженная|черника замороженная/i.test(n)){
+      add('berries',n,'Свежие ягоды того же вида','Тот же вес, вымыть. При замене вида ягод изменятся вкус и цвет; в выпечке учитывай количество сока.');
+    }
+    if(canon==='Греческий йогурт'&&/смузи|шейк|ночная овсянка|творожн.*крем/i.test(title))add('yogurt',n,'Мягкий творог без добавок','Начни с того же веса и измельчи в блендере. Если слишком густо, добавь немного предусмотренного рецептом молока.');
+    if(canon==='Оливковое масло для жарки')add('oil',n,'Рафинированное подсолнечное масло','1:1 по весу для жарки; вкус будет нейтральнее.');
+    if(canon==='Перец резаный замороженный')add('pepper',n,'Свежий сладкий перец','Тот же очищенный вес, нарежь аналогично. Свежий перец обычно требует немного больше времени, замороженный выделяет больше воды.');
+    if(canon==='Стручковая фасоль замороженная')add('beans',n,'Свежая стручковая фасоль','Тот же подготовленный вес. Удали кончики, доведи до полной готовности; время подстрой по толщине.');
+    if(canon==='Брокколи замороженная')add('broccoli',n,'Свежая брокколи','Тот же вес соцветий; нарежь одинаково. Время и количество выделяемой воды могут отличаться.');
+    if(canon==='Хлеб тостовый / бриоши')add('bread',n,'Обычный пшеничный тостовый хлеб ↔ бриошь','Тот же вес. Бриошь слаще и жирнее, поэтому для несладкой начинки обычно лучше обычный хлеб.');
+    if(canon==='Чеснок гранулированный')add('garlic',n,'Свежий чеснок','Ориентировочно 1 небольшой зубчик вместо ¼ ч. л. гранулированного. Свежий чеснок не пережаривай.');
+  }
+  return out;
+}
+function recipeSubstitutionHTML(r){
+  const list=recipeSubstitutions(r);if(!list.length)return '';
+  return '<details class="recipe-substitutions"><summary>Возможные замены ('+list.length+')</summary><div class="recipe-swap-list">'+list.map(x=>'<div class="recipe-swap"><div class="recipe-swap-from">'+esc(x.from)+'</div><div class="recipe-swap-to">→ '+esc(x.to)+'</div><p>'+esc(x.tip)+'</p></div>').join('')+'<p class="set-hint">Это подсказки, а не автоматические замены. КБЖУ, порции, запасы и покупки рассчитаны для исходного состава. При фактической замене проверь количества и состав самостоятельно.</p></div></details>';
+}
+
 function recipePhotoSignature(r){
   const s=JSON.stringify([r.title,r.ingredients.map(i=>[i.n,i.a]),r.steps]);
   let h=2166136261;
@@ -530,7 +663,7 @@ function openRecipeModal(num){
             '<span class="port-val" id="portVal"></span>' +
             '<button class="port-btn" data-action="port-inc" aria-label="Больше">'+I('plus',13)+'</button>' +
             '<span class="port-base">базово: '+esc(r.portionsText)+'</span></div>' +
-          '<div class="sect-h">Ингредиенты</div><div id="ingsWrap"></div><div id="pkgWrap"></div>' +
+          '<div class="sect-h">Ингредиенты</div><div id="ingsWrap"></div><div id="pkgWrap"></div>' + recipeSubstitutionHTML(r) +
           (av.mapped || av.unlinked.length ? '<div class="kbju-note" style="margin-top:9px">Запасы: зелёная точка - есть, жёлтая - мало, красная - нет, серая - не отмечено. «Не привязан» означает отсутствие связи с каталогом.</div>' : '') +
           '<div class="sect-h">Инвентарь</div><div class="inv-line">'+I('chef',15)+esc(r.inventory)+'</div>' +
           (tags ? '<div class="tagline">'+tags+'</div>' : '') +
@@ -2517,7 +2650,7 @@ function renderCooking(){
   const total=cookingTotals(c),n=c.containers;
   const macros=k=>'<b>'+fmtN(k.k)+' ккал</b> · Б '+fmtN(k.p)+' · Ж '+fmtN(k.f)+' · У '+fmtN(k.c)+' г';
   const divided=Object.fromEntries(Object.entries(total).map(([k,v])=>[k,v/n]));
-  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p><label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="0.5" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label><p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+'<p class="set-hint">Основные количества пересчитаны. Сложные количества и варианты явно помечены как базовые. Числа в шагах и время готовки остаются исходными; ориентируйся на ингредиенты и готовность блюда.</p><h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(r.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section><section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
+  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p><label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="0.5" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label><p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+'<p class="set-hint">Основные количества пересчитаны. Сложные количества и варианты явно помечены как базовые. Числа в шагах и время готовки остаются исходными; ориентируйся на ингредиенты и готовность блюда.</p>'+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(r.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section><section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
   updateCookWakeStatus();updateCookingTimers();
 }
 function timerListHTML(){
