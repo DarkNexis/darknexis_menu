@@ -74,12 +74,427 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.2';
+const APP_VERSION = '5.2.1';
 const RECIPE_PHOTOS = Object.freeze({
-  "О-20": {
-    "file": "images/recipes/osn-20.webp",
-    "rev": "73b6285c",
-    "signature": "3557fd49"
+  "З-01": {
+    "file": "images/recipes/zav-01.webp",
+    "rev": "4736fbed",
+    "signature": "ad47ace7"
+  },
+  "З-02": {
+    "file": "images/recipes/zav-02.webp",
+    "rev": "1146e3fd",
+    "signature": "b8027ea0"
+  },
+  "З-03": {
+    "file": "images/recipes/zav-03.webp",
+    "rev": "8fe0fab6",
+    "signature": "3a38ae79"
+  },
+  "З-04": {
+    "file": "images/recipes/zav-04.webp",
+    "rev": "d6715629",
+    "signature": "bb9cd113"
+  },
+  "З-05": {
+    "file": "images/recipes/zav-05.webp",
+    "rev": "2b0f8290",
+    "signature": "3598d22b"
+  },
+  "З-06": {
+    "file": "images/recipes/zav-06.webp",
+    "rev": "3969de9f",
+    "signature": "01438617"
+  },
+  "О-01": {
+    "file": "images/recipes/osn-01.webp",
+    "rev": "877c2ada",
+    "signature": "b7bd0ff9"
+  },
+  "О-02": {
+    "file": "images/recipes/osn-02.webp",
+    "rev": "064296c5",
+    "signature": "9c140fe7"
+  },
+  "О-03": {
+    "file": "images/recipes/osn-03.webp",
+    "rev": "856c7891",
+    "signature": "96b2a437"
+  },
+  "П-01": {
+    "file": "images/recipes/paket-01.webp",
+    "rev": "5a15b246",
+    "signature": "d68fb25d"
+  },
+  "П-02": {
+    "file": "images/recipes/paket-02.webp",
+    "rev": "6e3a23f4",
+    "signature": "817c4d36"
+  },
+  "П-03": {
+    "file": "images/recipes/paket-03.webp",
+    "rev": "952a6535",
+    "signature": "6ca7e56f"
+  },
+  "П-04": {
+    "file": "images/recipes/paket-04.webp",
+    "rev": "8d490be9",
+    "signature": "d8f04eb6"
+  },
+  "П-05": {
+    "file": "images/recipes/paket-05.webp",
+    "rev": "e0e22313",
+    "signature": "459f66b8"
+  },
+  "Г-01": {
+    "file": "images/recipes/garn-01.webp",
+    "rev": "9cfbfacf",
+    "signature": "bab41b5e"
+  },
+  "З-07": {
+    "file": "images/recipes/zav-07.webp",
+    "rev": "b632b4dd",
+    "signature": "fa6917c2"
+  },
+  "О-04": {
+    "file": "images/recipes/osn-04.webp",
+    "rev": "36095113",
+    "signature": "2ffc05df"
+  },
+  "О-08": {
+    "file": "images/recipes/osn-08.webp",
+    "rev": "dd9949a6",
+    "signature": "303cea35"
+  },
+  "Д-01": {
+    "file": "images/recipes/des-01.webp",
+    "rev": "8739226e",
+    "signature": "0430063f"
+  },
+  "З-08": {
+    "file": "images/recipes/zav-08.webp",
+    "rev": "1a15fd74",
+    "signature": "31e4d4e3"
+  },
+  "О-05": {
+    "file": "images/recipes/osn-05.webp",
+    "rev": "8fe145e8",
+    "signature": "96c8fda9"
+  },
+  "О-06": {
+    "file": "images/recipes/osn-06.webp",
+    "rev": "7433bc35",
+    "signature": "ad1defd2"
+  },
+  "О-07": {
+    "file": "images/recipes/osn-07.webp",
+    "rev": "255ff151",
+    "signature": "14c68713"
+  },
+  "Г-02": {
+    "file": "images/recipes/garn-02.webp",
+    "rev": "6047128f",
+    "signature": "fbf3e180"
+  },
+  "Г-03": {
+    "file": "images/recipes/garn-03.webp",
+    "rev": "1c3f53dc",
+    "signature": "255742e8"
+  },
+  "Г-04": {
+    "file": "images/recipes/garn-04.webp",
+    "rev": "0c54ce75",
+    "signature": "b5240959"
+  },
+  "М-01": {
+    "file": "images/recipes/myaso-01.webp",
+    "rev": "b373cf73",
+    "signature": "97dc804d"
+  },
+  "М-02": {
+    "file": "images/recipes/myaso-02.webp",
+    "rev": "c6b853ce",
+    "signature": "41cbfe2a"
+  },
+  "М-03": {
+    "file": "images/recipes/myaso-03.webp",
+    "rev": "5df3b56a",
+    "signature": "ac653e52"
+  },
+  "М-04": {
+    "file": "images/recipes/myaso-04.webp",
+    "rev": "33d8bd25",
+    "signature": "88de8684"
+  },
+  "Д-02": {
+    "file": "images/recipes/des-02.webp",
+    "rev": "7dbdfeb3",
+    "signature": "9a58fe19"
+  },
+  "Д-03": {
+    "file": "images/recipes/des-03.webp",
+    "rev": "3c84b8f7",
+    "signature": "ceb8ec94"
+  },
+  "Д-04": {
+    "file": "images/recipes/des-04.webp",
+    "rev": "423ea215",
+    "signature": "a8d1d5b6"
+  },
+  "Д-05": {
+    "file": "images/recipes/des-05.webp",
+    "rev": "5cbab9fc",
+    "signature": "94406ba5"
+  },
+  "З-09": {
+    "file": "images/recipes/zav-09.webp",
+    "rev": "1d8c1e2e",
+    "signature": "f67af7ca"
+  },
+  "З-10": {
+    "file": "images/recipes/zav-10.webp",
+    "rev": "c4ce287e",
+    "signature": "2e260880"
+  },
+  "З-11": {
+    "file": "images/recipes/zav-11.webp",
+    "rev": "87e4a404",
+    "signature": "c646f5b5"
+  },
+  "З-12": {
+    "file": "images/recipes/zav-12.webp",
+    "rev": "a236e76f",
+    "signature": "461df743"
+  },
+  "Г-05": {
+    "file": "images/recipes/garn-05.webp",
+    "rev": "a17a0de5",
+    "signature": "59789531"
+  },
+  "Г-06": {
+    "file": "images/recipes/garn-06.webp",
+    "rev": "d546432b",
+    "signature": "2f6362c2"
+  },
+  "П-06": {
+    "file": "images/recipes/paket-06.webp",
+    "rev": "429e6648",
+    "signature": "39b0c572"
+  },
+  "Д-06": {
+    "file": "images/recipes/des-06.webp",
+    "rev": "39130862",
+    "signature": "227ddb48"
+  },
+  "Д-07": {
+    "file": "images/recipes/des-07.webp",
+    "rev": "524d6579",
+    "signature": "9b4595a7"
+  },
+  "Д-08": {
+    "file": "images/recipes/des-08.webp",
+    "rev": "d7f4c146",
+    "signature": "b58ad5e9"
+  },
+  "О-09": {
+    "file": "images/recipes/osn-09.webp",
+    "rev": "f2167f66",
+    "signature": "7e71e89c"
+  },
+  "О-10": {
+    "file": "images/recipes/osn-10.webp",
+    "rev": "61e49980",
+    "signature": "af23badd"
+  },
+  "О-11": {
+    "file": "images/recipes/osn-11.webp",
+    "rev": "e78440c2",
+    "signature": "4dc88069"
+  },
+  "О-12": {
+    "file": "images/recipes/osn-12.webp",
+    "rev": "6d301497",
+    "signature": "05dcc020"
+  },
+  "О-13": {
+    "file": "images/recipes/osn-13.webp",
+    "rev": "c32af4ee",
+    "signature": "c5a5a7eb"
+  },
+  "О-14": {
+    "file": "images/recipes/osn-14.webp",
+    "rev": "38f741ef",
+    "signature": "50e9e523"
+  },
+  "О-15": {
+    "file": "images/recipes/osn-15.webp",
+    "rev": "2776d988",
+    "signature": "3744e7aa"
+  },
+  "Г-07": {
+    "file": "images/recipes/garn-07.webp",
+    "rev": "44d7e66f",
+    "signature": "f5ad0848"
+  },
+  "Г-08": {
+    "file": "images/recipes/garn-08.webp",
+    "rev": "b724a424",
+    "signature": "aab3e26e"
+  },
+  "Г-09": {
+    "file": "images/recipes/garn-09.webp",
+    "rev": "220e0d62",
+    "signature": "254a9912"
+  },
+  "Г-10": {
+    "file": "images/recipes/garn-10.webp",
+    "rev": "8c5e01f4",
+    "signature": "09983fbb"
+  },
+  "Г-11": {
+    "file": "images/recipes/garn-11.webp",
+    "rev": "63e8aae2",
+    "signature": "a081dc68"
+  },
+  "М-05": {
+    "file": "images/recipes/myaso-05.webp",
+    "rev": "ae32b339",
+    "signature": "0eee88bd"
+  },
+  "З-13": {
+    "file": "images/recipes/zav-13.webp",
+    "rev": "0350ca65",
+    "signature": "28e88a4b"
+  },
+  "Д-09": {
+    "file": "images/recipes/des-09.webp",
+    "rev": "0acb73f9",
+    "signature": "cc711cef"
+  },
+  "Д-10": {
+    "file": "images/recipes/des-10.webp",
+    "rev": "78be87d1",
+    "signature": "2c4bc140"
+  },
+  "Д-11": {
+    "file": "images/recipes/des-11.webp",
+    "rev": "52480273",
+    "signature": "27e847e4"
+  },
+  "П-07": {
+    "file": "images/recipes/paket-07.webp",
+    "rev": "3491d045",
+    "signature": "64386805"
+  },
+  "П-08": {
+    "file": "images/recipes/paket-08.webp",
+    "rev": "b4f52090",
+    "signature": "f953d476"
+  },
+  "З-14": {
+    "file": "images/recipes/zav-14.webp",
+    "rev": "b64aaa72",
+    "signature": "6f67e22a"
+  },
+  "З-15": {
+    "file": "images/recipes/zav-15.webp",
+    "rev": "ee8f95e9",
+    "signature": "063c39e2"
+  },
+  "О-16": {
+    "file": "images/recipes/osn-16.webp",
+    "rev": "e4a12812",
+    "signature": "58369a98"
+  },
+  "О-17": {
+    "file": "images/recipes/osn-17.webp",
+    "rev": "136217d4",
+    "signature": "f77d8ff5"
+  },
+  "О-18": {
+    "file": "images/recipes/osn-18.webp",
+    "rev": "938577fd",
+    "signature": "25c0bd67"
+  },
+  "П-09": {
+    "file": "images/recipes/paket-09.webp",
+    "rev": "f516923a",
+    "signature": "ca562151"
+  },
+  "П-10": {
+    "file": "images/recipes/paket-10.webp",
+    "rev": "86f516e8",
+    "signature": "e4c4f433"
+  },
+  "Г-12": {
+    "file": "images/recipes/garn-12.webp",
+    "rev": "e66b244c",
+    "signature": "739a7527"
+  },
+  "М-06": {
+    "file": "images/recipes/myaso-06.webp",
+    "rev": "fe1340c4",
+    "signature": "43e28f60"
+  },
+  "Д-12": {
+    "file": "images/recipes/des-12.webp",
+    "rev": "593f55bd",
+    "signature": "6360f87a"
+  },
+  "Д-13": {
+    "file": "images/recipes/des-13.webp",
+    "rev": "13021df5",
+    "signature": "3556b39c"
+  },
+  "Д-14": {
+    "file": "images/recipes/des-14.webp",
+    "rev": "0f489d1b",
+    "signature": "ffde97d2"
+  },
+  "Д-15": {
+    "file": "images/recipes/des-15.webp",
+    "rev": "2663251c",
+    "signature": "4cc83029"
+  },
+  "З-16": {
+    "file": "images/recipes/zav-16.webp",
+    "rev": "72aebb1a",
+    "signature": "eb463d47"
+  },
+  "О-19": {
+    "file": "images/recipes/osn-19.webp",
+    "rev": "41f6149c",
+    "signature": "664bc7e7"
+  },
+  "П-11": {
+    "file": "images/recipes/paket-11.webp",
+    "rev": "2b8e1078",
+    "signature": "6c251558"
+  },
+  "Г-13": {
+    "file": "images/recipes/garn-13.webp",
+    "rev": "ec9b9b1b",
+    "signature": "70735826"
+  },
+  "З-17": {
+    "file": "images/recipes/zav-17.webp",
+    "rev": "992daa43",
+    "signature": "58122b2c"
+  },
+  "З-18": {
+    "file": "images/recipes/zav-18.webp",
+    "rev": "4cf7391a",
+    "signature": "5b3646b9"
+  },
+  "Д-16": {
+    "file": "images/recipes/des-16.webp",
+    "rev": "2a7df88f",
+    "signature": "e10e19e2"
+  },
+  "Д-17": {
+    "file": "images/recipes/des-17.webp",
+    "rev": "8f8a2666",
+    "signature": "a5003b2a"
   },
   "З-19": {
     "file": "images/recipes/zav-19.webp",
@@ -161,6 +576,31 @@ const RECIPE_PHOTOS = Object.freeze({
     "rev": "83cb2b3a",
     "signature": "8b26023f"
   },
+  "О-20": {
+    "file": "images/recipes/osn-20.webp",
+    "rev": "73b6285c",
+    "signature": "3557fd49"
+  },
+  "О-21": {
+    "file": "images/recipes/osn-21.webp",
+    "rev": "b9eb6fd9",
+    "signature": "0b9c502f"
+  },
+  "О-22": {
+    "file": "images/recipes/osn-22.webp",
+    "rev": "70cdb950",
+    "signature": "4060e28a"
+  },
+  "Г-14": {
+    "file": "images/recipes/garn-14.webp",
+    "rev": "4c82c3f1",
+    "signature": "05afd320"
+  },
+  "Г-15": {
+    "file": "images/recipes/garn-15.webp",
+    "rev": "4406f551",
+    "signature": "8daa317c"
+  },
   "З-35": {
     "file": "images/recipes/zav-35.webp",
     "rev": "1cd9e604",
@@ -175,6 +615,11 @@ const RECIPE_PHOTOS = Object.freeze({
     "file": "images/recipes/zav-37.webp",
     "rev": "5b83cb8f",
     "signature": "5ece833b"
+  },
+  "Г-16": {
+    "file": "images/recipes/garn-16.webp",
+    "rev": "253ada74",
+    "signature": "e6a2816d"
   }
 });
 const DAY_IDS = DATA.days.map(d => d[0]);
