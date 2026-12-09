@@ -542,3 +542,28 @@ button.num:hover{background:var(--terra); color:#fff}
 .recipe-swap-to{font-size:14px;font-weight:800;color:var(--ink2);margin:3px 0}
 .recipe-swap p{font-size:12.5px;line-height:1.45;color:var(--ink);margin:4px 0}
 @media print{.recipe-substitutions:not([open]){display:none!important}}
+
+/* 5.3: alternative photo-first recipe tiles, independent of filters. */
+.catalog-mode{display:inline-flex;align-items:center;padding:3px;gap:3px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);margin-left:auto}
+.catalog-mode button{padding:7px 10px;min-height:34px;border-radius:8px;font-size:12px;font-weight:800;color:var(--ink2)}
+.catalog-mode button.on{background:var(--terra);color:#fff}
+#recipeGrid.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.recipe-tile{min-width:0;cursor:pointer}
+.recipe-tile::before{display:none}
+.recipe-tile .tile-main{display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:left;color:var(--ink);flex:1;min-width:0}
+.recipe-tile-photo{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--panel2)}
+.recipe-tile-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.recipe-tile .tile-title{font-family:'Lora',Georgia,serif;font-size:15px;line-height:1.35;font-weight:600;display:block;padding:10px 10px 7px;min-height:3.9em;overflow-wrap:anywhere}
+.recipe-tile:not(.has-photo) .tile-title{padding-top:16px;min-height:3.9em}
+.tile-footer{padding:0 10px 5px}
+.tile-footer .avail{font-size:11px;min-height:17px}
+.tile-actions{display:flex;align-items:center;justify-content:space-between;margin-top:3px}
+.tile-actions .favbtn,.tile-actions .fab{width:42px;height:42px}
+.tile-actions .tile-cook{color:var(--terra);background:var(--terra-soft)}
+.tile-main:focus-visible,.catalog-mode button:focus-visible,.tile-actions button:focus-visible{outline:2px solid var(--terra);outline-offset:-2px}
+.quantity-hint{margin:8px 0 11px;line-height:1.5}
+.quantity-hint[hidden]{display:none}
+@media(min-width:1450px){#recipeGrid.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1050px){#recipeGrid.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media(max-width:560px){#recipeGrid.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.recipe-tile .tile-title{font-size:13px;padding:8px 8px 5px}.tile-footer{padding:0 8px 4px}.catalog-mode{margin-left:0}}
+@media print{.catalog-mode,.tile-actions{display:none!important}}
