@@ -74,151 +74,734 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.4.2';
+const APP_VERSION = '5.5';
 const RECIPE_PHOTOS = Object.freeze({
-  "З-01": {"file":"images/recipes/zav-01.webp","rev":"4736fbed","signature":"ad47ace7"},
-  "З-02": {"file":"images/recipes/zav-02.webp","rev":"1146e3fd","signature":"b8027ea0"},
-  "З-03": {"file":"images/recipes/zav-03.webp","rev":"8fe0fab6","signature":"3a38ae79"},
-  "З-04": {"file":"images/recipes/zav-04.webp","rev":"d6715629","signature":"bb9cd113"},
-  "З-05": {"file":"images/recipes/zav-05.webp","rev":"2b0f8290","signature":"3598d22b"},
-  "З-06": {"file":"images/recipes/zav-06.webp","rev":"3969de9f","signature":"01438617"},
-  "О-01": {"file":"images/recipes/osn-01.webp","rev":"877c2ada","signature":"b7bd0ff9"},
-  "О-02": {"file":"images/recipes/osn-02.webp","rev":"064296c5","signature":"9c140fe7"},
-  "О-03": {"file":"images/recipes/osn-03.webp","rev":"856c7891","signature":"96b2a437"},
-  "П-01": {"file":"images/recipes/paket-01.webp","rev":"5a15b246","signature":"d68fb25d"},
-  "П-02": {"file":"images/recipes/paket-02.webp","rev":"6e3a23f4","signature":"817c4d36"},
-  "П-03": {"file":"images/recipes/paket-03.webp","rev":"952a6535","signature":"6ca7e56f"},
-  "П-04": {"file":"images/recipes/paket-04.webp","rev":"8d490be9","signature":"d8f04eb6"},
-  "П-05": {"file":"images/recipes/paket-05.webp","rev":"e0e22313","signature":"459f66b8"},
-  "Г-01": {"file":"images/recipes/garn-01.webp","rev":"9cfbfacf","signature":"bab41b5e"},
-  "З-07": {"file":"images/recipes/zav-07.webp","rev":"b632b4dd","signature":"fa6917c2"},
-  "О-04": {"file":"images/recipes/osn-04.webp","rev":"36095113","signature":"2ffc05df"},
-  "О-08": {"file":"images/recipes/osn-08.webp","rev":"dd9949a6","signature":"303cea35"},
-  "Д-01": {"file":"images/recipes/des-01.webp","rev":"8739226e","signature":"0430063f"},
-  "З-08": {"file":"images/recipes/zav-08.webp","rev":"1a15fd74","signature":"31e4d4e3"},
-  "О-05": {"file":"images/recipes/osn-05.webp","rev":"8fe145e8","signature":"96c8fda9"},
-  "О-06": {"file":"images/recipes/osn-06.webp","rev":"7433bc35","signature":"ad1defd2"},
-  "О-07": {"file":"images/recipes/osn-07.webp","rev":"255ff151","signature":"14c68713"},
-  "Г-02": {"file":"images/recipes/garn-02.webp","rev":"6047128f","signature":"fbf3e180"},
-  "Г-03": {"file":"images/recipes/garn-03.webp","rev":"1c3f53dc","signature":"255742e8"},
-  "Г-04": {"file":"images/recipes/garn-04.webp","rev":"0c54ce75","signature":"b5240959"},
-  "М-01": {"file":"images/recipes/myaso-01.webp","rev":"b373cf73","signature":"97dc804d"},
-  "М-02": {"file":"images/recipes/myaso-02.webp","rev":"c6b853ce","signature":"41cbfe2a"},
-  "М-03": {"file":"images/recipes/myaso-03.webp","rev":"5df3b56a","signature":"ac653e52"},
-  "М-04": {"file":"images/recipes/myaso-04.webp","rev":"33d8bd25","signature":"88de8684"},
-  "Д-02": {"file":"images/recipes/des-02.webp","rev":"7dbdfeb3","signature":"9a58fe19"},
-  "Д-03": {"file":"images/recipes/des-03.webp","rev":"3c84b8f7","signature":"ceb8ec94"},
-  "Д-04": {"file":"images/recipes/des-04.webp","rev":"423ea215","signature":"a8d1d5b6"},
-  "Д-05": {"file":"images/recipes/des-05.webp","rev":"5cbab9fc","signature":"94406ba5"},
-  "З-09": {"file":"images/recipes/zav-09.webp","rev":"1d8c1e2e","signature":"f67af7ca"},
-  "З-10": {"file":"images/recipes/zav-10.webp","rev":"c4ce287e","signature":"2e260880"},
-  "З-11": {"file":"images/recipes/zav-11.webp","rev":"87e4a404","signature":"c646f5b5"},
-  "З-12": {"file":"images/recipes/zav-12.webp","rev":"a236e76f","signature":"461df743"},
-  "Г-05": {"file":"images/recipes/garn-05.webp","rev":"a17a0de5","signature":"59789531"},
-  "Г-06": {"file":"images/recipes/garn-06.webp","rev":"d546432b","signature":"2f6362c2"},
-  "П-06": {"file":"images/recipes/paket-06.webp","rev":"429e6648","signature":"39b0c572"},
-  "Д-06": {"file":"images/recipes/des-06.webp","rev":"39130862","signature":"227ddb48"},
-  "Д-07": {"file":"images/recipes/des-07.webp","rev":"524d6579","signature":"9b4595a7"},
-  "Д-08": {"file":"images/recipes/des-08.webp","rev":"d7f4c146","signature":"b58ad5e9"},
-  "О-09": {"file":"images/recipes/osn-09.webp","rev":"f2167f66","signature":"7e71e89c"},
-  "О-10": {"file":"images/recipes/osn-10.webp","rev":"61e49980","signature":"af23badd"},
-  "О-11": {"file":"images/recipes/osn-11.webp","rev":"e78440c2","signature":"4dc88069"},
-  "О-12": {"file":"images/recipes/osn-12.webp","rev":"6d301497","signature":"05dcc020"},
-  "О-13": {"file":"images/recipes/osn-13.webp","rev":"c32af4ee","signature":"c5a5a7eb"},
-  "О-14": {"file":"images/recipes/osn-14.webp","rev":"38f741ef","signature":"50e9e523"},
-  "О-15": {"file":"images/recipes/osn-15.webp","rev":"2776d988","signature":"3744e7aa"},
-  "Г-07": {"file":"images/recipes/garn-07.webp","rev":"44d7e66f","signature":"f5ad0848"},
-  "Г-08": {"file":"images/recipes/garn-08.webp","rev":"b724a424","signature":"aab3e26e"},
-  "Г-09": {"file":"images/recipes/garn-09.webp","rev":"220e0d62","signature":"254a9912"},
-  "Г-10": {"file":"images/recipes/garn-10.webp","rev":"8c5e01f4","signature":"09983fbb"},
-  "Г-11": {"file":"images/recipes/garn-11.webp","rev":"63e8aae2","signature":"a081dc68"},
-  "М-05": {"file":"images/recipes/myaso-05.webp","rev":"ae32b339","signature":"0eee88bd"},
-  "З-13": {"file":"images/recipes/zav-13.webp","rev":"0350ca65","signature":"28e88a4b"},
-  "Д-09": {"file":"images/recipes/des-09.webp","rev":"0acb73f9","signature":"cc711cef"},
-  "Д-10": {"file":"images/recipes/des-10.webp","rev":"78be87d1","signature":"2c4bc140"},
-  "Д-11": {"file":"images/recipes/des-11.webp","rev":"52480273","signature":"27e847e4"},
-  "П-07": {"file":"images/recipes/paket-07.webp","rev":"3491d045","signature":"64386805"},
-  "П-08": {"file":"images/recipes/paket-08.webp","rev":"b4f52090","signature":"f953d476"},
-  "З-14": {"file":"images/recipes/zav-14.webp","rev":"b64aaa72","signature":"6f67e22a"},
-  "З-15": {"file":"images/recipes/zav-15.webp","rev":"ee8f95e9","signature":"063c39e2"},
-  "О-16": {"file":"images/recipes/osn-16.webp","rev":"e4a12812","signature":"58369a98"},
-  "О-17": {"file":"images/recipes/osn-17.webp","rev":"136217d4","signature":"f77d8ff5"},
-  "О-18": {"file":"images/recipes/osn-18.webp","rev":"938577fd","signature":"25c0bd67"},
-  "П-09": {"file":"images/recipes/paket-09.webp","rev":"f516923a","signature":"ca562151"},
-  "П-10": {"file":"images/recipes/paket-10.webp","rev":"86f516e8","signature":"e4c4f433"},
-  "Г-12": {"file":"images/recipes/garn-12.webp","rev":"e66b244c","signature":"739a7527"},
-  "М-06": {"file":"images/recipes/myaso-06.webp","rev":"fe1340c4","signature":"43e28f60"},
-  "Д-12": {"file":"images/recipes/des-12.webp","rev":"593f55bd","signature":"6360f87a"},
-  "Д-13": {"file":"images/recipes/des-13.webp","rev":"13021df5","signature":"3556b39c"},
-  "Д-14": {"file":"images/recipes/des-14.webp","rev":"0f489d1b","signature":"ffde97d2"},
-  "Д-15": {"file":"images/recipes/des-15.webp","rev":"2663251c","signature":"4cc83029"},
-  "З-16": {"file":"images/recipes/zav-16.webp","rev":"72aebb1a","signature":"eb463d47"},
-  "О-19": {"file":"images/recipes/osn-19.webp","rev":"41f6149c","signature":"664bc7e7"},
-  "П-11": {"file":"images/recipes/paket-11.webp","rev":"2b8e1078","signature":"6c251558"},
-  "Г-13": {"file":"images/recipes/garn-13.webp","rev":"ec9b9b1b","signature":"70735826"},
-  "З-17": {"file":"images/recipes/zav-17.webp","rev":"992daa43","signature":"58122b2c"},
-  "З-18": {"file":"images/recipes/zav-18.webp","rev":"4cf7391a","signature":"5b3646b9"},
-  "Д-16": {"file":"images/recipes/des-16.webp","rev":"2a7df88f","signature":"e10e19e2"},
-  "Д-17": {"file":"images/recipes/des-17.webp","rev":"8f8a2666","signature":"a5003b2a"},
-  "З-19": {"file":"images/recipes/zav-19.webp","rev":"89a61c6f","signature":"40493b62"},
-  "З-20": {"file":"images/recipes/zav-20.webp","rev":"1a5443a1","signature":"e7845e61"},
-  "З-21": {"file":"images/recipes/zav-21.webp","rev":"94f424ac","signature":"1347360c"},
-  "З-22": {"file":"images/recipes/zav-22.webp","rev":"5b5e7911","signature":"952464af"},
-  "З-23": {"file":"images/recipes/zav-23.webp","rev":"62015bac","signature":"26f513c0"},
-  "З-24": {"file":"images/recipes/zav-24.webp","rev":"d2dd406d","signature":"a7c7f7f3"},
-  "З-25": {"file":"images/recipes/zav-25.webp","rev":"daf8cf9f","signature":"d72d4fb1"},
-  "З-26": {"file":"images/recipes/zav-26.webp","rev":"68bf971a","signature":"ab7dbc98"},
-  "З-27": {"file":"images/recipes/zav-27.webp","rev":"e5ea2ca3","signature":"ca2ed30a"},
-  "З-28": {"file":"images/recipes/zav-28.webp","rev":"4698e27b","signature":"af4bf3b5"},
-  "З-29": {"file":"images/recipes/zav-29.webp","rev":"0f2422f9","signature":"e3de37d2"},
-  "З-30": {"file":"images/recipes/zav-30.webp","rev":"d3d52b5d","signature":"7c285859"},
-  "З-31": {"file":"images/recipes/zav-31.webp","rev":"71093b00","signature":"1b1fc428"},
-  "З-32": {"file":"images/recipes/zav-32.webp","rev":"b78bbcc1","signature":"c1460534"},
-  "З-33": {"file":"images/recipes/zav-33.webp","rev":"794847f2","signature":"56fc7f64"},
-  "З-34": {"file":"images/recipes/zav-34.webp","rev":"83cb2b3a","signature":"8b26023f"},
-  "О-20": {"file":"images/recipes/osn-20.webp","rev":"73b6285c","signature":"3557fd49"},
-  "О-21": {"file":"images/recipes/osn-21.webp","rev":"b9eb6fd9","signature":"0b9c502f"},
-  "О-22": {"file":"images/recipes/osn-22.webp","rev":"70cdb950","signature":"4060e28a"},
-  "Г-14": {"file":"images/recipes/garn-14.webp","rev":"4c82c3f1","signature":"05afd320"},
-  "Г-15": {"file":"images/recipes/garn-15.webp","rev":"4406f551","signature":"8daa317c"},
-  "З-35": {"file":"images/recipes/zav-35.webp","rev":"1cd9e604","signature":"95c43a67"},
-  "З-36": {"file":"images/recipes/zav-36.webp","rev":"f15a4b40","signature":"1712e887"},
-  "З-37": {"file":"images/recipes/zav-37.webp","rev":"5b83cb8f","signature":"5ece833b"},
-  "Г-16": {"file":"images/recipes/garn-16.webp","rev":"253ada74","signature":"e6a2816d"},
-  "О-23": {"file":"images/recipes/osn-23.webp","rev":"cc59e24c","signature":"7229ac3b"},
-  "О-24": {"file":"images/recipes/osn-24.webp","rev":"6d8f8599","signature":"597a25b4"},
-  "О-25": {"file":"images/recipes/osn-25.webp","rev":"a9c8204a","signature":"a114460b"},
-  "О-26": {"file":"images/recipes/osn-26.webp","rev":"3e319bd4","signature":"a2a24826"},
-  "О-27": {"file":"images/recipes/osn-27.webp","rev":"c9ad825d","signature":"1407fdd1"},
-  "О-28": {"file":"images/recipes/osn-28.webp","rev":"d4b8158e","signature":"7ab279bf"},
-  "О-29": {"file":"images/recipes/osn-29.webp","rev":"162b55e9","signature":"8747c4c0"},
-  "О-30": {"file":"images/recipes/osn-30.webp","rev":"7749b97d","signature":"8381b3a8"},
-  "О-31": {"file":"images/recipes/osn-31.webp","rev":"45dca201","signature":"9df52823"},
-  "О-32": {"file":"images/recipes/osn-32.webp","rev":"a65f4fab","signature":"668c4a52"},
-  "О-33": {"file":"images/recipes/osn-33.webp","rev":"3e339b14","signature":"2b3ec6db"},
-  "О-34": {"file":"images/recipes/osn-34.webp","rev":"6bdc19a9","signature":"a32a5c1b"},
-  "О-35": {"file":"images/recipes/osn-35.webp","rev":"19b1c62e","signature":"9cb3fdbe"},
-  "О-36": {"file":"images/recipes/osn-36.webp","rev":"44040a5a","signature":"3db50cba"},
-  "О-37": {"file":"images/recipes/osn-37.webp","rev":"9287ee41","signature":"714bef33"},
-  "О-38": {"file":"images/recipes/osn-38.webp","rev":"7ab65751","signature":"8a29bda9"},
-  "О-39": {"file":"images/recipes/osn-39.webp","rev":"a038e89e","signature":"2085de98"},
-  "О-40": {"file":"images/recipes/osn-40.webp","rev":"19de85e9","signature":"b2f335b2"},
-  "О-41": {"file":"images/recipes/osn-41.webp","rev":"49526799","signature":"1d806f13"},
-  "О-42": {"file":"images/recipes/osn-42.webp","rev":"9b8a5e6b","signature":"a5cbd75e"},
-  "О-43": {"file":"images/recipes/osn-43.webp","rev":"c97af59a","signature":"c901fff0"},
-  "О-44": {"file":"images/recipes/osn-44.webp","rev":"c8262c8e","signature":"90e72f30"},
-  "О-45": {"file":"images/recipes/osn-45.webp","rev":"31172600","signature":"cce164d0"},
-  "О-46": {"file":"images/recipes/osn-46.webp","rev":"a4a72050","signature":"f0cd06f3"},
-  "О-47": {"file":"images/recipes/osn-47.webp","rev":"a01b563f","signature":"8813c7ce"},
-  "О-48": {"file":"images/recipes/osn-48.webp","rev":"23d0f383","signature":"53b412cb"},
-  "С-01": {"file":"images/recipes/sauce-01.webp","rev":"37d63d5d","signature":"8a4e0447"},
-  "С-02": {"file":"images/recipes/sauce-02.webp","rev":"55ddd6fe","signature":"3e6b0720"},
-  "С-03": {"file":"images/recipes/sauce-03.webp","rev":"3133f986","signature":"49ea686a"},
-  "С-04": {"file":"images/recipes/sauce-04.webp","rev":"4b7cc853","signature":"163a65d5"},
-  "С-05": {"file":"images/recipes/sauce-05.webp","rev":"40a1d414","signature":"bdf9c720"},
-  "С-06": {"file":"images/recipes/sauce-06.webp","rev":"944ccd3d","signature":"b313dc9d"},
-  "С-07": {"file":"images/recipes/sauce-07.webp","rev":"69f17422","signature":"64b7cf4f"},
-  "С-08": {"file":"images/recipes/sauce-08.webp","rev":"e23b0958","signature":"3365f229"}
+  "З-01": {
+    "file": "images/recipes/zav-01.webp",
+    "rev": "4736fbed",
+    "signature": "ad47ace7"
+  },
+  "З-02": {
+    "file": "images/recipes/zav-02.webp",
+    "rev": "1146e3fd",
+    "signature": "b8027ea0"
+  },
+  "З-03": {
+    "file": "images/recipes/zav-03.webp",
+    "rev": "8fe0fab6",
+    "signature": "3a38ae79"
+  },
+  "З-04": {
+    "file": "images/recipes/zav-04.webp",
+    "rev": "d6715629",
+    "signature": "bb9cd113"
+  },
+  "З-05": {
+    "file": "images/recipes/zav-05.webp",
+    "rev": "2b0f8290",
+    "signature": "3598d22b"
+  },
+  "З-06": {
+    "file": "images/recipes/zav-06.webp",
+    "rev": "3969de9f",
+    "signature": "01438617"
+  },
+  "О-01": {
+    "file": "images/recipes/osn-01.webp",
+    "rev": "877c2ada",
+    "signature": "b7bd0ff9"
+  },
+  "О-02": {
+    "file": "images/recipes/osn-02.webp",
+    "rev": "064296c5",
+    "signature": "8b02e4c1",
+    "previousSignature": "9c140fe7"
+  },
+  "О-03": {
+    "file": "images/recipes/osn-03.webp",
+    "rev": "856c7891",
+    "signature": "96b2a437"
+  },
+  "П-01": {
+    "file": "images/recipes/paket-01.webp",
+    "rev": "5a15b246",
+    "signature": "d68fb25d"
+  },
+  "П-02": {
+    "file": "images/recipes/paket-02.webp",
+    "rev": "6e3a23f4",
+    "signature": "817c4d36"
+  },
+  "П-03": {
+    "file": "images/recipes/paket-03.webp",
+    "rev": "952a6535",
+    "signature": "6ca7e56f"
+  },
+  "П-04": {
+    "file": "images/recipes/paket-04.webp",
+    "rev": "8d490be9",
+    "signature": "d8f04eb6"
+  },
+  "П-05": {
+    "file": "images/recipes/paket-05.webp",
+    "rev": "e0e22313",
+    "signature": "459f66b8"
+  },
+  "Г-01": {
+    "file": "images/recipes/garn-01.webp",
+    "rev": "9cfbfacf",
+    "signature": "bab41b5e"
+  },
+  "З-07": {
+    "file": "images/recipes/zav-07.webp",
+    "rev": "b632b4dd",
+    "signature": "fa6917c2"
+  },
+  "О-04": {
+    "file": "images/recipes/osn-04.webp",
+    "rev": "36095113",
+    "signature": "2ffc05df"
+  },
+  "О-08": {
+    "file": "images/recipes/osn-08.webp",
+    "rev": "dd9949a6",
+    "signature": "303cea35"
+  },
+  "Д-01": {
+    "file": "images/recipes/des-01.webp",
+    "rev": "8739226e",
+    "signature": "0430063f"
+  },
+  "З-08": {
+    "file": "images/recipes/zav-08.webp",
+    "rev": "1a15fd74",
+    "signature": "31e4d4e3"
+  },
+  "О-05": {
+    "file": "images/recipes/osn-05.webp",
+    "rev": "8fe145e8",
+    "signature": "96c8fda9"
+  },
+  "О-06": {
+    "file": "images/recipes/osn-06.webp",
+    "rev": "7433bc35",
+    "signature": "ad1defd2"
+  },
+  "О-07": {
+    "file": "images/recipes/osn-07.webp",
+    "rev": "255ff151",
+    "signature": "14c68713"
+  },
+  "Г-02": {
+    "file": "images/recipes/garn-02.webp",
+    "rev": "6047128f",
+    "signature": "fbf3e180"
+  },
+  "Г-03": {
+    "file": "images/recipes/garn-03.webp",
+    "rev": "1c3f53dc",
+    "signature": "255742e8"
+  },
+  "Г-04": {
+    "file": "images/recipes/garn-04.webp",
+    "rev": "0c54ce75",
+    "signature": "b5240959"
+  },
+  "М-01": {
+    "file": "images/recipes/myaso-01.webp",
+    "rev": "b373cf73",
+    "signature": "97dc804d"
+  },
+  "М-02": {
+    "file": "images/recipes/myaso-02.webp",
+    "rev": "c6b853ce",
+    "signature": "41cbfe2a"
+  },
+  "М-03": {
+    "file": "images/recipes/myaso-03.webp",
+    "rev": "5df3b56a",
+    "signature": "ac653e52"
+  },
+  "М-04": {
+    "file": "images/recipes/myaso-04.webp",
+    "rev": "33d8bd25",
+    "signature": "88de8684"
+  },
+  "Д-02": {
+    "file": "images/recipes/des-02.webp",
+    "rev": "7dbdfeb3",
+    "signature": "9a58fe19"
+  },
+  "Д-03": {
+    "file": "images/recipes/des-03.webp",
+    "rev": "3c84b8f7",
+    "signature": "ceb8ec94"
+  },
+  "Д-04": {
+    "file": "images/recipes/des-04.webp",
+    "rev": "423ea215",
+    "signature": "a8d1d5b6"
+  },
+  "Д-05": {
+    "file": "images/recipes/des-05.webp",
+    "rev": "5cbab9fc",
+    "signature": "94406ba5"
+  },
+  "З-09": {
+    "file": "images/recipes/zav-09.webp",
+    "rev": "1d8c1e2e",
+    "signature": "f67af7ca"
+  },
+  "З-10": {
+    "file": "images/recipes/zav-10.webp",
+    "rev": "c4ce287e",
+    "signature": "2e260880"
+  },
+  "З-11": {
+    "file": "images/recipes/zav-11.webp",
+    "rev": "87e4a404",
+    "signature": "c646f5b5"
+  },
+  "З-12": {
+    "file": "images/recipes/zav-12.webp",
+    "rev": "a236e76f",
+    "signature": "461df743"
+  },
+  "Г-05": {
+    "file": "images/recipes/garn-05.webp",
+    "rev": "a17a0de5",
+    "signature": "59789531"
+  },
+  "Г-06": {
+    "file": "images/recipes/garn-06.webp",
+    "rev": "d546432b",
+    "signature": "2f6362c2"
+  },
+  "П-06": {
+    "file": "images/recipes/paket-06.webp",
+    "rev": "429e6648",
+    "signature": "39b0c572"
+  },
+  "Д-06": {
+    "file": "images/recipes/des-06.webp",
+    "rev": "39130862",
+    "signature": "227ddb48"
+  },
+  "Д-07": {
+    "file": "images/recipes/des-07.webp",
+    "rev": "524d6579",
+    "signature": "9b4595a7"
+  },
+  "Д-08": {
+    "file": "images/recipes/des-08.webp",
+    "rev": "d7f4c146",
+    "signature": "b58ad5e9"
+  },
+  "О-09": {
+    "file": "images/recipes/osn-09.webp",
+    "rev": "f2167f66",
+    "signature": "7e71e89c"
+  },
+  "О-10": {
+    "file": "images/recipes/osn-10.webp",
+    "rev": "61e49980",
+    "signature": "af23badd"
+  },
+  "О-11": {
+    "file": "images/recipes/osn-11.webp",
+    "rev": "e78440c2",
+    "signature": "4dc88069"
+  },
+  "О-12": {
+    "file": "images/recipes/osn-12.webp",
+    "rev": "6d301497",
+    "signature": "05dcc020"
+  },
+  "О-13": {
+    "file": "images/recipes/osn-13.webp",
+    "rev": "c32af4ee",
+    "signature": "c5a5a7eb"
+  },
+  "О-14": {
+    "file": "images/recipes/osn-14.webp",
+    "rev": "38f741ef",
+    "signature": "50e9e523"
+  },
+  "О-15": {
+    "file": "images/recipes/osn-15.webp",
+    "rev": "2776d988",
+    "signature": "3744e7aa"
+  },
+  "Г-07": {
+    "file": "images/recipes/garn-07.webp",
+    "rev": "44d7e66f",
+    "signature": "f5ad0848"
+  },
+  "Г-08": {
+    "file": "images/recipes/garn-08.webp",
+    "rev": "b724a424",
+    "signature": "aab3e26e"
+  },
+  "Г-09": {
+    "file": "images/recipes/garn-09.webp",
+    "rev": "220e0d62",
+    "signature": "254a9912"
+  },
+  "Г-10": {
+    "file": "images/recipes/garn-10.webp",
+    "rev": "8c5e01f4",
+    "signature": "09983fbb"
+  },
+  "Г-11": {
+    "file": "images/recipes/garn-11.webp",
+    "rev": "63e8aae2",
+    "signature": "a081dc68"
+  },
+  "М-05": {
+    "file": "images/recipes/myaso-05.webp",
+    "rev": "ae32b339",
+    "signature": "0eee88bd"
+  },
+  "З-13": {
+    "file": "images/recipes/zav-13.webp",
+    "rev": "0350ca65",
+    "signature": "28e88a4b"
+  },
+  "Д-09": {
+    "file": "images/recipes/des-09.webp",
+    "rev": "0acb73f9",
+    "signature": "cc711cef"
+  },
+  "Д-10": {
+    "file": "images/recipes/des-10.webp",
+    "rev": "78be87d1",
+    "signature": "2c4bc140"
+  },
+  "Д-11": {
+    "file": "images/recipes/des-11.webp",
+    "rev": "52480273",
+    "signature": "27e847e4"
+  },
+  "П-07": {
+    "file": "images/recipes/paket-07.webp",
+    "rev": "3491d045",
+    "signature": "64386805"
+  },
+  "П-08": {
+    "file": "images/recipes/paket-08.webp",
+    "rev": "b4f52090",
+    "signature": "ad598a31",
+    "previousSignature": "f953d476"
+  },
+  "З-14": {
+    "file": "images/recipes/zav-14.webp",
+    "rev": "b64aaa72",
+    "signature": "6f67e22a"
+  },
+  "З-15": {
+    "file": "images/recipes/zav-15.webp",
+    "rev": "ee8f95e9",
+    "signature": "063c39e2"
+  },
+  "О-16": {
+    "file": "images/recipes/osn-16.webp",
+    "rev": "e4a12812",
+    "signature": "58369a98"
+  },
+  "О-17": {
+    "file": "images/recipes/osn-17.webp",
+    "rev": "136217d4",
+    "signature": "f77d8ff5"
+  },
+  "О-18": {
+    "file": "images/recipes/osn-18.webp",
+    "rev": "938577fd",
+    "signature": "25c0bd67"
+  },
+  "П-09": {
+    "file": "images/recipes/paket-09.webp",
+    "rev": "f516923a",
+    "signature": "ca562151"
+  },
+  "П-10": {
+    "file": "images/recipes/paket-10.webp",
+    "rev": "86f516e8",
+    "signature": "e4c4f433"
+  },
+  "Г-12": {
+    "file": "images/recipes/garn-12.webp",
+    "rev": "e66b244c",
+    "signature": "739a7527"
+  },
+  "М-06": {
+    "file": "images/recipes/myaso-06.webp",
+    "rev": "fe1340c4",
+    "signature": "43e28f60"
+  },
+  "Д-12": {
+    "file": "images/recipes/des-12.webp",
+    "rev": "593f55bd",
+    "signature": "6360f87a"
+  },
+  "Д-13": {
+    "file": "images/recipes/des-13.webp",
+    "rev": "13021df5",
+    "signature": "3556b39c"
+  },
+  "Д-14": {
+    "file": "images/recipes/des-14.webp",
+    "rev": "0f489d1b",
+    "signature": "ffde97d2"
+  },
+  "Д-15": {
+    "file": "images/recipes/des-15.webp",
+    "rev": "2663251c",
+    "signature": "4cc83029"
+  },
+  "З-16": {
+    "file": "images/recipes/zav-16.webp",
+    "rev": "72aebb1a",
+    "signature": "eb463d47"
+  },
+  "О-19": {
+    "file": "images/recipes/osn-19.webp",
+    "rev": "41f6149c",
+    "signature": "664bc7e7"
+  },
+  "П-11": {
+    "file": "images/recipes/paket-11.webp",
+    "rev": "2b8e1078",
+    "signature": "6c251558"
+  },
+  "Г-13": {
+    "file": "images/recipes/garn-13.webp",
+    "rev": "ec9b9b1b",
+    "signature": "70735826"
+  },
+  "З-17": {
+    "file": "images/recipes/zav-17.webp",
+    "rev": "992daa43",
+    "signature": "58122b2c"
+  },
+  "З-18": {
+    "file": "images/recipes/zav-18.webp",
+    "rev": "4cf7391a",
+    "signature": "5b3646b9"
+  },
+  "Д-16": {
+    "file": "images/recipes/des-16.webp",
+    "rev": "2a7df88f",
+    "signature": "e10e19e2"
+  },
+  "Д-17": {
+    "file": "images/recipes/des-17.webp",
+    "rev": "8f8a2666",
+    "signature": "a5003b2a"
+  },
+  "З-19": {
+    "file": "images/recipes/zav-19.webp",
+    "rev": "89a61c6f",
+    "signature": "40493b62"
+  },
+  "З-20": {
+    "file": "images/recipes/zav-20.webp",
+    "rev": "1a5443a1",
+    "signature": "e7845e61"
+  },
+  "З-21": {
+    "file": "images/recipes/zav-21.webp",
+    "rev": "94f424ac",
+    "signature": "1347360c"
+  },
+  "З-22": {
+    "file": "images/recipes/zav-22.webp",
+    "rev": "5b5e7911",
+    "signature": "952464af"
+  },
+  "З-23": {
+    "file": "images/recipes/zav-23.webp",
+    "rev": "62015bac",
+    "signature": "26f513c0"
+  },
+  "З-24": {
+    "file": "images/recipes/zav-24.webp",
+    "rev": "d2dd406d",
+    "signature": "a7c7f7f3"
+  },
+  "З-25": {
+    "file": "images/recipes/zav-25.webp",
+    "rev": "daf8cf9f",
+    "signature": "d72d4fb1"
+  },
+  "З-26": {
+    "file": "images/recipes/zav-26.webp",
+    "rev": "68bf971a",
+    "signature": "ab7dbc98"
+  },
+  "З-27": {
+    "file": "images/recipes/zav-27.webp",
+    "rev": "e5ea2ca3",
+    "signature": "ca2ed30a"
+  },
+  "З-28": {
+    "file": "images/recipes/zav-28.webp",
+    "rev": "4698e27b",
+    "signature": "af4bf3b5"
+  },
+  "З-29": {
+    "file": "images/recipes/zav-29.webp",
+    "rev": "0f2422f9",
+    "signature": "e3de37d2"
+  },
+  "З-30": {
+    "file": "images/recipes/zav-30.webp",
+    "rev": "d3d52b5d",
+    "signature": "7c285859"
+  },
+  "З-31": {
+    "file": "images/recipes/zav-31.webp",
+    "rev": "71093b00",
+    "signature": "1b1fc428"
+  },
+  "З-32": {
+    "file": "images/recipes/zav-32.webp",
+    "rev": "b78bbcc1",
+    "signature": "c1460534"
+  },
+  "З-33": {
+    "file": "images/recipes/zav-33.webp",
+    "rev": "794847f2",
+    "signature": "56fc7f64"
+  },
+  "З-34": {
+    "file": "images/recipes/zav-34.webp",
+    "rev": "83cb2b3a",
+    "signature": "8b26023f"
+  },
+  "О-20": {
+    "file": "images/recipes/osn-20.webp",
+    "rev": "73b6285c",
+    "signature": "3557fd49"
+  },
+  "О-21": {
+    "file": "images/recipes/osn-21.webp",
+    "rev": "b9eb6fd9",
+    "signature": "0b9c502f"
+  },
+  "О-22": {
+    "file": "images/recipes/osn-22.webp",
+    "rev": "70cdb950",
+    "signature": "4060e28a"
+  },
+  "Г-14": {
+    "file": "images/recipes/garn-14.webp",
+    "rev": "4c82c3f1",
+    "signature": "05afd320"
+  },
+  "Г-15": {
+    "file": "images/recipes/garn-15.webp",
+    "rev": "4406f551",
+    "signature": "8daa317c"
+  },
+  "З-35": {
+    "file": "images/recipes/zav-35.webp",
+    "rev": "1cd9e604",
+    "signature": "95c43a67"
+  },
+  "З-36": {
+    "file": "images/recipes/zav-36.webp",
+    "rev": "f15a4b40",
+    "signature": "1712e887"
+  },
+  "З-37": {
+    "file": "images/recipes/zav-37.webp",
+    "rev": "5b83cb8f",
+    "signature": "5ece833b"
+  },
+  "Г-16": {
+    "file": "images/recipes/garn-16.webp",
+    "rev": "253ada74",
+    "signature": "e6a2816d"
+  },
+  "О-23": {
+    "file": "images/recipes/osn-23.webp",
+    "rev": "cc59e24c",
+    "signature": "7229ac3b"
+  },
+  "О-24": {
+    "file": "images/recipes/osn-24.webp",
+    "rev": "6d8f8599",
+    "signature": "597a25b4"
+  },
+  "О-25": {
+    "file": "images/recipes/osn-25.webp",
+    "rev": "a9c8204a",
+    "signature": "009ce2ff",
+    "previousSignature": "a114460b"
+  },
+  "О-26": {
+    "file": "images/recipes/osn-26.webp",
+    "rev": "3e319bd4",
+    "signature": "a2a24826"
+  },
+  "О-27": {
+    "file": "images/recipes/osn-27.webp",
+    "rev": "c9ad825d",
+    "signature": "1407fdd1"
+  },
+  "О-28": {
+    "file": "images/recipes/osn-28.webp",
+    "rev": "d4b8158e",
+    "signature": "7ab279bf"
+  },
+  "О-29": {
+    "file": "images/recipes/osn-29.webp",
+    "rev": "162b55e9",
+    "signature": "9cada666",
+    "previousSignature": "8747c4c0"
+  },
+  "О-30": {
+    "file": "images/recipes/osn-30.webp",
+    "rev": "7749b97d",
+    "signature": "f3aaa036",
+    "previousSignature": "8381b3a8"
+  },
+  "О-31": {
+    "file": "images/recipes/osn-31.webp",
+    "rev": "45dca201",
+    "signature": "9df52823"
+  },
+  "О-32": {
+    "file": "images/recipes/osn-32.webp",
+    "rev": "a65f4fab",
+    "signature": "cad4b69c",
+    "previousSignature": "668c4a52"
+  },
+  "О-33": {
+    "file": "images/recipes/osn-33.webp",
+    "rev": "3e339b14",
+    "signature": "2b3ec6db"
+  },
+  "О-34": {
+    "file": "images/recipes/osn-34.webp",
+    "rev": "6bdc19a9",
+    "signature": "a32a5c1b"
+  },
+  "О-35": {
+    "file": "images/recipes/osn-35.webp",
+    "rev": "19b1c62e",
+    "signature": "5a7d82d6",
+    "previousSignature": "9cb3fdbe"
+  },
+  "О-36": {
+    "file": "images/recipes/osn-36.webp",
+    "rev": "44040a5a",
+    "signature": "3db50cba"
+  },
+  "О-37": {
+    "file": "images/recipes/osn-37.webp",
+    "rev": "9287ee41",
+    "signature": "714bef33"
+  },
+  "О-38": {
+    "file": "images/recipes/osn-38.webp",
+    "rev": "7ab65751",
+    "signature": "8a29bda9"
+  },
+  "О-39": {
+    "file": "images/recipes/osn-39.webp",
+    "rev": "a038e89e",
+    "signature": "e9947170",
+    "previousSignature": "2085de98"
+  },
+  "О-40": {
+    "file": "images/recipes/osn-40.webp",
+    "rev": "19de85e9",
+    "signature": "0d1290de",
+    "previousSignature": "b2f335b2"
+  },
+  "О-41": {
+    "file": "images/recipes/osn-41.webp",
+    "rev": "49526799",
+    "signature": "1d806f13"
+  },
+  "О-42": {
+    "file": "images/recipes/osn-42.webp",
+    "rev": "9b8a5e6b",
+    "signature": "a5cbd75e"
+  },
+  "О-43": {
+    "file": "images/recipes/osn-43.webp",
+    "rev": "c97af59a",
+    "signature": "c901fff0"
+  },
+  "О-44": {
+    "file": "images/recipes/osn-44.webp",
+    "rev": "c8262c8e",
+    "signature": "24caf1de",
+    "previousSignature": "90e72f30"
+  },
+  "О-45": {
+    "file": "images/recipes/osn-45.webp",
+    "rev": "31172600",
+    "signature": "cce164d0"
+  },
+  "О-46": {
+    "file": "images/recipes/osn-46.webp",
+    "rev": "a4a72050",
+    "signature": "de3bef5a",
+    "previousSignature": "f0cd06f3"
+  },
+  "О-47": {
+    "file": "images/recipes/osn-47.webp",
+    "rev": "a01b563f",
+    "signature": "8813c7ce"
+  },
+  "О-48": {
+    "file": "images/recipes/osn-48.webp",
+    "rev": "23d0f383",
+    "signature": "53b412cb"
+  },
+  "С-01": {
+    "file": "images/recipes/sauce-01.webp",
+    "rev": "37d63d5d",
+    "signature": "8a4e0447"
+  },
+  "С-02": {
+    "file": "images/recipes/sauce-02.webp",
+    "rev": "55ddd6fe",
+    "signature": "3e6b0720"
+  },
+  "С-03": {
+    "file": "images/recipes/sauce-03.webp",
+    "rev": "3133f986",
+    "signature": "49ea686a"
+  },
+  "С-04": {
+    "file": "images/recipes/sauce-04.webp",
+    "rev": "4b7cc853",
+    "signature": "163a65d5"
+  },
+  "С-05": {
+    "file": "images/recipes/sauce-05.webp",
+    "rev": "40a1d414",
+    "signature": "bdf9c720"
+  },
+  "С-06": {
+    "file": "images/recipes/sauce-06.webp",
+    "rev": "944ccd3d",
+    "signature": "b313dc9d"
+  },
+  "С-07": {
+    "file": "images/recipes/sauce-07.webp",
+    "rev": "69f17422",
+    "signature": "64b7cf4f"
+  },
+  "С-08": {
+    "file": "images/recipes/sauce-08.webp",
+    "rev": "e23b0958",
+    "signature": "3365f229"
+  }
 });
 
 /* ---------- 5.3: reviewed quantity references and a shared formatter ---------- */
@@ -230,7 +813,7 @@ const RECIPE_QUANTITY_RULES = Object.freeze({
   "З-05": {"i":"dcedcc03","e":"dcedcc03","steps":[{"h":"ebbb4b79","q":[[0,"80",["Овсяные хлопья, сухой вес",0,1]],[1,"5",["Креатин моногидрат",0,1]],[2,"150"],[3,"150"],[4,"50",["Творог 9%",0,1]]]},{"h":"9b9eefdb","q":[[0,"30",["Арахисовая паста 100% без сахара",0,1]]]},{"h":"5c191eb7","q":[]},{"h":"ad945c7a","q":[]}],"notes":{"h":"533c0e7a","q":[[0,"30-50"]]},"intro":{"h":"babb8741","q":[]}},
   "З-06": {"i":"99c3ed3f","e":"99c3ed3f","steps":[{"h":"35f0c4a4","q":[]},{"h":"84da6874","q":[]},{"h":"34d4a2c6","q":[[0,"30"]]},{"h":"f7b41e03","q":[]}],"notes":{"h":"209a272e","q":[[0,"150"]]},"intro":{"h":"d409f695","q":[]}},
   "О-01": {"i":"56fcbc09","e":"56fcbc09","steps":[{"h":"bc1837e0","q":[]},{"h":"140b5ecd","q":[[1,"200",["Паста фузилли из твердых сортов, сухой вес",0,1]]]},{"h":"8d9aacd7","q":[[1,"15"]]},{"h":"0c604310","q":[]},{"h":"5bb957f3","q":[[0,"150"],[1,"50"],[2,"60",["Сыр пармезан",0,1]]]}],"notes":{"h":"80baac6a","q":[[2,"1176"],[3,"93.6"],[4,"42.9"],[5,"97.8"]]},"intro":{"h":"3b7d7eb7","q":[]}},
-  "О-02": {"i":"f3a47b76","e":"f3a47b76","steps":[{"h":"b3bbc1b5","q":[[1,"200",["Макароны из твердых сортов, сухой вес",0,1]],[3,"100"]]},{"h":"e8bfbb82","q":[[1,"15",["Оливковое масло для жарки",0,1]],[2,"450",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"bca451a6","q":[[0,"40",["Томатная паста",0,1]],[1,"15",["Горчица",0,1]],[2,"100"]]},{"h":"4ddabd39","q":[[0,"60"]]},{"h":"eb2c7e23","q":[[0,"10",["Оливковое масло для салатов",0,1]]]}],"notes":{"h":"dc5ee42c","q":[]},"intro":{"h":"19603d53","q":[]}},
+  "О-02": {"i":"20289fbd","e":"20289fbd","steps":[{"h":"4a0dd8f1","q":[[1,"220",["Макароны из твердых сортов, сухой вес",0,1]],[3,"111,11"]]},{"h":"37281a9e","q":[[1,"17",["Оливковое масло для жарки",0,1]],[2,"500",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"981fe35e","q":[[0,"44",["Томатная паста",0,1]],[1,"17",["Горчица",0,1]],[2,"111,11"]]},{"h":"219e3154","q":[[0,"65"]]},{"h":"778240d5","q":[[0,"11",["Оливковое масло для салатов",0,1]]]}],"notes":{"h":"54803500","q":[]},"intro":{"h":"19603d53","q":[]}},
   "О-03": {"i":"218f1f09","e":"218f1f09","steps":[{"h":"7a95663e","q":[]},{"h":"957ce4d6","q":[[1,"15",["Сливочное масло 82.5%",0,1]],[3,"600"]]},{"h":"e2259d84","q":[]},{"h":"75d5e372","q":[[0,"200"],[2,"80"]]},{"h":"77e22365","q":[]}],"notes":{"h":"d48f3e94","q":[]},"intro":{"h":"84f42af4","q":[]}},
   "П-01": {"i":"e97a57c4","e":"e97a57c4","steps":[{"h":"cf6cbb36","q":[[1,"150",["Брокколи замороженная",0,1]],[2,"100",["Замороженный резаный перец",0,1]]]},{"h":"6b20347c","q":[[0,"650",["Филе грудки индейки или курицы, сырое",0,1]],[2,"20"],[3,"3"]]},{"h":"91f43e81","q":[[0,"240"],[1,"300",["Крутой кипяток",0,1]],[2,"20"],[3,"3"],[4,"3"]]},{"h":"b43d46c3","q":[[0,"150"],[2,"20",["Сливочное масло 82.5%",0,1]]]},{"h":"3296d071","q":[[0,"90"]]}],"notes":{"h":"3fcbc877","q":[[0,"3"],[1,"2436"],[2,"207.0"],[3,"87.3"],[4,"205.5"],[5,"300"]]},"intro":{"h":"618b4b52","q":[[2,"300"]]}},
   "П-02": {"i":"8f642fc7","e":"8f642fc7","steps":[{"h":"92564545","q":[[1,"550",["Мытый мелкий молодой картофель",0,1]],[4,"650",["Филе грудки индейки или курицы, сырое",0,1]]]},{"h":"b4025c89","q":[[0,"40",["Легкий соевый соус",0,1]],[1,"20"],[2,"20"],[3,"12",["Свежий корень имбиря",0,1]],[4,"4",["Копченая паприка, гранулированный чеснок",0,1]]]},{"h":"43f5da42","q":[]},{"h":"f091e654","q":[[0,"200",["Замороженная стручковая фасоль",0,1]],[1,"80",["Творожный сливочный сыр",0,1]]]},{"h":"d057224a","q":[[0,"90"]]}],"notes":{"h":"5ebd3b71","q":[[0,"3"],[1,"2124"],[2,"199.5"],[3,"82.8"],[4,"135.6"]]},"intro":{"h":"a71ba235","q":[]}},
@@ -285,7 +868,7 @@ const RECIPE_QUANTITY_RULES = Object.freeze({
   "Д-10": {"i":"a6418eda","e":"a6418eda","steps":[{"h":"3fca3a2a","q":[]},{"h":"1471c977","q":[]},{"h":"05243e1b","q":[]},{"h":"9c0bfea0","q":[]}],"notes":{"h":"b2513f80","q":[[0,"15"]]},"intro":{"h":"339d085a","q":[]}},
   "Д-11": {"i":"21749b84","e":"21749b84","steps":[{"h":"083163c8","q":[]},{"h":"4d6765f6","q":[]},{"h":"7d093fcd","q":[]},{"h":"3f998364","q":[]},{"h":"515e7135","q":[]}],"notes":{"h":"5ab8cf70","q":[]},"intro":{"h":"f56b0a18","q":[]}},
   "П-07": {"i":"b0c5ed2e","e":"b0c5ed2e","steps":[{"h":"b1dcd231","q":[[1,"210",["Макароны из твердых сортов, сухой вес",0,1]],[4,"250",["Брокколи замороженная",0,1]]]},{"h":"3e9a2239","q":[[0,"500",["Филе грудки курицы, сырое",0,1]],[2,"6",["Копченая паприка, гранулированный чеснок",0,1]],[4,"10"]]},{"h":"a810e97c","q":[[0,"2",["Яйца куриные С1",0,1]],[1,"100"],[2,"150"],[4,"50"]]},{"h":"701f56c5","q":[[0,"50"]]},{"h":"e16874c2","q":[]}],"notes":{"h":"26dca82f","q":[[0,"3"],[1,"2295"],[2,"193.5"],[3,"90.6"],[4,"168.3"]]},"intro":{"h":"2024ac8a","q":[[4,"2"]]}},
-  "П-08": {"i":"3b295571","e":"3b295571","steps":[{"h":"c1d01f24","q":[]},{"h":"89d6173f","q":[[0,"400"],[1,"10-12"]]},{"h":"95773396","q":[]},{"h":"b15c5525","q":[[1,"150"]]},{"h":"082f3f54","q":[]}],"notes":{"h":"ff820d89","q":[]},"intro":{"h":"416f4f8b","q":[]}},
+  "П-08": {"i":"2563c224","e":"2563c224","steps":[{"h":"c1d01f24","q":[]},{"h":"a7489361","q":[[0,"500",["Фарш из птицы (курица или индейка)",0,1]],[1,"12-15"]]},{"h":"95773396","q":[]},{"h":"6a223537","q":[[1,"187,5"]]},{"h":"082f3f54","q":[]}],"notes":{"h":"eb0d2bf6","q":[]},"intro":{"h":"416f4f8b","q":[]}},
   "З-14": {"i":"d8f1099f","e":"d8f1099f","steps":[{"h":"05dcf2fd","q":[[0,"2",["Яйца куриные С1",0,1]],[1,"35",["Творожный сливочный сыр",0,1]]]},{"h":"0434478f","q":[[1,"10",["Масло сливочное 82.5%",0,1]]]},{"h":"2e3d0221","q":[]},{"h":"97c3854c","q":[[1,"40"]]}],"notes":{"h":"27f7bd89","q":[]},"intro":{"h":"ba10bbae","q":[]}},
   "З-15": {"i":"6c3fc6cb","e":"6c3fc6cb","steps":[{"h":"2f2127da","q":[[0,"60",["Овсяные хлопья, сухой вес",0,1]],[1,"5",["Креатин моногидрат",0,1]]]},{"h":"a9095e96","q":[[0,"120",["Творог 9% (или греческий йогурт)",0,1]],[1,"35",["Арахисовая паста 100% без сахара",0,1]],[2,"20",["Какао с сахаром (Несквик)",0,1]],[3,"300",["Молоко УХТ 2.5%",0,1]]]},{"h":"dd670815","q":[]}],"notes":{"h":"3f07ac72","q":[]},"intro":{"h":"e9d513e5","q":[]}},
   "О-16": {"i":"ba23fe57","e":"ba23fe57","steps":[{"h":"60e9dcdc","q":[[0,"180",["Удон (пшеничная лапша), сухой вес",0,1]],[3,"50"]]},{"h":"ea675af6","q":[[0,"450",["Филе грудки курицы или индейки, сырое",0,1]],[2,"15",["Оливковое масло для жарки",0,1]]]},{"h":"12707e80","q":[[0,"150"],[1,"150"],[2,"10",["Свежий корень имбиря (натертый)",0,1]]]},{"h":"f5f55dd8","q":[[0,"30",["Устричный соус",0,1]],[1,"25",["Легкий соевый соус",0,1]],[2,"50"]]},{"h":"2eff7251","q":[[0,"5"]]}],"notes":{"h":"37252fe4","q":[]},"intro":{"h":"11315bf0","q":[]}},
@@ -334,28 +917,28 @@ const RECIPE_QUANTITY_RULES = Object.freeze({
   "Г-16": {"i":"89c96fe0","e":"89c96fe0","steps":[{"h":"2495d815","q":[]},{"h":"57fd9c72","q":[]}],"notes":{"h":"846d0e0b","q":[]},"intro":{"h":"98b827d9","q":[]}},
   "О-23": {"i":"88aa7950","e":"88aa7950","steps":[{"h":"c600a844","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"3",["Копченая паприка",0,1]],[2,"1.5",["Чеснок гранулированный",0,0.5]],[3,"2",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]],[5,"30",["Греческий йогурт",0,0.25]]]},{"h":"77f3954b","q":[[0,"90",["Греческий йогурт",0,0.75]],[1,"15",["Лимонный сок (из свежего лимона)",0,1]],[2,"1.5",["Чеснок гранулированный",0,0.5]],[3,"120",["Томаты черри",0,1]],[4,"100",["Огурцы гладкие",0,1]]]},{"h":"82177246","q":[[0,"10",["Оливковое масло для жарки",0,1]]]},{"h":"609c8a1f","q":[[0,"200",["Лаваш армянский листовой",0,1]]]},{"h":"30363c2f","q":[]}],"notes":{"h":"7916fd19","q":[]},"intro":{"h":"7b60de34","q":[]}},
   "О-24": {"i":"3275611c","e":"3275611c","steps":[{"h":"ed3cf1d3","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"3",["Копченая паприка",0,1]],[2,"3",["Чеснок гранулированный",0,1]],[3,"2",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]]]},{"h":"8cb0a0fc","q":[[0,"10",["Оливковое масло для жарки",0,1]]]},{"h":"632bf9e9","q":[[0,"150",["Перец резаный замороженный",0,1]],[1,"100",["Замороженная кукуруза",0,1]]]},{"h":"bddfc0c9","q":[[0,"70",["Моцарелла для пиццы",0,1]],[1,"200",["Лаваш армянский листовой",0,1]],[2,"80",["Греческий йогурт",0,1]]]},{"h":"30363c2f","q":[]}],"notes":{"h":"7916fd19","q":[]},"intro":{"h":"f19a680a","q":[]}},
-  "О-25": {"i":"eb7f0682","e":"eb7f0682","steps":[{"h":"6156df2c","q":[[0,"120",["Томаты черри",0,1]],[1,"100",["Греческий йогурт",0,1]],[2,"20",["Кетчуп",0,1]],[3,"3",["Копченая паприка",0,1]],[4,"3",["Чеснок гранулированный",0,1]],[5,"2",["Соль",0,1]],[6,"1",["Черный молотый перец",0,1]]]},{"h":"1a241633","q":[[0,"5",["Оливковое масло для жарки",0,1]],[1,"400",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"de7ec89b","q":[[0,"40",["Сыр чеддер",0,1]],[1,"200",["Лаваш армянский листовой",0,1]]]},{"h":"30363c2f","q":[]}],"notes":{"h":"65a3be8b","q":[]},"intro":{"h":"fef17a60","q":[]}},
+  "О-25": {"i":"adf11a2e","e":"adf11a2e","steps":[{"h":"0bd39705","q":[[0,"150",["Томаты черри",0,1]],[1,"125",["Греческий йогурт",0,1]],[2,"25",["Кетчуп",0,1]],[3,"3,8",["Копченая паприка",0,1]],[4,"3,8",["Чеснок гранулированный",0,1]],[5,"2,5",["Соль",0,1]],[6,"1,3",["Черный молотый перец",0,1]]]},{"h":"a7fe9024","q":[[0,"6,3",["Оливковое масло для жарки",0,1]],[1,"500",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"f79cb35b","q":[[0,"50",["Сыр чеддер",0,1]],[1,"250",["Лаваш армянский листовой",0,1]]]},{"h":"30363c2f","q":[]}],"notes":{"h":"82f42c71","q":[]},"intro":{"h":"fef17a60","q":[]}},
   "О-26": {"i":"fbfef5ed","e":"fbfef5ed","steps":[{"h":"968dcecc","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"2",["Копченая паприка",0,1]],[2,"1",["Соль",0,1]],[3,"1",["Черный молотый перец",0,1]],[4,"1.5",["Чеснок гранулированный",0,0.5]]]},{"h":"5099bfe6","q":[[0,"10",["Оливковое масло для жарки",0,1]]]},{"h":"e1eae734","q":[[0,"60",["Творожный сливочный сыр",0,1]],[1,"35",["Сыр пармезан",0,1]],[2,"100",["Греческий йогурт",0,1]],[3,"1.5",["Чеснок гранулированный",0,0.5]]]},{"h":"571b6f52","q":[[0,"200",["Лаваш армянский листовой",0,1]]]}],"notes":{"h":"9dcb06c8","q":[]},"intro":{"h":"d87562a4","q":[]}},
   "О-27": {"i":"cb297f29","e":"cb297f29","steps":[{"h":"2c253c86","q":[[0,"200",["Картофель фри замороженный (для сковороды)",0,1]]]},{"h":"9e2749c9","q":[[0,"360",["Филе грудки курицы или индейки, сырое",0,1]],[1,"3",["Копченая паприка",0,1]],[2,"2",["Чеснок гранулированный",0,1]],[3,"2",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]],[5,"10",["Оливковое масло для жарки",0,1]]]},{"h":"ab2dbc1b","q":[[0,"100",["Греческий йогурт",0,1]],[1,"10",["Лимонный сок (из свежего лимона)",0,1]],[2,"100",["Томаты черри",0,1]],[3,"80",["Огурцы гладкие",0,1]]]},{"h":"2b37f6b6","q":[[0,"160",["Лаваш армянский листовой",0,1]]]}],"notes":{"h":"28b34345","q":[]},"intro":{"h":"fbdaed0d","q":[]}},
   "О-28": {"i":"baa3b387","e":"baa3b387","steps":[{"h":"9defbf0c","q":[[0,"650",["Картофель",0,1]],[2,"10",["Оливковое масло для жарки",0,0.5]]]},{"h":"b96c7f2d","q":[[0,"440",["Филе грудки курицы или индейки, сырое",0,1]],[1,"3",["Копченая паприка",0,1]],[2,"3",["Чеснок гранулированный",0,1]],[3,"3",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]],[5,"7.5",["Лимонный сок (из свежего лимона)",0,0.5]]]},{"h":"cf9c684c","q":[[0,"10",["Оливковое масло для жарки",0,0.5]]]},{"h":"0b1794a5","q":[[0,"120",["Греческий йогурт",0,1]],[1,"7.5",["Лимонный сок (из свежего лимона)",0,0.5]],[2,"120",["Томаты черри",0,1]],[3,"100",["Огурцы гладкие",0,1]]]}],"notes":{"h":"2545474a","q":[]},"intro":{"h":"314a67c7","q":[]}},
-  "О-29": {"i":"6c6f8b6a","e":"6c6f8b6a","steps":[{"h":"33a14fc2","q":[[0,"110",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"5d2df8a5","q":[[0,"5",["Оливковое масло для жарки",0,1]],[1,"360",["Фарш из птицы (курица или индейка)",0,1]],[2,"3",["Копченая паприка",0,1]],[3,"2",["Чеснок гранулированный",0,1]],[4,"2",["Зира",0,1]],[5,"2",["Соль",0,1]],[6,"1",["Черный молотый перец",0,1]],[7,"30",["Томатная паста",0,1]]]},{"h":"0c9d429c","q":[[0,"80",["Замороженная кукуруза",0,1]]]},{"h":"6d982748","q":[[0,"180",["Лепешки пшеничные (тортильи)",0,1]],[1,"80",["Греческий йогурт",0,1]],[2,"40",["Сыр чеддер",0,1]]]}],"notes":{"h":"4854ed5a","q":[]},"intro":{"h":"e908bb34","q":[]}},
-  "О-30": {"i":"8c063b0b","e":"8c063b0b","steps":[{"h":"65eb4bc8","q":[[0,"80",["Огурцы маринованные",0,1]],[1,"80",["Греческий йогурт",0,1]],[2,"30",["Кетчуп",0,1]],[3,"10",["Горчица",0,1]]]},{"h":"772df702","q":[[0,"400",["Фарш из птицы (курица или индейка)",0,1]],[1,"2",["Чеснок гранулированный",0,1]],[2,"2",["Соль",0,1]],[3,"1",["Черный молотый перец",0,1]],[4,"200",["Лепешки пшеничные (тортильи)",0,1]]]},{"h":"1e6ba684","q":[[0,"5",["Оливковое масло для жарки",0,1]]]},{"h":"92371af1","q":[[0,"60",["Сыр чеддер",0,1]]]}],"notes":{"h":"a31d98d5","q":[]},"intro":{"h":"c6325641","q":[]}},
+  "О-29": {"i":"d97a55a7","e":"d97a55a7","steps":[{"h":"a4bafbb3","q":[[0,"155",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"10c51dfb","q":[[0,"6,9",["Оливковое масло для жарки",0,1]],[1,"500",["Фарш из птицы (курица или индейка)",0,1]],[2,"4,2",["Копченая паприка",0,1]],[3,"2,8",["Чеснок гранулированный",0,1]],[4,"2,8",["Зира",0,1]],[5,"2,8",["Соль",0,1]],[6,"1,4",["Черный молотый перец",0,1]],[7,"42",["Томатная паста",0,1]]]},{"h":"05543380","q":[[0,"110",["Замороженная кукуруза",0,1]]]},{"h":"4810302a","q":[[0,"250",["Лепешки пшеничные (тортильи)",0,1]],[1,"110",["Греческий йогурт",0,1]],[2,"55",["Сыр чеддер",0,1]]]}],"notes":{"h":"45ddfe56","q":[]},"intro":{"h":"e908bb34","q":[]}},
+  "О-30": {"i":"61314b3b","e":"61314b3b","steps":[{"h":"e3412b61","q":[[0,"100",["Огурцы маринованные",0,1]],[1,"100",["Греческий йогурт",0,1]],[2,"38",["Кетчуп",0,1]],[3,"13",["Горчица",0,1]]]},{"h":"877cc751","q":[[0,"500",["Фарш из птицы (курица или индейка)",0,1]],[1,"2,5",["Чеснок гранулированный",0,1]],[2,"2,5",["Соль",0,1]],[3,"1,3",["Черный молотый перец",0,1]],[4,"250",["Лепешки пшеничные (тортильи)",0,1]]]},{"h":"4b872658","q":[[0,"6,3",["Оливковое масло для жарки",0,1]]]},{"h":"56add8bf","q":[[0,"75",["Сыр чеддер",0,1]]]}],"notes":{"h":"801c8e3b","q":[]},"intro":{"h":"c6325641","q":[]}},
   "О-31": {"i":"c874e763","e":"c874e763","steps":[{"h":"564fec5c","q":[[0,"300",["Картофель",0,1]],[2,"10",["Оливковое масло для жарки",0,0.5]]]},{"h":"91c6b70d","q":[[0,"360",["Филе грудки курицы или индейки, сырое",0,1]],[2,"3",["Копченая паприка",0,1]],[3,"2",["Чеснок гранулированный",0,1]],[4,"2",["Соль",0,1]],[5,"1",["Черный молотый перец",0,1]]]},{"h":"f00a473a","q":[[0,"20",["Мука пшеничная",0,1]],[1,"50",["Яйца куриные С1",1,1]],[2,"60",["Панировочные сухари панко",0,1]]]},{"h":"09c5be77","q":[[0,"10",["Оливковое масло для жарки",0,0.5]],[2,"40",["Сыр чеддер",0,1]]]},{"h":"87dffa61","q":[[0,"180",["Булочки для бургеров",0,1]],[1,"80",["Греческий йогурт",0,1]],[2,"20",["Кетчуп",0,1]],[3,"60",["Огурцы маринованные",0,1]]]}],"notes":{"h":"bddd5d20","q":[]},"intro":{"h":"43117049","q":[]}},
-  "О-32": {"i":"c37453a4","e":"c37453a4","steps":[{"h":"ef8cf267","q":[[0,"300",["Картофель",0,1]],[2,"10",["Оливковое масло для жарки",0,0.6666666666666666]]]},{"h":"8141ce02","q":[[0,"80",["Греческий йогурт",0,1]],[1,"30",["Кетчуп",0,1]],[2,"10",["Горчица",0,1]],[3,"80",["Огурцы маринованные",0,1]]]},{"h":"a7ed6a34","q":[[0,"400",["Фарш из птицы (курица или индейка)",0,1]],[1,"2",["Чеснок гранулированный",0,1]],[2,"2",["Копченая паприка",0,1]],[3,"2",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]]]},{"h":"cc505e32","q":[[0,"5",["Оливковое масло для жарки",0,0.3333333333333333]],[2,"60",["Сыр чеддер",0,1]]]},{"h":"7952518d","q":[[0,"180",["Булочки для бургеров",0,1]]]}],"notes":{"h":"6077f565","q":[]},"intro":{"h":"f05a4c2c","q":[]}},
+  "О-32": {"i":"06d62f8e","e":"06d62f8e","steps":[{"h":"572e2d6a","q":[[0,"375",["Картофель",0,1]],[2,"12,67",["Оливковое масло для жарки",0,0.6666666666666666]]]},{"h":"dada5d67","q":[[0,"100",["Греческий йогурт",0,1]],[1,"38",["Кетчуп",0,1]],[2,"13",["Горчица",0,1]],[3,"100",["Огурцы маринованные",0,1]]]},{"h":"ea4cd8fb","q":[[0,"500",["Фарш из птицы (курица или индейка)",0,1]],[1,"2,5",["Чеснок гранулированный",0,1]],[2,"2,5",["Копченая паприка",0,1]],[3,"2,5",["Соль",0,1]],[4,"1,3",["Черный молотый перец",0,1]]]},{"h":"79073e71","q":[[0,"6,33",["Оливковое масло для жарки",0,0.3333333333333333]],[2,"75",["Сыр чеддер",0,1]]]},{"h":"f38a52b5","q":[[0,"225",["Булочки для бургеров",0,1]]]}],"notes":{"h":"c92c3e2b","q":[]},"intro":{"h":"f05a4c2c","q":[]}},
   "О-33": {"i":"96f3cbfb","e":"96f3cbfb","steps":[{"h":"f18c15d0","q":[[0,"350",["Картофель",0,1]],[2,"5",["Оливковое масло для жарки",0,0.5]]]},{"h":"d7a7e824","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[2,"60",["Греческий йогурт",0,0.5]],[3,"7.5",["Лимонный сок (из свежего лимона)",0,0.5]],[4,"3",["Копченая паприка",0,1]],[5,"2",["Чеснок гранулированный",0,1]],[6,"2",["Соль",0,1]],[7,"1",["Черный молотый перец",0,1]]]},{"h":"3e8fd1e2","q":[[0,"5",["Оливковое масло для жарки",0,0.5]],[2,"40",["Сыр чеддер",0,1]]]},{"h":"bdcd0947","q":[[0,"60",["Греческий йогурт",0,0.5]],[1,"7.5",["Лимонный сок (из свежего лимона)",0,0.5]],[2,"180",["Булочки для бургеров",0,1]],[3,"100",["Томаты черри",0,1]]]}],"notes":{"h":"ad622f78","q":[]},"intro":{"h":"ca1af620","q":[]}},
   "О-34": {"i":"dff75e9e","e":"dff75e9e","steps":[{"h":"97862acb","q":[[0,"200",["Мука пшеничная",0,1]],[1,"6",["Разрыхлитель теста",0,1]],[2,"2",["Соль",0,1]],[3,"160",["Греческий йогурт",0,1]]]},{"h":"f6067eef","q":[[0,"350",["Филе грудки курицы или индейки, сырое",0,1]],[1,"5",["Оливковое масло для жарки",0,0.5]],[2,"3",["Копченая паприка",0,1]],[3,"2",["Чеснок гранулированный",0,1]]]},{"h":"cfdbe35d","q":[[0,"5",["Оливковое масло для жарки",0,0.5]]]},{"h":"faba0107","q":[[0,"60",["Соус барбекю",0,1]],[1,"100",["Томаты черри",0,1]],[2,"100",["Моцарелла для пиццы",0,1]],[3,"2",["Итальянские травы",0,1]]]},{"h":"df862f37","q":[]}],"notes":{"h":"4ce686c2","q":[]},"intro":{"h":"7b2cfb5e","q":[]}},
-  "О-35": {"i":"bdf64b96","e":"bdf64b96","steps":[{"h":"97862acb","q":[[0,"200",["Мука пшеничная",0,1]],[1,"6",["Разрыхлитель теста",0,1]],[2,"2",["Соль",0,1]],[3,"160",["Греческий йогурт",0,1]]]},{"h":"2fa8b02e","q":[[0,"5",["Оливковое масло для жарки",0,0.5]],[1,"350",["Фарш из птицы (курица или индейка)",0,1]],[3,"3",["Копченая паприка",0,1]],[4,"2",["Чеснок гранулированный",0,1]],[5,"1",["Черный молотый перец",0,1]]]},{"h":"cfdbe35d","q":[[0,"5",["Оливковое масло для жарки",0,0.5]]]},{"h":"bb85af65","q":[[0,"40",["Томатная паста",0,1]],[1,"100",["Томаты черри",0,1]],[2,"80",["Сыр чеддер",0,1]],[3,"2",["Итальянские травы",0,1]]]},{"h":"9c63e551","q":[]}],"notes":{"h":"2c129a72","q":[]},"intro":{"h":"6c104d39","q":[]}},
+  "О-35": {"i":"3456cb05","e":"3456cb05","steps":[{"h":"107b1731","q":[[0,"285",["Мука пшеничная",0,1]],[1,"8,6",["Разрыхлитель теста",0,1]],[2,"2,9",["Соль",0,1]],[3,"230",["Греческий йогурт",0,1]]]},{"h":"1c0b1850","q":[[0,"7",["Оливковое масло для жарки",0,0.5]],[1,"500",["Фарш из птицы (курица или индейка)",0,1]],[3,"4,3",["Копченая паприка",0,1]],[4,"2,9",["Чеснок гранулированный",0,1]],[5,"1,4",["Черный молотый перец",0,1]]]},{"h":"520a81d7","q":[[0,"7",["Оливковое масло для жарки",0,0.5]]]},{"h":"ccd034f4","q":[[0,"55",["Томатная паста",0,1]],[1,"145",["Томаты черри",0,1]],[2,"115",["Сыр чеддер",0,1]],[3,"2,9",["Итальянские травы",0,1]]]},{"h":"9c63e551","q":[]}],"notes":{"h":"31314f3e","q":[]},"intro":{"h":"6c104d39","q":[]}},
   "О-36": {"i":"d0c7e14a","e":"d0c7e14a","steps":[{"h":"2a47a0eb","q":[[0,"160",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"128aa322","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"2",["Соль",0,1]],[2,"1",["Черный молотый перец",0,1]]]},{"h":"232a73a9","q":[[0,"25",["Мука пшеничная",0,1]],[1,"50",["Яйца куриные С1",1,1]],[2,"60",["Панировочные сухари панко",0,1]]]},{"h":"03cfe5f8","q":[[0,"20",["Оливковое масло для жарки",0,1]]]},{"h":"88b79928","q":[[0,"50",["Соус тонкацу",0,1]]]}],"notes":{"h":"49bfdf1b","q":[]},"intro":{"h":"def56d5d","q":[]}},
   "О-37": {"i":"5f7557a6","e":"5f7557a6","steps":[{"h":"aca0299e","q":[[0,"150",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"a41dfbcc","q":[[0,"100",["Морковь",0,1]],[1,"180",["Картофель",0,1]],[2,"50",["Лук репчатый",0,1]],[3,"300",["Вода питьевая",0,1]]]},{"h":"f058c15f","q":[[0,"40",["Японский карри (кубики или паста)",0,1]]]},{"h":"9807f189","q":[[0,"360",["Филе грудки курицы или индейки, сырое",0,1]],[1,"1",["Соль",0,1]],[2,"1",["Черный молотый перец",0,1]],[3,"20",["Мука пшеничная",0,1]],[4,"50",["Яйца куриные С1",1,1]],[5,"50",["Панировочные сухари панко",0,1]]]},{"h":"6eb9a523","q":[[0,"15",["Оливковое масло для жарки",0,1]]]}],"notes":{"h":"3cd6626f","q":[]},"intro":{"h":"53b86b91","q":[]}},
   "О-38": {"i":"8821e316","e":"8821e316","steps":[{"h":"656e46ed","q":[[0,"650",["Картофель",0,1]],[2,"10",["Оливковое масло для жарки",0,0.5]]]},{"h":"8bac3c98","q":[[0,"440",["Филе грудки курицы или индейки, сырое",0,1]],[1,"60",["Греческий йогурт",0,0.5]],[2,"10",["Лимонный сок (из свежего лимона)",0,0.5]],[3,"4",["Копченая паприка",0,1]],[4,"3",["Чеснок гранулированный",0,1]],[5,"2",["Зира",0,1]],[6,"3",["Соль",0,1]],[7,"1",["Черный молотый перец",0,1]]]},{"h":"2627ccbf","q":[[0,"10",["Оливковое масло для жарки",0,0.5]]]},{"h":"e05e003a","q":[[0,"60",["Греческий йогурт",0,0.5]],[1,"10",["Лимонный сок (из свежего лимона)",0,0.5]],[2,"100",["Томаты черри",0,1]]]}],"notes":{"h":"1595b82e","q":[]},"intro":{"h":"acdb3cf7","q":[]}},
-  "О-39": {"i":"28ae514d","e":"28ae514d","steps":[{"h":"35d9fe1e","q":[[0,"650",["Картофель",0,1]],[2,"15",["Оливковое масло для жарки",0,0.75]]]},{"h":"26222bad","q":[[0,"5",["Оливковое масло для жарки",0,0.25]],[1,"400",["Фарш из птицы (курица или индейка)",0,1]],[2,"3",["Копченая паприка",0,1]],[3,"2",["Чеснок гранулированный",0,1]],[4,"2",["Соль",0,1]],[5,"1",["Черный молотый перец",0,1]],[6,"100",["Замороженная кукуруза",0,1]]]},{"h":"3551fe6c","q":[[0,"10",["Картофельный крахмал",0,1]],[1,"160",["Молоко УХТ 2.5%",0,1]],[2,"60",["Сыр чеддер",0,1]]]},{"h":"6c9685f7","q":[]}],"notes":{"h":"56a011e4","q":[]},"intro":{"h":"1fd2d5aa","q":[]}},
-  "О-40": {"i":"d3446d8d","e":"d3446d8d","steps":[{"h":"2a47a0eb","q":[[0,"160",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"49acc927","q":[[0,"30",["Легкий соевый соус",0,1]],[1,"20",["Паста кочудян",0,1]],[2,"15",["Мед",0,1]],[3,"8",["Свежий корень имбиря",0,1]],[4,"40",["Вода питьевая",0,1]]]},{"h":"5e8ce366","q":[[0,"7",["Оливковое масло для жарки",0,0.7]],[1,"360",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"5b1822b1","q":[[0,"3",["Оливковое масло для жарки",0,0.3]],[1,"100",["Яйца куриные С1",1,1]],[2,"120",["Огурцы гладкие",0,1]]]},{"h":"138c1205","q":[[0,"6",["Семена кунжута",0,1]]]}],"notes":{"h":"4cb6437f","q":[]},"intro":{"h":"a051e7bf","q":[]}},
+  "О-39": {"i":"d8ded280","e":"d8ded280","steps":[{"h":"95373836","q":[[0,"815",["Картофель",0,1]],[2,"18,75",["Оливковое масло для жарки",0,0.75]]]},{"h":"588b5242","q":[[0,"6,25",["Оливковое масло для жарки",0,0.25]],[1,"500",["Фарш из птицы (курица или индейка)",0,1]],[2,"3,8",["Копченая паприка",0,1]],[3,"2,5",["Чеснок гранулированный",0,1]],[4,"2,5",["Соль",0,1]],[5,"1,3",["Черный молотый перец",0,1]],[6,"125",["Замороженная кукуруза",0,1]]]},{"h":"958787c0","q":[[0,"13",["Картофельный крахмал",0,1]],[1,"200",["Молоко УХТ 2.5%",0,1]],[2,"75",["Сыр чеддер",0,1]]]},{"h":"6c9685f7","q":[]}],"notes":{"h":"ac047468","q":[]},"intro":{"h":"1fd2d5aa","q":[]}},
+  "О-40": {"i":"3a0f0442","e":"3a0f0442","steps":[{"h":"d38fabcc","q":[[0,"220",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"62a59971","q":[[0,"42",["Легкий соевый соус",0,1]],[1,"28",["Паста кочудян",0,1]],[2,"21",["Мед",0,1]],[3,"11",["Свежий корень имбиря",0,1]],[4,"55",["Вода питьевая",0,1]]]},{"h":"691f027c","q":[[0,"9,8",["Оливковое масло для жарки",0,0.7]],[1,"500",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"0bd6fdd2","q":[[0,"4,2",["Оливковое масло для жарки",0,0.3]],[1,"150",["Яйца куриные С1",1,1]],[2,"165",["Огурцы гладкие",0,1]]]},{"h":"f4f9489e","q":[[0,"8,3",["Семена кунжута",0,1]]]}],"notes":{"h":"03a03a4e","q":[]},"intro":{"h":"a051e7bf","q":[]}},
   "О-41": {"i":"d7195cfc","e":"d7195cfc","steps":[{"h":"2a47a0eb","q":[[0,"160",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"47fd1600","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"28",["Картофельный крахмал",0,0.8]],[2,"2",["Чеснок гранулированный",0,1]]]},{"h":"09ed3b3d","q":[[0,"180",["Апельсин, очищенный вес",0,1]],[1,"30",["Легкий соевый соус",0,1]],[2,"20",["Мед",0,1]],[3,"8",["Свежий корень имбиря",0,1]],[4,"7",["Картофельный крахмал",0,0.2]],[5,"50",["Вода питьевая",0,1]]]},{"h":"5bad5958","q":[[0,"15",["Оливковое масло для жарки",0,1]]]},{"h":"c18d9a45","q":[[0,"5",["Семена кунжута",0,1]]]}],"notes":{"h":"2ac914ab","q":[]},"intro":{"h":"559c4c11","q":[]}},
   "О-42": {"i":"bb1c0fea","e":"bb1c0fea","steps":[{"h":"2a47a0eb","q":[[0,"160",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"f31d8f61","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"2",["Чеснок гранулированный",0,1]],[2,"8",["Свежий корень имбиря",0,1]]]},{"h":"b80ab51c","q":[[0,"50",["Арахисовая паста 100% без сахара",0,1]],[1,"30",["Легкий соевый соус",0,1]],[2,"20",["Лимонный сок (из свежего лимона)",0,1]],[3,"10",["Мед",0,1]],[4,"100",["Вода питьевая",0,1]]]},{"h":"2bb69039","q":[[0,"5",["Оливковое масло для жарки",0,1]]]},{"h":"302d118b","q":[]}],"notes":{"h":"699c4050","q":[]},"intro":{"h":"f04fd814","q":[]}},
   "О-43": {"i":"35064511","e":"35064511","steps":[{"h":"79add4b2","q":[[0,"550",["Картофель",0,1]],[2,"10",["Оливковое масло для жарки",0,0.5]]]},{"h":"0431bc5f","q":[[0,"150",["Томаты черри",0,1]],[1,"50",["Томатная паста",0,1]],[2,"2",["Итальянские травы",0,1]],[3,"2",["Чеснок гранулированный",0,1]]]},{"h":"61c9fe75","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"2",["Соль",0,1]],[2,"1",["Черный молотый перец",0,1]],[3,"20",["Мука пшеничная",0,1]],[4,"50",["Яйца куриные С1",1,1]],[5,"50",["Панировочные сухари панко",0,1]]]},{"h":"e81590e7","q":[[0,"10",["Оливковое масло для жарки",0,0.5]],[2,"80",["Моцарелла для пиццы",0,1]],[3,"20",["Сыр пармезан",0,1]]]},{"h":"fa59adfa","q":[]}],"notes":{"h":"38f582a1","q":[]},"intro":{"h":"d28db8ed","q":[]}},
-  "О-44": {"i":"cce69a02","e":"cce69a02","steps":[{"h":"ae75a3c0","q":[[0,"650",["Картофель",0,1]],[1,"100",["Молоко УХТ 2.5%",0,1]],[2,"10",["Сливочное масло 82.5%",0,1]]]},{"h":"f61a15b8","q":[[0,"400",["Фарш из птицы (курица или индейка)",0,1]],[1,"3",["Чеснок гранулированный",0,1]],[2,"2",["Копченая паприка",0,1]],[3,"3",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]]]},{"h":"5eb260bd","q":[[0,"5",["Оливковое масло для жарки",0,1]],[1,"80",["Вода питьевая",0,1]]]},{"h":"cb2176ff","q":[[0,"100",["Сливки 20%",0,1]],[1,"40",["Сыр пармезан",0,1]]]}],"notes":{"h":"cced4d95","q":[]},"intro":{"h":"b922d561","q":[]}},
+  "О-44": {"i":"cb13ce09","e":"cb13ce09","steps":[{"h":"7866d4bf","q":[[0,"815",["Картофель",0,1]],[1,"125",["Молоко УХТ 2.5%",0,1]],[2,"13",["Сливочное масло 82.5%",0,1]]]},{"h":"84bec9e9","q":[[0,"500",["Фарш из птицы (курица или индейка)",0,1]],[1,"3,8",["Чеснок гранулированный",0,1]],[2,"2,5",["Копченая паприка",0,1]],[3,"3,8",["Соль",0,1]],[4,"1,3",["Черный молотый перец",0,1]]]},{"h":"a277ef82","q":[[0,"6,3",["Оливковое масло для жарки",0,1]],[1,"100",["Вода питьевая",0,1]]]},{"h":"b103b75b","q":[[0,"125",["Сливки 20%",0,1]],[1,"50",["Сыр пармезан",0,1]]]}],"notes":{"h":"9091ff7b","q":[]},"intro":{"h":"b922d561","q":[]}},
   "О-45": {"i":"d0bf4ca7","e":"d0bf4ca7","steps":[{"h":"aca0299e","q":[[0,"150",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"6976ca49","q":[[0,"120",["Шпинат замороженный",0,1]],[1,"60",["Творожный сливочный сыр",0,1]],[2,"30",["Сыр пармезан",0,1]],[3,"2",["Чеснок гранулированный",0,1]]]},{"h":"3d4e0001","q":[[0,"440",["Филе грудки курицы или индейки, сырое",0,1]],[1,"2",["Соль",0,1]],[2,"1",["Черный молотый перец",0,1]]]},{"h":"752224f4","q":[[0,"10",["Оливковое масло для жарки",0,1]]]},{"h":"05dc9ed9","q":[]}],"notes":{"h":"6169b88d","q":[]},"intro":{"h":"25359c06","q":[]}},
-  "О-46": {"i":"9c545c4f","e":"9c545c4f","steps":[{"h":"83d39c3d","q":[[0,"140",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"0b3be8f0","q":[[0,"400",["Перец сладкий свежий",0,1]],[1,"10",["Оливковое масло для жарки",0,1]],[2,"360",["Фарш из птицы (курица или индейка)",0,1]],[3,"2",["Чеснок гранулированный",0,1]],[4,"3",["Копченая паприка",0,1]],[5,"2",["Соль",0,1]],[6,"1",["Черный молотый перец",0,1]]]},{"h":"8fe1a384","q":[[0,"30",["Томатная паста",0,0.6]]]},{"h":"a3baa00a","q":[[0,"150",["Вода питьевая",0,1]],[1,"20",["Томатная паста",0,0.4]]]},{"h":"2f3a8165","q":[[0,"90",["Моцарелла для пиццы",0,1]]]}],"notes":{"h":"b7d9688e","q":[]},"intro":{"h":"a030c7b0","q":[]}},
+  "О-46": {"i":"3c8e2ee7","e":"3c8e2ee7","steps":[{"h":"400c23e7","q":[[0,"195",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"93315faa","q":[[0,"555",["Перец сладкий свежий",0,1]],[1,"14",["Оливковое масло для жарки",0,1]],[2,"500",["Фарш из птицы (курица или индейка)",0,1]],[3,"2,8",["Чеснок гранулированный",0,1]],[4,"4,2",["Копченая паприка",0,1]],[5,"2,8",["Соль",0,1]],[6,"1,4",["Черный молотый перец",0,1]]]},{"h":"3a96e1e1","q":[[0,"42",["Томатная паста",0,0.6]]]},{"h":"afaf9def","q":[[0,"210",["Вода питьевая",0,1]],[1,"28",["Томатная паста",0,0.4]]]},{"h":"7d73dbee","q":[[0,"125",["Моцарелла для пиццы",0,1]]]}],"notes":{"h":"2a56ad32","q":[]},"intro":{"h":"a030c7b0","q":[]}},
   "О-47": {"i":"309296be","e":"309296be","steps":[{"h":"2a47a0eb","q":[[0,"160",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"b3b800ff","q":[[0,"240",["Замороженная стручковая фасоль",0,1]],[1,"4.95",["Оливковое масло для жарки",0,0.33]]]},{"h":"b32330fe","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"10.05",["Оливковое масло для жарки",0,0.67]],[2,"3",["Чеснок гранулированный",0,1]],[3,"8",["Свежий корень имбиря",0,1]]]},{"h":"75f8fdb7","q":[[0,"35",["Легкий соевый соус",0,1]],[1,"15",["Мед",0,1]],[2,"10",["Картофельный крахмал",0,1]],[3,"60",["Вода питьевая",0,1]]]},{"h":"7b770462","q":[[0,"5",["Семена кунжута",0,1]]]}],"notes":{"h":"54bfffa0","q":[]},"intro":{"h":"80e04bda","q":[]}},
   "О-48": {"i":"5f59d76f","e":"5f59d76f","steps":[{"h":"2a47a0eb","q":[[0,"160",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"84fb9475","q":[[0,"400",["Филе грудки курицы или индейки, сырое",0,1]],[1,"3",["Чеснок гранулированный",0,1]],[2,"2",["Соль",0,1]],[3,"1",["Черный молотый перец",0,1]],[4,"10",["Оливковое масло для жарки",0,1]]]},{"h":"677d7a52","q":[[0,"120",["Шпинат замороженный",0,1]],[1,"100",["Сливки 20%",0,1]],[2,"60",["Вода питьевая",0,1]]]},{"h":"c6bf9407","q":[[0,"35",["Сыр пармезан",0,1]]]}],"notes":{"h":"f8091c70","q":[]},"intro":{"h":"41732ff8","q":[]}},
   "С-01": {"i":"d61056c7","e":"d61056c7","steps":[{"h":"61804135","q":[[0,"120",["Греческий йогурт",0,1]],[1,"15",["Лимонный сок (из свежего лимона)",0,1]],[2,"2",["Чеснок гранулированный",0,1]],[3,"1",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]]]},{"h":"71049841","q":[]}],"notes":{"h":"e7ca6fdd","q":[]},"intro":{"h":"c307b3c1","q":[]}},
@@ -465,10 +1048,12 @@ function ingredientQuantityKey(r){
 }
 function reviewedQuantityRule(r){
   if(!r||!Array.isArray(r.ingredients))return null;
-  const entry=Object.prototype.hasOwnProperty.call(RECIPE_QUANTITY_RULES,r.num)?RECIPE_QUANTITY_RULES[r.num]:null;
-  if(!entry)return null;
   const key=ingredientQuantityKey(r);
-  return key===entry.i||key===entry.e?entry:null;
+  for(const table of [RECIPE_QUANTITY_RULES,RECIPE_QUANTITY_RULES_54]){
+    const entry=Object.prototype.hasOwnProperty.call(table,r.num)?table[r.num]:null;
+    if(entry&&(key===entry.i||key===entry.e))return entry;
+  }
+  return null;
 }
 function reviewedLine(r,entry,kind,index,source,p){
   const scale=p/(r.portionsBase||1),s=String(source||'');
@@ -567,6 +1152,158 @@ function scaledRecipeInstructions(r,p){
   return {steps:stepResults.map(x=>x.text),notes:notes.text,intro:intro.text,warning};
 }
 
+
+/* ---------- 5.5: packaging, stage capacity and preferences ---------- */
+const RECIPE_QUANTITY_RULES_54=Object.freeze({"О-02":{"i":"f3a47b76","e":"f3a47b76","steps":[{"h":"b3bbc1b5","q":[[1,"200",["Макароны из твердых сортов, сухой вес",0,1]],[3,"100"]]},{"h":"e8bfbb82","q":[[1,"15",["Оливковое масло для жарки",0,1]],[2,"450",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"bca451a6","q":[[0,"40",["Томатная паста",0,1]],[1,"15",["Горчица",0,1]],[2,"100"]]},{"h":"4ddabd39","q":[[0,"60"]]},{"h":"eb2c7e23","q":[[0,"10",["Оливковое масло для салатов",0,1]]]}],"notes":{"h":"dc5ee42c","q":[]},"intro":{"h":"19603d53","q":[]}},"П-08":{"i":"3b295571","e":"3b295571","steps":[{"h":"c1d01f24","q":[]},{"h":"89d6173f","q":[[0,"400"],[1,"10-12"]]},{"h":"95773396","q":[]},{"h":"b15c5525","q":[[1,"150"]]},{"h":"082f3f54","q":[]}],"notes":{"h":"ff820d89","q":[]},"intro":{"h":"416f4f8b","q":[]}},"О-25":{"i":"eb7f0682","e":"eb7f0682","steps":[{"h":"6156df2c","q":[[0,"120",["Томаты черри",0,1]],[1,"100",["Греческий йогурт",0,1]],[2,"20",["Кетчуп",0,1]],[3,"3",["Копченая паприка",0,1]],[4,"3",["Чеснок гранулированный",0,1]],[5,"2",["Соль",0,1]],[6,"1",["Черный молотый перец",0,1]]]},{"h":"1a241633","q":[[0,"5",["Оливковое масло для жарки",0,1]],[1,"400",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"de7ec89b","q":[[0,"40",["Сыр чеддер",0,1]],[1,"200",["Лаваш армянский листовой",0,1]]]},{"h":"30363c2f","q":[]}],"notes":{"h":"65a3be8b","q":[]},"intro":{"h":"fef17a60","q":[]}},"О-29":{"i":"6c6f8b6a","e":"6c6f8b6a","steps":[{"h":"33a14fc2","q":[[0,"110",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"5d2df8a5","q":[[0,"5",["Оливковое масло для жарки",0,1]],[1,"360",["Фарш из птицы (курица или индейка)",0,1]],[2,"3",["Копченая паприка",0,1]],[3,"2",["Чеснок гранулированный",0,1]],[4,"2",["Зира",0,1]],[5,"2",["Соль",0,1]],[6,"1",["Черный молотый перец",0,1]],[7,"30",["Томатная паста",0,1]]]},{"h":"0c9d429c","q":[[0,"80",["Замороженная кукуруза",0,1]]]},{"h":"6d982748","q":[[0,"180",["Лепешки пшеничные (тортильи)",0,1]],[1,"80",["Греческий йогурт",0,1]],[2,"40",["Сыр чеддер",0,1]]]}],"notes":{"h":"4854ed5a","q":[]},"intro":{"h":"e908bb34","q":[]}},"О-30":{"i":"8c063b0b","e":"8c063b0b","steps":[{"h":"65eb4bc8","q":[[0,"80",["Огурцы маринованные",0,1]],[1,"80",["Греческий йогурт",0,1]],[2,"30",["Кетчуп",0,1]],[3,"10",["Горчица",0,1]]]},{"h":"772df702","q":[[0,"400",["Фарш из птицы (курица или индейка)",0,1]],[1,"2",["Чеснок гранулированный",0,1]],[2,"2",["Соль",0,1]],[3,"1",["Черный молотый перец",0,1]],[4,"200",["Лепешки пшеничные (тортильи)",0,1]]]},{"h":"1e6ba684","q":[[0,"5",["Оливковое масло для жарки",0,1]]]},{"h":"92371af1","q":[[0,"60",["Сыр чеддер",0,1]]]}],"notes":{"h":"a31d98d5","q":[]},"intro":{"h":"c6325641","q":[]}},"О-32":{"i":"c37453a4","e":"c37453a4","steps":[{"h":"ef8cf267","q":[[0,"300",["Картофель",0,1]],[2,"10",["Оливковое масло для жарки",0,0.6666666666666666]]]},{"h":"8141ce02","q":[[0,"80",["Греческий йогурт",0,1]],[1,"30",["Кетчуп",0,1]],[2,"10",["Горчица",0,1]],[3,"80",["Огурцы маринованные",0,1]]]},{"h":"a7ed6a34","q":[[0,"400",["Фарш из птицы (курица или индейка)",0,1]],[1,"2",["Чеснок гранулированный",0,1]],[2,"2",["Копченая паприка",0,1]],[3,"2",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]]]},{"h":"cc505e32","q":[[0,"5",["Оливковое масло для жарки",0,0.3333333333333333]],[2,"60",["Сыр чеддер",0,1]]]},{"h":"7952518d","q":[[0,"180",["Булочки для бургеров",0,1]]]}],"notes":{"h":"6077f565","q":[]},"intro":{"h":"f05a4c2c","q":[]}},"О-35":{"i":"bdf64b96","e":"bdf64b96","steps":[{"h":"97862acb","q":[[0,"200",["Мука пшеничная",0,1]],[1,"6",["Разрыхлитель теста",0,1]],[2,"2",["Соль",0,1]],[3,"160",["Греческий йогурт",0,1]]]},{"h":"2fa8b02e","q":[[0,"5",["Оливковое масло для жарки",0,0.5]],[1,"350",["Фарш из птицы (курица или индейка)",0,1]],[3,"3",["Копченая паприка",0,1]],[4,"2",["Чеснок гранулированный",0,1]],[5,"1",["Черный молотый перец",0,1]]]},{"h":"cfdbe35d","q":[[0,"5",["Оливковое масло для жарки",0,0.5]]]},{"h":"bb85af65","q":[[0,"40",["Томатная паста",0,1]],[1,"100",["Томаты черри",0,1]],[2,"80",["Сыр чеддер",0,1]],[3,"2",["Итальянские травы",0,1]]]},{"h":"9c63e551","q":[]}],"notes":{"h":"2c129a72","q":[]},"intro":{"h":"6c104d39","q":[]}},"О-39":{"i":"28ae514d","e":"28ae514d","steps":[{"h":"35d9fe1e","q":[[0,"650",["Картофель",0,1]],[2,"15",["Оливковое масло для жарки",0,0.75]]]},{"h":"26222bad","q":[[0,"5",["Оливковое масло для жарки",0,0.25]],[1,"400",["Фарш из птицы (курица или индейка)",0,1]],[2,"3",["Копченая паприка",0,1]],[3,"2",["Чеснок гранулированный",0,1]],[4,"2",["Соль",0,1]],[5,"1",["Черный молотый перец",0,1]],[6,"100",["Замороженная кукуруза",0,1]]]},{"h":"3551fe6c","q":[[0,"10",["Картофельный крахмал",0,1]],[1,"160",["Молоко УХТ 2.5%",0,1]],[2,"60",["Сыр чеддер",0,1]]]},{"h":"6c9685f7","q":[]}],"notes":{"h":"56a011e4","q":[]},"intro":{"h":"1fd2d5aa","q":[]}},"О-40":{"i":"d3446d8d","e":"d3446d8d","steps":[{"h":"2a47a0eb","q":[[0,"160",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"49acc927","q":[[0,"30",["Легкий соевый соус",0,1]],[1,"20",["Паста кочудян",0,1]],[2,"15",["Мед",0,1]],[3,"8",["Свежий корень имбиря",0,1]],[4,"40",["Вода питьевая",0,1]]]},{"h":"5e8ce366","q":[[0,"7",["Оливковое масло для жарки",0,0.7]],[1,"360",["Фарш из птицы (курица или индейка)",0,1]]]},{"h":"5b1822b1","q":[[0,"3",["Оливковое масло для жарки",0,0.3]],[1,"100",["Яйца куриные С1",1,1]],[2,"120",["Огурцы гладкие",0,1]]]},{"h":"138c1205","q":[[0,"6",["Семена кунжута",0,1]]]}],"notes":{"h":"4cb6437f","q":[]},"intro":{"h":"a051e7bf","q":[]}},"О-44":{"i":"cce69a02","e":"cce69a02","steps":[{"h":"ae75a3c0","q":[[0,"650",["Картофель",0,1]],[1,"100",["Молоко УХТ 2.5%",0,1]],[2,"10",["Сливочное масло 82.5%",0,1]]]},{"h":"f61a15b8","q":[[0,"400",["Фарш из птицы (курица или индейка)",0,1]],[1,"3",["Чеснок гранулированный",0,1]],[2,"2",["Копченая паприка",0,1]],[3,"3",["Соль",0,1]],[4,"1",["Черный молотый перец",0,1]]]},{"h":"5eb260bd","q":[[0,"5",["Оливковое масло для жарки",0,1]],[1,"80",["Вода питьевая",0,1]]]},{"h":"cb2176ff","q":[[0,"100",["Сливки 20%",0,1]],[1,"40",["Сыр пармезан",0,1]]]}],"notes":{"h":"cced4d95","q":[]},"intro":{"h":"b922d561","q":[]}},"О-46":{"i":"9c545c4f","e":"9c545c4f","steps":[{"h":"83d39c3d","q":[[0,"140",["Рис круглозерный или жасмин, сухой вес",0,1]]]},{"h":"0b3be8f0","q":[[0,"400",["Перец сладкий свежий",0,1]],[1,"10",["Оливковое масло для жарки",0,1]],[2,"360",["Фарш из птицы (курица или индейка)",0,1]],[3,"2",["Чеснок гранулированный",0,1]],[4,"3",["Копченая паприка",0,1]],[5,"2",["Соль",0,1]],[6,"1",["Черный молотый перец",0,1]]]},{"h":"8fe1a384","q":[[0,"30",["Томатная паста",0,0.6]]]},{"h":"a3baa00a","q":[[0,"150",["Вода питьевая",0,1]],[1,"20",["Томатная паста",0,0.4]]]},{"h":"2f3a8165","q":[[0,"90",["Моцарелла для пиццы",0,1]]]}],"notes":{"h":"b7d9688e","q":[]},"intro":{"h":"a030c7b0","q":[]}}});
+const SEED_54_HASHES=Object.freeze({"З-01":"fbb7b351","З-02":"28a5cdcb","З-03":"c798ec4e","З-04":"1b8a2b23","З-05":"962651ab","З-06":"b659fa54","О-01":"dda6cd60","О-02":"b7f480b5","О-03":"f88c476d","П-01":"a912d368","П-02":"a8d0a741","П-03":"3ffcafbd","П-04":"c26385c8","П-05":"2a2e7300","Г-01":"11442083","З-07":"d51c8c9e","О-04":"e78b363c","О-08":"604874e0","Д-01":"17b761aa","З-08":"f7d959c2","О-05":"7cdcda9a","О-06":"eea76033","О-07":"2e95440c","Г-02":"267eb6e2","Г-03":"45b417a3","Г-04":"75946e70","М-01":"1358f4e0","М-02":"1b343bf0","М-03":"e56ac784","М-04":"ecd64fab","Д-02":"9e8a3e92","Д-03":"5656e83f","Д-04":"f3632996","Д-05":"aa415411","З-09":"b6ca23e6","З-10":"25d153c6","З-11":"ad5b3884","З-12":"ab34a824","Г-05":"bbfe6549","Г-06":"57ec3653","П-06":"92369a8a","Д-06":"509ed59b","Д-07":"9335ae4d","Д-08":"d2ed45c8","О-09":"c9a985fc","О-10":"42222109","О-11":"bab3a191","О-12":"c7abf24f","О-13":"4cca7722","О-14":"a922891a","О-15":"35b3b5a3","Г-07":"41d03e7a","Г-08":"fb530684","Г-09":"4a9904c9","Г-10":"0951f184","Г-11":"140345b5","М-05":"df063641","З-13":"ab0c9d1b","Д-09":"5c576e95","Д-10":"a136a3fa","Д-11":"c03620f2","П-07":"29824e99","П-08":"ec33639b","З-14":"b899631f","З-15":"920bd267","О-16":"87aed89e","О-17":"03e1f059","О-18":"549141bd","П-09":"7a1c7e48","П-10":"69215533","Г-12":"79e387d4","М-06":"68658e76","Д-12":"05565723","Д-13":"9bb03ee8","Д-14":"24ccc557","Д-15":"4294ea5a","З-16":"7402caf8","О-19":"36623ece","П-11":"8e7a3056","Г-13":"99f4dadf","З-17":"cfb08412","З-18":"2821dbd6","Д-16":"dbe1c6b3","Д-17":"d4edc5a1","З-19":"0f6164c1","З-20":"ffc87b5f","З-21":"1fe9a219","З-22":"03845c70","З-23":"d9062562","З-24":"654b5294","З-25":"c0766067","З-26":"12461884","З-27":"cdc22d97","З-28":"1840c155","З-29":"470d0354","З-30":"835abbbf","З-31":"98b4acd1","З-32":"83a7becb","З-33":"e9bb2fff","З-34":"9150720f","О-20":"35bfa7f6","О-21":"f1e498cc","О-22":"1ff5a014","Г-14":"dc215652","Г-15":"c5012873","З-35":"d2498985","З-36":"b334a74d","З-37":"568b9e33","Г-16":"85d836dd","О-23":"2ea512c8","О-24":"483c8286","О-25":"c0d17636","О-26":"74029287","О-27":"c3d3f4a7","О-28":"c1d7aaa3","О-29":"31cd5f00","О-30":"632434c7","О-31":"8ab96528","О-32":"5bcf5b1d","О-33":"fbb3b0f2","О-34":"7a94bdc3","О-35":"81857cc3","О-36":"20b3f190","О-37":"3afccbbc","О-38":"30ab87e6","О-39":"0e719ff1","О-40":"634600cf","О-41":"74f7588e","О-42":"c3f467e2","О-43":"f2897efe","О-44":"30d74694","О-45":"32bb0fb3","О-46":"dbac829a","О-47":"d297ecdd","О-48":"c5a5f6ea","С-01":"013ceebe","С-02":"ccc57b6c","С-03":"068d6042","С-04":"be2c01ad","С-05":"31479efe","С-06":"e893e3da","С-07":"afcd88a2","С-08":"dd2d7e07"});
+const REBASE_55=Object.freeze({"О-02":{"factor":1.1111111111111112,"oldBase":2},"П-08":{"factor":1.25,"oldBase":2},"О-25":{"factor":1.25,"oldBase":2},"О-29":{"factor":1.3888888888888888,"oldBase":2},"О-30":{"factor":1.25,"oldBase":2},"О-32":{"factor":1.25,"oldBase":2},"О-35":{"factor":1.4285714285714286,"oldBase":2},"О-39":{"factor":1.25,"oldBase":2},"О-40":{"factor":1.3888888888888888,"oldBase":2},"О-44":{"factor":1.25,"oldBase":2},"О-46":{"factor":1.3888888888888888,"oldBase":2}});
+const COOK_STAGE_RULES=Object.freeze({"О-01":[{"label":"Обжарка грудки","items":[{"name":"Охлажденное филе куриной грудки","mlg":1.28},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":5,"layer":false,"extraOld":0},{"label":"Паста и сливочный соус","items":[{"name":"Охлажденное филе куриной грудки","mlg":1.05},{"name":"Паста фузилли из твердых сортов, сухой вес","mlg":3.3},{"name":"Сливки 20%","mlg":1},{"name":"Томаты черри","mlg":1.25},{"name":"Томатная паста","mlg":1},{"name":"Сыр пармезан","mlg":1.3},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":50,"mix":0.87,"minutes":3,"layer":false,"extraOld":0}],"О-02":[{"label":"Обжарка фарша","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.12},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":6,"layer":false,"extraOld":0},{"label":"Макароны с фаршем и соусом","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.05},{"name":"Макароны из твердых сортов, сухой вес","mlg":3.3},{"name":"Томатная паста","mlg":1},{"name":"Горчица","mlg":1},{"name":"Сыр гауда (в расплавленном виде)","mlg":1.3},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":111.11,"mix":0.87,"minutes":3,"layer":false,"extraOld":100}],"О-03":[{"label":"Суп в кастрюле","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.05},{"name":"Молодой картофель","mlg":1.6},{"name":"Морковь","mlg":1.35},{"name":"Сливки 20%","mlg":1},{"name":"Сыр полутвердый (гауда)","mlg":1.25},{"name":"Сливочное масло 82.5%","mlg":1.1}],"pan":28,"pot":3,"extra":600,"mix":0.87,"minutes":10,"layer":false,"extraOld":0}],"О-05":[{"label":"Птица с овощами и глазурью","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Перец резаный замороженный","mlg":2.1},{"name":"Стручковая фасоль замороженная","mlg":2.4},{"name":"Легкий соевый соус","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Кунжутное масло","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-06":[{"label":"Курица в глазури (рис отдельно)","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.15},{"name":"Легкий соевый соус","mlg":1},{"name":"Мед","mlg":0.75},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Кунжутное масло","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-07":[{"label":"Птица в сливочном соусе","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.15},{"name":"Сливки 20%","mlg":1},{"name":"Томаты черри","mlg":1.25},{"name":"Сыр пармезан","mlg":1.3},{"name":"Горчица","mlg":1},{"name":"Легкий соевый соус","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-09":[{"label":"Обжарка фарша","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.12},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":6,"layer":false,"extraOld":0},{"label":"Готовая паста с мясным соусом","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.05},{"name":"Макароны из твердых сортов, сухой вес","mlg":3.3},{"name":"Томаты черри","mlg":1.25},{"name":"Томатная паста","mlg":1},{"name":"Морковь","mlg":1.4},{"name":"Легкий соевый соус","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Сыр пармезан","mlg":1.3}],"pan":28,"pot":0,"extra":100,"mix":0.87,"minutes":3,"layer":false,"extraOld":0}],"О-10":[{"label":"Тикка масала (рис отдельно)","items":[{"name":"Филе грудки или бедра курицы/индейки, сырое","mlg":1.15},{"name":"Сливки 20%","mlg":1},{"name":"Греческий йогурт","mlg":1},{"name":"Томатная паста","mlg":1},{"name":"Масло сливочное 82.5%","mlg":1.1},{"name":"Легкий соевый соус","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":8,"layer":false,"extraOld":0}],"О-11":[{"label":"Птица с фасолью и перцем (рис отдельно)","items":[{"name":"Филе грудки или бедра индейки, сырое","mlg":1.1},{"name":"Перец резаный замороженный","mlg":2.1},{"name":"Замороженная стручковая фасоль","mlg":2.4},{"name":"Устричный соус","mlg":1},{"name":"Легкий соевый соус","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Кунжутное масло","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":6,"layer":false,"extraOld":0}],"О-12":[{"label":"Мясная начинка в сковороде","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.1},{"name":"Лук репчатый","mlg":1.5},{"name":"Молоко 2.5%","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-13":[{"label":"Финальное смешивание с кускусом","items":[{"name":"Кускус","mlg":3},{"name":"Филе грудки курицы, сырое","mlg":1.1},{"name":"Замороженный зеленый горошек","mlg":1.6},{"name":"Перец резаный замороженный","mlg":2},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Сливочное масло 82.5%","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"О-14":[{"label":"Гречка с мясом и водой под крышкой","items":[{"name":"Гречневая крупа, сухой вес","mlg":0.9},{"name":"Филе грудки индейки или курицы, сырое","mlg":1.2},{"name":"Морковь","mlg":1.4},{"name":"Томатная паста","mlg":1},{"name":"Легкий соевый соус","mlg":1},{"name":"Масло оливковое для жарки","mlg":1.1},{"name":"Масло сливочное 82.5%","mlg":1.1}],"pan":28,"pot":0,"extra":480,"mix":0.87,"minutes":17,"layer":false,"extraOld":0}],"О-15":[{"label":"Рисовая лапша с птицей и овощами","items":[{"name":"Рисовая лапша, сухой вес","mlg":3.4},{"name":"Филе грудки курицы, сырое","mlg":1.1},{"name":"Морковь","mlg":1.4},{"name":"Перец резаный замороженный","mlg":2.1},{"name":"Замороженный зеленый горошек","mlg":1.6},{"name":"Соус терияки","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Кунжутное масло","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"О-16":[{"label":"Удон с птицей и овощами","items":[{"name":"Удон (пшеничная лапша), сухой вес","mlg":3.4},{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Замороженная стручковая фасоль","mlg":2.2},{"name":"Перец резаный замороженный","mlg":2.1},{"name":"Устричный соус","mlg":1},{"name":"Легкий соевый соус","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Кунжутное масло","mlg":1.1}],"pan":28,"pot":0,"extra":50,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"О-17":[{"label":"Паста альфредо со шпинатом","items":[{"name":"Макароны из твердых сортов, сухой вес","mlg":3.3},{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Творожный сливочный сыр","mlg":1},{"name":"Сыр пармезан","mlg":1.3},{"name":"Шпинат замороженный","mlg":1.1},{"name":"Замороженный зеленый горошек","mlg":1.5},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":120,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"О-18":[{"label":"Картофель до добавления птицы","items":[{"name":"Молодой картофель","mlg":1.6},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Масло сливочное 82.5%","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0},{"label":"Жаркое с картофелем, птицей и фасолью","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.15},{"name":"Молодой картофель","mlg":1.6},{"name":"Замороженная стручковая фасоль","mlg":2.2},{"name":"Сливки 20%","mlg":1},{"name":"Легкий соевый соус","mlg":1},{"name":"Горчица","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Масло сливочное 82.5%","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":8,"layer":false,"extraOld":0}],"О-19":[{"label":"Финальное смешивание риса с птицей","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Рис длиннозерный или жасмин, сухой вес","mlg":3.2},{"name":"Замороженная кукуруза","mlg":1.6},{"name":"Перец резаный замороженный","mlg":2},{"name":"Сыр гауда (в расплавленном виде)","mlg":1.3},{"name":"Томатная паста","mlg":1},{"name":"Легкий соевый соус","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":50,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"О-23":[{"label":"Обжарка грудки","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.28},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":6,"layer":false,"extraOld":0}],"О-24":[{"label":"Горячая начинка с овощами и сыром","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Перец резаный замороженный","mlg":2.1},{"name":"Замороженная кукуруза","mlg":1.6},{"name":"Моцарелла для пиццы","mlg":1.4},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":6,"layer":false,"extraOld":0}],"О-25":[{"label":"Фарш, томаты и сыр для начинки","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.1},{"name":"Томаты черри","mlg":1.35},{"name":"Сыр чеддер","mlg":1.3},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-26":[{"label":"Грудка в сырно-йогуртовой начинке","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Творожный сливочный сыр","mlg":1},{"name":"Сыр пармезан","mlg":1.3},{"name":"Греческий йогурт","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-27":[{"label":"Картофель фри","items":[{"name":"Картофель фри замороженный (для сковороды)","mlg":1.9}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0},{"label":"Обжарка грудки","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.28},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":6,"layer":false,"extraOld":0}],"О-28":[{"label":"Картофельные дольки","items":[{"name":"Картофель","mlg":1.6}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0},{"label":"Обжарка грудки","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.28}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":7,"layer":false,"extraOld":0}],"О-29":[{"label":"Фарш, кукуруза и отваренный рис","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.1},{"name":"Рис круглозерный или жасмин, сухой вес","mlg":3.2},{"name":"Замороженная кукуруза","mlg":1.6},{"name":"Томатная паста","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-31":[{"label":"Картофельные дольки","items":[{"name":"Оливковое масло для жарки","mlg":1.6}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0}],"О-32":[{"label":"Картофельные дольки","items":[{"name":"Картофель","mlg":1.6}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0}],"О-33":[{"label":"Картофельные дольки","items":[{"name":"Картофель","mlg":1.6}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0}],"О-34":[{"label":"Обжарка грудки для начинки","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.28}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":6,"layer":false,"extraOld":0}],"О-35":[{"label":"Обжарка фарша для начинки","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.12}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":6,"layer":false,"extraOld":0}],"О-38":[{"label":"Картофельные дольки","items":[{"name":"Картофель","mlg":1.6}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0},{"label":"Кусочки грудки","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.28}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":8,"layer":false,"extraOld":0}],"О-39":[{"label":"Картофельные дольки (отдельно)","items":[{"name":"Картофель","mlg":1.6}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0},{"label":"Фарш с кукурузой (отдельно)","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.12},{"name":"Замороженная кукуруза","mlg":1.6}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-40":[{"label":"Фарш в соевой глазури (рис и яйца отдельно)","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.12},{"name":"Легкий соевый соус","mlg":1},{"name":"Паста кочудян","mlg":1},{"name":"Мед","mlg":0.75},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Вода питьевая","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-41":[{"label":"Курица в апельсиновой глазури (рис отдельно)","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.2},{"name":"Апельсин, очищенный вес","mlg":1.05},{"name":"Легкий соевый соус","mlg":1},{"name":"Мед","mlg":0.75},{"name":"Картофельный крахмал","mlg":1.4},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Вода питьевая","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-42":[{"label":"Грудка в арахисовом соусе (рис отдельно)","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Арахисовая паста 100% без сахара","mlg":1},{"name":"Легкий соевый соус","mlg":1},{"name":"Лимонный сок (из свежего лимона)","mlg":1},{"name":"Мед","mlg":0.75},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Вода питьевая","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"О-43":[{"label":"Картофельные дольки","items":[{"name":"Картофель","mlg":1.6}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":10,"layer":true,"extraOld":0}],"О-44":[{"label":"Фрикадельки в сливочном соусе (пюре отдельно)","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.28},{"name":"Сливки 20%","mlg":1},{"name":"Сыр пармезан","mlg":1.3},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":100,"mix":0.87,"minutes":9,"layer":false,"extraOld":80}],"О-46":[{"label":"Тушение наполненных половинок перца","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.1},{"name":"Рис круглозерный или жасмин, сухой вес","mlg":3.2},{"name":"Перец сладкий свежий","mlg":2.4},{"name":"Томатная паста","mlg":1},{"name":"Моцарелла для пиццы","mlg":1.4},{"name":"Вода питьевая","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.78,"minutes":12,"layer":true,"extraOld":0}],"О-47":[{"label":"Курица, фасоль и глазурь (рис отдельно)","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Замороженная стручковая фасоль","mlg":2.2},{"name":"Легкий соевый соус","mlg":1},{"name":"Мед","mlg":0.75},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Картофельный крахмал","mlg":1.3},{"name":"Вода питьевая","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":6,"layer":false,"extraOld":0}],"О-48":[{"label":"Финальное смешивание риса, грудки и шпината","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Рис круглозерный или жасмин, сухой вес","mlg":3.2},{"name":"Шпинат замороженный","mlg":1.05},{"name":"Сливки 20%","mlg":1},{"name":"Сыр пармезан","mlg":1.3},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Вода питьевая","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"П-08":[{"label":"Фрикадельки в томатном соусе","items":[{"name":"Фарш из птицы (курица или индейка)","mlg":1.28},{"name":"Томатная паста","mlg":1},{"name":"Лук репчатый","mlg":1.5},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":187.5,"mix":0.87,"minutes":10,"layer":false,"extraOld":150}],"П-07":[{"label":"Предварительная обжарка птицы","items":[{"name":"Филе грудки курицы, сырое","mlg":1.28},{"name":"Оливковое масло для жарки","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":4,"layer":false,"extraOld":0}],"П-06":[{"label":"Плов в кастрюле/казане","items":[{"name":"Филе грудки курицы или индейки, сырое","mlg":1.1},{"name":"Рис длиннозерный или жасмин, сухой вес","mlg":3.2},{"name":"Морковь","mlg":1.4},{"name":"Лук репчатый","mlg":1.5},{"name":"Оливковое масло","mlg":1.1},{"name":"Легкий соевый соус","mlg":1}],"pan":28,"pot":3,"extra":0,"mix":0.87,"minutes":18,"layer":false,"extraOld":0}],"Г-01":[{"label":"Гречка с водой и овощами под крышкой","items":[{"name":"Гречневая крупа, сухой вес","mlg":0.9},{"name":"Лук репчатый","mlg":1.5},{"name":"Морковь","mlg":1.4},{"name":"Сливочное масло 82.5%","mlg":1.1},{"name":"Оливковое масло","mlg":1.1}],"pan":28,"pot":0,"extra":500,"mix":0.87,"minutes":15,"layer":false,"extraOld":0}],"Г-02":[{"label":"Дольки картофеля одним слоем","items":[{"name":"Молодой картофель","mlg":1.6},{"name":"Оливковое масло","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":1,"minutes":12,"layer":true,"extraOld":0}],"Г-03":[{"label":"Рис и вода в кастрюле","items":[{"name":"Рис круглозерный или жасмин, сухой вес","mlg":0.9},{"name":"Крутой кипяток","mlg":1},{"name":"Сливочное масло 82.5% (подача 1)","mlg":1.1}],"pan":28,"pot":2,"extra":0,"mix":0.87,"minutes":12,"layer":false,"extraOld":0}],"Г-04":[{"label":"Жареный рис с яйцом и морковью","items":[{"name":"Рис длиннозерный или жасмин, сухой вес","mlg":3.2},{"name":"Яйца куриные С1","mlg":1},{"name":"Морковь","mlg":1.4},{"name":"Сливочное масло 82.5%","mlg":1.1},{"name":"Легкий соевый соус","mlg":1},{"name":"Кунжутное масло","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":6,"layer":false,"extraOld":0}],"Г-05":[{"label":"Картофельное пюре после слива воды","items":[{"name":"Молодой картофель","mlg":1.15},{"name":"Молоко 2.5%","mlg":1},{"name":"Масло сливочное 82.5%","mlg":1.1}],"pan":28,"pot":2,"extra":0,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"Г-06":[{"label":"Стручковая фасоль с глазурью","items":[{"name":"Замороженная стручковая фасоль","mlg":2.3},{"name":"Сливочное масло 82.5%","mlg":1.1},{"name":"Легкий соевый соус","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":6,"layer":false,"extraOld":0}],"Г-07":[{"label":"Паста с маслом и пармезаном","items":[{"name":"Макароны из твердых сортов, сухой вес","mlg":3.3},{"name":"Оливковое масло","mlg":1.1},{"name":"Сыр пармезан","mlg":1.3}],"pan":24,"pot":0,"extra":70,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"Г-08":[{"label":"Макароны в сырном соусе","items":[{"name":"Макароны из твердых сортов, сухой вес","mlg":3.3},{"name":"Молоко 2.5%","mlg":1},{"name":"Сыр полутвердый","mlg":1.3},{"name":"Горчица","mlg":1},{"name":"Сливочное масло 82.5%","mlg":1.1}],"pan":28,"pot":2,"extra":0,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"Г-09":[{"label":"Паста с черри","items":[{"name":"Макароны из твердых сортов, сухой вес","mlg":3.3},{"name":"Томаты черри","mlg":1.3},{"name":"Оливковое масло","mlg":1.1},{"name":"Сыр пармезан","mlg":1.3}],"pan":28,"pot":0,"extra":100,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"Г-11":[{"label":"Паста со шпинатом и творогом","items":[{"name":"Макароны из твердых сортов, сухой вес","mlg":3.3},{"name":"Шпинат замороженный","mlg":1.1},{"name":"Творог 9%","mlg":1},{"name":"Сливки 20%","mlg":1},{"name":"Оливковое масло","mlg":1.1}],"pan":28,"pot":0,"extra":100,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"Г-12":[{"label":"Брокколи, фасоль и сырный соус","items":[{"name":"Брокколи замороженная","mlg":2.7},{"name":"Замороженная стручковая фасоль","mlg":2.3},{"name":"Творожный сливочный сыр","mlg":1},{"name":"Сыр полутвердый (гауда)","mlg":1.3},{"name":"Масло сливочное 82.5%","mlg":1.1},{"name":"Легкий соевый соус","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}],"Г-13":[{"label":"Рис с кукурузой","items":[{"name":"Рис круглозерный или жасмин, сухой вес","mlg":3.2},{"name":"Замороженная кукуруза","mlg":1.6},{"name":"Масло сливочное 82.5%","mlg":1.1},{"name":"Легкий соевый соус","mlg":1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":5,"layer":false,"extraOld":0}],"М-06":[{"label":"Кусочки филе в терияки","items":[{"name":"Филе грудки или бедра курицы/индейки, сырое","mlg":1.2},{"name":"Соус терияки","mlg":1},{"name":"Оливковое масло для жарки","mlg":1.1},{"name":"Кунжутное масло","mlg":1.1}],"pan":28,"pot":0,"extra":0,"mix":0.87,"minutes":7,"layer":false,"extraOld":0}]});
+const BATCH_RATINGS=Object.freeze({"О-01":"high","О-02":"high","О-05":"high","О-06":"high","О-07":"high","О-09":"high","О-10":"high","О-11":"high","О-13":"high","О-14":"high","О-15":"high","О-16":"high","О-17":"high","О-19":"high","О-41":"high","О-42":"high","О-44":"high","О-47":"high","О-48":"high","П-06":"high","П-08":"high","Г-01":"high","Г-03":"high","Г-04":"high","Г-05":"high","Г-08":"high","Г-10":"high","Г-11":"high","Г-13":"high","М-06":"high","О-03":"prep","О-18":"prep","О-23":"prep","О-24":"prep","О-25":"prep","О-26":"prep","О-27":"prep","О-28":"prep","О-29":"prep","О-30":"prep","О-32":"prep","О-33":"prep","О-34":"prep","О-35":"prep","О-38":"prep","О-39":"prep","О-40":"prep","О-45":"prep","О-46":"prep","О-08":"prep","О-12":"prep","П-01":"prep","П-02":"prep","П-03":"prep","П-04":"prep","П-05":"prep","П-07":"prep","П-09":"prep","П-10":"prep","П-11":"prep","М-01":"prep","М-02":"prep","М-03":"prep","М-05":"prep","Г-06":"prep","Г-12":"prep","О-04":"low","О-20":"low","О-21":"low","О-22":"low","О-31":"low","О-36":"low","О-37":"low","О-43":"low","Г-02":"low","Г-07":"low","Г-09":"low","Г-14":"low","Г-15":"low","Г-16":"low","М-04":"low"});
+const BATCH_NOTES=Object.freeze({"О-23":"Мясо заранее, лаваш, овощи и соус перед едой.","О-24":"Горячая начинка заранее; лаваш и йогурт перед подачей.","О-25":"Фарш с томатами заранее, соус и лаваш отдельно.","О-27":"Мясо заранее, фри жарь перед сборкой.","О-29":"Храни начинку отдельно от лепёшек.","О-30":"Подготовь фарш и соус, жарь лепёшки перед едой.","О-32":"Котлеты можно заморозить; булочки, дольки и соус лучше свежими.","О-33":"Подготовь филе; собери бургер перед едой.","О-34":"Начинка заранее, тесто и сборка перед подачей.","О-35":"Начинка заранее, тесто и сборка перед подачей.","О-39":"Фарш удобен для заготовки, дольки теряют хруст, сырный соус лучше хранить отдельно и готовить небольшими партиями.","О-40":"Заготовь фарш; рис отдельно, яйцо и огурец добавляй перед едой.","О-45":"Большой объём кармашков требует нескольких заходов; рис отдельно.","О-46":"Фарш и рис заранее; туши перцы партиями."});
+const DEFAULT_PANS={24:2,28:3.3};
+function recipeSeedHash(r){return quantityHash(JSON.stringify(Object.keys(r).filter(k=>k!=='custom').sort().map(k=>[k,r[k]])));}
+function normalizePreferences(x){
+  x.excludedProducts=Array.isArray(x.excludedProducts)?[...new Set(x.excludedProducts.filter(n=>typeof n==='string'&&n.trim()).map(n=>n.trim().slice(0,200)))].slice(0,500):[];
+  x.exclusionsEnabled=x.exclusionsEnabled!==false;
+  const pans=x.panLiters&&typeof x.panLiters==='object'?x.panLiters:{};
+  x.panLiters={};for(const n of [24,28]){const v=Number(pans[n]);if(v>=.5&&v<=12)x.panLiters[n]=v;}
+  const packs=x.packGrams&&typeof x.packGrams==='object'?Object.entries(x.packGrams):[];
+  x.packGrams=Object.fromEntries(packs.filter(([n,v])=>n&&!['__proto__','constructor','prototype'].includes(n)&&Number(v)>0&&Number(v)<=20000).map(([n,v])=>[n,Number(v)]).slice(0,500));
+}
+function preferenceCanon(name){
+  const n=String(name||'').trim(),norm=n.toLowerCase().replace(/ё/g,'е');
+  if(norm==='бекон')return 'Бекон в ломтиках';
+  const direct=DATA.ing2stock[n];if(typeof direct==='string')return direct;
+  const alias=Object.keys(DATA.ing2stock).find(k=>k.toLowerCase().replace(/ё/g,'е')===norm);
+  if(alias)return DATA.ing2stock[alias];
+  return [...DATA.stock,...(DATA.legacyStock||[])].find(p=>p.name.toLowerCase().replace(/ё/g,'е')===norm)?.name||(S.customStock||[]).find(x=>x.toLowerCase().replace(/ё/g,'е')===norm)||n;
+}
+function excludedSet(){return new Set(S.settings.exclusionsEnabled===false?[]:(S.settings.excludedProducts||[]).map(preferenceCanon));}
+function productExcluded(n){return excludedSet().has(preferenceCanon(n));}
+function recipeExcluded(r){
+  if(!r||!Array.isArray(r.ingredients))return [];
+  const blocked=excludedSet();if(!blocked.size)return [];
+  const result=new Set();
+  for(const i of r.ingredients)for(const x of [i,...expandIngredient(i)]){const n=preferenceCanon(x.n);if(blocked.has(n))result.add(n);}
+  return [...result];
+}
+function allowedRecipes(){return RECIPES.filter(r=>!recipeExcluded(r).length);}
+function conflictHTML(r){
+  const ex=recipeExcluded(r);
+  return ex.length?'<div class="pkg-hint capacity-danger"><b>Исключённые продукты: '+esc(ex.join(', '))+'</b><br>Это ранее выбранное блюдо. Рецепт и готовка не изменены; при необходимости замени или убери блюдо.</div>':'';
+}
+function packageSize(n){
+  const name=preferenceCanon(n),override=S.settings.packGrams?.[name];
+  return Number.isFinite(override)&&override>0?override:(DATA.stock.find(p=>p.name===name)?.packGrams||0);
+}
+function weightGrams(a,allowVolume=true){
+  const s=String(a||'').trim(),m=s.match(/^(\d+(?:[.,]\d+)?)\s*(кг|г|мл|л)(?=$|[\s.,;)])/iu);
+  if(m)return !allowVolume&&/мл|^л$/i.test(m[2])?null:Number(m[1].replace(',','.'))*(/кг|^л$/i.test(m[2])?1000:1);
+  const par=s.match(/\((\d+(?:[.,]\d+)?)\s*г(?=$|[\s.)])/i);
+  return par?Number(par[1].replace(',','.')):null;
+}
+function ingredientMasses(r,p){
+  const scale=p/(r.portionsBase||1),map=new Map();
+  for(const i of r.ingredients.flatMap(expandIngredient)){const n=preferenceCanon(i.n),g=weightGrams(i.a,false);if(g!=null)map.set(n,(map.get(n)||0)+g*scale);}
+  return map;
+}
+function primaryMeat(r){
+  const map=ingredientMasses(r,r.portionsBase||1),candidates=['Фарш из птицы','Филе куриной грудки / индейки','Готовое запеченное филе грудки'];
+  const n=candidates.filter(n=>map.get(n)>0).sort((a,b)=>map.get(b)-map.get(a))[0];
+  return n?{name:n,grams:map.get(n)}:null;
+}
+function portionNumber(v,fallback=NaN){const n=Number(String(v).replace(',','.'));return Number.isFinite(n)&&n>=.5&&n<=100?n:fallback;}
+function portionsForWeight(r,grams){const m=primaryMeat(r),g=Number(String(grams).replace(',','.'));return m&&Number.isFinite(g)&&g>0?portionNumber(g/m.grams*(r.portionsBase||1)):NaN;}
+function stageVolumes(r,p){
+  const rules=COOK_STAGE_RULES[r.num],entry=reviewedQuantityRule(r);
+  if(!rules||!entry||!r.steps.every((s,i)=>entry.steps[i]?.h===quantityHash(s))||entry.steps.length!==r.steps.length)return [];
+  const scale=p/(r.portionsBase||1),old=entry===RECIPE_QUANTITY_RULES_54[r.num];
+  return rules.map(st=>{
+    const v=st.items.map(x=>{const ing=r.ingredients.find(i=>i.n===x.name),g=ing?weightGrams(ing.a):null;return g==null?null:g*x.mlg*scale;});
+    if(v.some(x=>x==null))return null;
+    const sum=v.reduce((s,n)=>s+n,0),volume=(Math.max(...v,sum*st.mix)+(old&&st.extraOld?st.extraOld:st.extra)*scale)/1000;
+    const cap=st.pot||S.settings.panLiters?.[st.pan]||DEFAULT_PANS[st.pan],ratio=volume/cap;
+    const level=ratio>=1.05?'danger':ratio>=.75?'warn':'ok';
+    const batches=st.layer&&ratio>=.75?Math.ceil(volume/(cap*.65)):ratio>=.9?Math.ceil(volume/(cap*.85)):1;
+    return {...st,volume,cap,ratio,level,batches,extraMinutes:(batches-1)*st.minutes};
+  }).filter(Boolean);
+}
+function batchRating(r){
+  const e=reviewedQuantityRule(r);
+  if(!e||!r.steps.every((s,i)=>e.steps[i]?.h===quantityHash(s))||e.steps.length!==r.steps.length)return null;
+  return BATCH_RATINGS[r.num]||(String(r.num).startsWith('С-')?'prep':null);
+}
+function batchAdviceHTML(r,p){
+  const rating=batchRating(r);if(!rating)return '';
+  const title={high:'Подходит для пакетной готовки',prep:'Лучше заготовить компоненты / готовить партиями',low:'Лучше готовить непосредственно перед едой'}[rating];
+  const note=BATCH_NOTES[r.num]||(rating==='high'?'Удобно разделять на контейнеры, но учитывай время охлаждения и объём посуды.':rating==='prep'?'При большом объёме раздели этапы; проверь, сохраняется ли текстура после разогрева.':'Хрустящая корочка и свежая сборка ухудшаются при хранении.');
+  const store=rating==='high'||rating==='prep'?' Охлади готовую еду быстро и убери при +4 °C не позднее 2 часов. Рис желательно охладить за час и хранить до суток; остальные готовые блюда - до 2 суток. Порции на более поздние дни своевременно заморозь. Если в старой карточке указан более долгий срок, выбирай более строгий. Разогрей до 74 °C.':'';
+  return '<details class="batch-advice"><summary>'+esc(title)+'</summary><p>'+esc(note+(String(r.num).startsWith('С-')?' Для холодного соуса соблюдай срок из рецепта.':store))+'</p></details>';
+}
+function capacityHTML(r,p){
+  const stages=stageVolumes(r,p),flag=stages.some(x=>x.level==='danger')?'danger':stages.some(x=>x.level==='warn')?'warn':'ok';
+  const layer=/пицца|бургер|тако|кармашк|шницел|кацу|стейк|кесадиль/i.test(r.title);
+  const layerHint=layer?'<p class="set-hint">Готовь изделия по одному или свободным слоем; площадь дна важнее общего объёма.</p>':'';
+  if(!stages.length)return (p>(r.portionsBase||1)*1.5&&/сковород|кастрюл|форм|ковш/i.test(r.inventory||'')?'<div class="pkg-hint">Вместимость для этого рецепта не рассчитана: проверь каждый этап и при необходимости готовь партиями.</div>':'')+layerHint+batchAdviceHTML(r,p);
+  const extra=stages.reduce((s,x)=>s+x.extraMinutes,0),summary=flag==='danger'?'ALARM! Вероятное переполнение посуды':flag==='warn'?'Высокая загрузка посуды':'Расчёт загрузки посуды';
+  const line=x=>'<div class="capacity-row"><b>'+esc(x.label)+'</b><span>'+esc(x.pot?'Кастрюля (номинально)':'Сковорода '+x.pan+' см')+' · ~'+quantityNumber(x.volume)+' / '+quantityNumber(x.cap)+' л ('+Math.round(x.ratio*100)+'%)</span><div class="capacity-track"><i class="'+x.level+'" style="width:'+Math.min(100,x.ratio*100)+'%"></i></div>'+(x.level==='danger'?'<span class="capacity-emphasis">Раздели на '+x.batches+' захода или используй более вместительную посуду.</span>':x.level==='warn'?'<span>Перемешивай осторожно'+(x.batches>1?'; при необходимости '+x.batches+' захода'+(x.layer?' для корочки':''):'')+'.</span>':'')+(x.layer?'<span>Для корочки и изделий требуется свободная укладка; объём не определяет площадь дна.</span>':'')+'</div>';
+  return '<details class="capacity-box '+(flag==='danger'?'capacity-danger':flag==='warn'?'capacity-warn':'')+'"'+(flag!=='ok'?' open':'')+'><summary>'+esc(summary)+'</summary>'+stages.map(line).join('')+(extra?'<p class="set-hint">Если делить на рассчитанные партии, ориентировочно +'+extra+' мин на последовательные этапы.</p>':'')+'<p class="set-hint">Оценка, не измерение. 75% - высокая загрузка; выше полной вместимости с запасом на погрешность - ALARM. Форма нарезки влияет на объём. Варочная вода, пена и площадь дна требуют отдельной проверки. Базовое время не умножается автоматически.</p></details>'+layerHint+batchAdviceHTML(r,p);
+}
+function meatHintHTML(r,p){
+  const lines=[];
+  for(const [n,g] of ingredientMasses(r,p)){const size=packageSize(n);
+    if(size>0){const packs=Math.ceil(g/size-1e-8),rest=Math.max(0,packs*size-g);lines.push('<div class="pkg-hint"><b>'+esc(n)+': '+quantityNumber(g)+' г</b> - '+packs+' уп. по '+quantityNumber(size)+' г'+(rest>.005?' · останется '+quantityNumber(rest)+' г':' · без остатка')+'</div>');}
+    else if(n==='Филе куриной грудки / индейки')lines.push('<div class="pkg-hint"><b>Филе грудки: '+quantityNumber(g)+' г</b> · упаковки переменного веса, сверяй этикетку.</div>');
+  }
+  return lines.join('')+capacityHTML(r,p)+conflictHTML(r);
+}
+
+
+function preferenceNames(){
+  const names=new Set(fullStockCatalog().map(p=>p.name));
+  for(const r of RECIPES)for(const i of r.ingredients.flatMap(expandIngredient))if(!DATA.noBuy.includes(i.n))names.add(preferenceCanon(i.n));
+  for(const n of S.settings.excludedProducts||[])names.add(preferenceCanon(n));
+  return [...names].sort((a,b)=>a.localeCompare(b,'ru'));
+}
+function preferenceRows(q=''){
+  const wrap=$('#excludedRows');if(!wrap)return;
+  const selected=new Set((S.settings.excludedProducts||[]).map(preferenceCanon));
+  wrap.innerHTML=preferenceNames().filter(n=>n.toLowerCase().includes(q.toLowerCase())).map(n=>'<label class="pref-row"><input type="checkbox" data-exclude-product="'+esc(n)+'"'+(selected.has(n)?' checked':'')+'><span>'+esc(n)+'</span></label>').join('')||'<p class="set-hint">Ничего не найдено</p>';
+  const sum=$('#excludeSummary');if(sum)sum.textContent='Выбрано: '+selected.size+' · скрыто рецептов: '+(RECIPES.length-allowedRecipes().length)+(S.settings.exclusionsEnabled===false?' (пауза)':'');
+}
+function refreshPreferenceUI(){
+  save();renderAll();preferenceRows($('#excludedSearch')?.value||'');
+  const enabled=$('#excludeEnabled');if(enabled)enabled.checked=S.settings.exclusionsEnabled!==false;
+}
+function weightControlHTML(r,p,mode,id=''){
+  const m=primaryMeat(r);if(!m)return '';
+  const g=quantityNumber(m.grams*p/(r.portionsBase||1)).replace(',','.');
+  const attrs=' data-weight-mode="'+mode+'" data-num="'+esc(r.num)+'" data-id="'+esc(id)+'"';
+  const unit=packageSize(m.name)||500;
+  return '<div class="weight-scale"><label>Вес: '+esc(m.name)+' <span><input type="number" min="1" max="50000" step="any" inputmode="decimal" value="'+esc(g)+'"'+attrs+'> г</span></label><div class="weight-presets">'+[unit,2*unit,3*unit].map(w=>'<button type="button" class="btn btn-soft" data-action="weight-preset" data-grams="'+w+'"'+attrs+'>'+quantityNumber(w/1000)+' кг</button>').join('')+'</div><small>Порции, ингредиенты, инструкция и КБЖУ пересчитываются по выбранному весу.</small></div>';
+}
+function applyWeight(t,value){
+  const mode=t.dataset.weightMode,id=t.dataset.id,num=t.dataset.num,d=S.cooking.dishes.find(x=>x.id===id);
+  const r=mode==='cook'?d?.recipe:REC_BY_NUM[num];
+  if(!r)return;
+  const p=portionsForWeight(r,value);
+  if(!Number.isFinite(p)){toast('Укажи вес, соответствующий 0,5-100 порциям');if(mode==='modal')renderModalScale(r);else if(mode==='cook')renderCooking();else renderCookPickScale(r);return;}
+  if(mode==='modal'){MODAL_PORT={num,p};renderModalScale(r);}
+  else if(mode==='picker'){const inp=$('#cookPickPortions');if(inp){inp.value=p;renderCookPickScale(r);}}
+  else if(mode==='cook'&&d){changeCookingField({dataset:{id,cookField:'portions'},value:p});}
+}
+function renderCookPickScale(r){
+  const p=portionNumber($('#cookPickPortions')?.value,r.portionsBase||1),wrap=$('#cookPickScale');
+  if(wrap)wrap.innerHTML=weightControlHTML(r,p,'picker')+meatHintHTML(r,p);
+}
+function substitutionConflict(x){
+  const ex=excludedSet(),t=String(x.to||'').toLowerCase().replace(/ё/g,'е');
+  if(!ex.size)return false;
+  const aliases={'Сыр гауда':/гауд/,'Сыр чеддер':/чеддер/,'Моцарелла для пиццы':/моцарелл/,'Моцарелла':/моцарелл/,'Фета':/фет/,'Сыр пармезан':/пармезан|грана падано/,'Томаты черри':/помидор|томат/,'Молодой картофель мелкий':/картофел/,'Перец сладкий свежий':/сладк.*перец|резаный перец/,'Перец резаный замороженный':/резаный перец|сладк.*перец/,'Творог 9%':/творог/,'Кетчуп':/кетчуп/,'Соевый соус легкий':/соев/,'Чеснок свежий':/чеснок/,'Овсяные хлопья':/овсян/,'Греческий йогурт':/йогурт/,'Фарш из птицы':/фарш/,'Филе куриной грудки / индейки':/грудк|филе.*индейк/,'Готовое запеченное филе грудки':/готовое филе/,'Стручковая фасоль замороженная':/стручков.*фасол/,'Брокколи замороженная':/брокколи/,'Бананы':/банан/,'Голубика свежая':/голубик|черник/,'Ягоды замороженные (вишня, клубника, черника)':/ягод|вишн|черник|клубник/,'Рис круглозерный или жасмин':/рис/,'Паста из твердых сортов (фузилли, спагетти)':/паст[аы]|макарон/,'Хлеб тостовый / бриоши':/хлеб|бриош/};
+  for(const n of ex){const a=aliases[n];if(a?.test(t)||t.includes(n.toLowerCase().replace(/ё/g,'е')))return true;}
+  return false;
+}
+
 const DAY_IDS = DATA.days.map(d => d[0]);
 const DAY_NAMES = DATA.days.map(d => d[1]);
 const SLOT_IDS = DATA.slots.map(s => s[0]);
@@ -577,18 +1314,19 @@ const LS_KEY = 'cookbook-artem-v3';
 function defaultState(){
   return {
     fav:{}, cooked:{}, stock:{}, menu:{}, shopCustom:[], shopExtra:[], shopDone:{}, openDays:{}, shopHide:{}, skipStock:true, stockFilter:'all', customStock:[], cookLog:[],
-    settings:{availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[], photoMode:'both', catalogMode:'list'},
+    settings:{availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[], photoMode:'both', catalogMode:'list', excludedProducts:[], exclusionsEnabled:true, panLiters:{}, packGrams:{}},
     recipes:null, customBooks:[], deletedNums:[], targets:null, seedVersion:null, cooking:emptyCooking()
   };
 }
 function migrateState(d){
   d.cooking=normalizeCooking(d.cooking);
-  d.settings = Object.assign({availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[], photoMode:'both', catalogMode:'list'}, d.settings || {});
+  d.settings = Object.assign({availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[], photoMode:'both', catalogMode:'list', excludedProducts:[], exclusionsEnabled:true, panLiters:{}, packGrams:{}}, d.settings || {});
   if(!['mixed','classic','smooth'].includes(d.settings.breakfastMode)) d.settings.breakfastMode = 'mixed';
   if(!Array.isArray(d.settings.sharedDays)) d.settings.sharedDays = [];
   if(d.settings.theme !== 'dark') d.settings.theme = 'light';
   if(!['both','detail','off'].includes(d.settings.photoMode)) d.settings.photoMode='both';
   if(!['list','tiles'].includes(d.settings.catalogMode))d.settings.catalogMode='list';
+  normalizePreferences(d.settings);
   if(!Array.isArray(d.customBooks)) d.customBooks = [];
   if(!Array.isArray(d.deletedNums)) d.deletedNums = [];
   if(!d.shopHide || typeof d.shopHide !== 'object' || Array.isArray(d.shopHide)) d.shopHide = {};
@@ -633,33 +1371,25 @@ function stackDishes(target, extra){
 /* подтянуть обновления сборника: новые карточки добавляем, неизменённые -
    берём свежую версию, правленные пользователем не трогаем */
 function mergeSeed(d){
-  if(d.seedVersion === SEED.version) return d;
-  if(!d.recipes){ d.seedVersion = SEED.version; return d; }
-  const seedById = {};
-  SEED.recipes.forEach(r => { seedById[r.num] = r; });
-  // Version 5.4 adds cards without changing the prior 4.9.1 recipes.
-  // Never overwrite local cards in this additive migration. Preserve a local
-  // ID collision as custom rather than silently replacing the owner's card.
-  const introducing54=SEED.version==='5.4' && String(d.seedVersion||'').split('.')[0]!=='5';
-  const keepExisting54=introducing54 && d.seedVersion==='4.9.1';
-  const newIds=new Set(["О-23","О-24","О-25","О-26","О-27","О-28","О-29","О-30","О-31","О-32","О-33","О-34","О-35","О-36","О-37","О-38","О-39","О-40","О-41","О-42","О-43","О-44","О-45","О-46","О-47","О-48","С-01","С-02","С-03","С-04","С-05","С-06","С-07","С-08"]);
-  const localIds=new Set(d.recipes.map(r=>r.num));
-  const del = new Set(d.deletedNums || []);
-  SEED.recipes.forEach(r => {
-    if(del.has(r.num)) return;
-    if(!d.recipes.some(x => x.num === r.num)) d.recipes.push(JSON.parse(JSON.stringify(r)));
-  });
-  d.recipes = d.recipes.map(r => {
-    const s = seedById[r.num];
-    if(!s || r.custom) return r;
-    if(localIds.has(r.num) && (keepExisting54 || introducing54&&newIds.has(r.num))){
-      const differs=Object.keys(s).some(k=>JSON.stringify(r[k])!==JSON.stringify(s[k]));
-      return differs?Object.assign({},r,{custom:true}):r;
-    }
-    return JSON.parse(JSON.stringify(s));
-  });
-  d.seedVersion = SEED.version;
-  return d;
+  if(d.seedVersion===SEED.version)return d;
+  const knownOld=d.seedVersion==='5.4'||d.seedVersion==='4.9.1',seedById=Object.fromEntries(SEED.recipes.map(r=>[r.num,r])),adopted=new Set();
+  if(d.recipes){
+    d.recipes=d.recipes.map(r=>{
+      const s=seedById[r.num];if(!s||r.custom)return r;
+      if(recipeSeedHash(r)===SEED_54_HASHES[r.num]){if(REBASE_55[r.num]&&knownOld)adopted.add(r.num);return JSON.parse(JSON.stringify(s));}
+      if(recipeSeedHash(r)!==recipeSeedHash(s))return {...r,custom:true};
+      return r;
+    });
+    const del=new Set(d.deletedNums||[]),have=new Set(d.recipes.map(r=>r.num));
+    for(const r of SEED.recipes)if(!del.has(r.num)&&!have.has(r.num))d.recipes.push(JSON.parse(JSON.stringify(r)));
+  }else if(knownOld){for(const n of Object.keys(REBASE_55))adopted.add(n);}
+  // Preserve old planned physical quantities approximately after rebasing.
+  for(const day of Object.values(d.menu||{}))for(const slot of Object.values(day?.slots||{}))for(const dish of slot||[]){
+    if(dish.t!=='r'||!adopted.has(dish.n))continue;
+    const factor=REBASE_55[dish.n].factor;dish.p=(dish.p||1)/factor;if(Number.isFinite(dish.own))dish.own/=factor;
+  }
+  for(const e of d.shopExtra||[])if(adopted.has(e.num)){const b=REBASE_55[e.num];e.p=(e.p==null?b.oldBase:e.p)/b.factor;}
+  d.seedVersion=SEED.version;return d;
 }
 let S = loadState();
 function loadState(){
@@ -717,7 +1447,7 @@ function renderBrand(){
 }
 
 /* ---------- фильтры (не сохраняются) ---------- */
-const F = {book:'all', tags:new Set(), time:'any', q:'', fav:false, sort:'def', quick:''};
+const F = {book:'all', tags:new Set(), time:'any', q:'', fav:false, sort:'def', quick:'', batch:false};
 
 /* ---------- навигация ---------- */
 function currentView(){
@@ -770,12 +1500,13 @@ function expandIngredient(ing){
   const salt=String(ing.a).match(/(\d+(?:[.,]\d+)?)\s*г/);
   return parts.map(n=>({n,a:n==='Соль'&&salt?salt[1]+' г':ing.a==='щепотка'?'щепотка':'по вкусу'}));
 }
-function stockCatalog(){
+function fullStockCatalog(){
   const referenced=new Set(RECIPES.flatMap(r=>(r.ingredients||[]).flatMap(expandIngredient).map(i=>ingredientStockName(i.n))));
   const base=DATA.stock.concat((DATA.legacyStock||[]).filter(p=>referenced.has(p.name)));
   const seen=new Set(base.map(p=>p.name.toLowerCase()));
   return base.concat((S.customStock||[]).filter(n=>!seen.has(n.toLowerCase())).map(n=>({name:n,cat:'Мои продукты',pack:'',freq:''})));
 }
+function stockCatalog(){return fullStockCatalog().filter(p=>!productExcluded(p.name));}
 function availInfo(r){
   const out=[], low=[], unset=[], unlinked=[], seen=new Set();
   let mapped=0;
@@ -807,7 +1538,8 @@ function availHTML(r){
 
 /* ---------- РЕЦЕПТЫ ---------- */
 function filtered(){
-  let list = RECIPES.filter(r => {
+  let list = allowedRecipes().filter(r => {
+    if(F.batch&&batchRating(r)!=='high')return false;
     if(F.quick==='stock' && availInfo(r).missing!==0) return false;
     if(F.quick==='almost' && (availInfo(r).missing>2 || availInfo(r).unlinked.length)) return false;
     if(F.fav && !S.fav[r.num]) return false;
@@ -835,9 +1567,9 @@ function filtered(){
   return list;
 }
 function renderBookChips(){
-  const counts = {all: RECIPES.length};
-  BOOKS.forEach(b => { counts[b.id] = RECIPES.filter(r => r.book === b.id).length; });
-  const favCnt = Object.keys(S.fav).filter(n => REC_BY_NUM[n]).length;
+  const visible=allowedRecipes();const counts = {all: visible.length};
+  BOOKS.forEach(b => { counts[b.id] = visible.filter(r => r.book === b.id).length; });
+  const favCnt = Object.keys(S.fav).filter(n => REC_BY_NUM[n]&&!recipeExcluded(REC_BY_NUM[n]).length).length;
   let h = chip('all', 'Все книги', counts.all, null);
   h += '<button class="bchip favchip'+(F.fav?' active':'')+'" data-action="fav-filter">'+I('heart',13)+'Избранное<span class="n">'+favCnt+'</span></button>';
   BOOKS.forEach(b => { h += chip(b.id, BOOK_SHORT[b.id] || b.title, counts[b.id] || 0, b.color); });
@@ -908,7 +1640,7 @@ function recipeSubstitutions(r){
   return out;
 }
 function recipeSubstitutionHTML(r){
-  const list=recipeSubstitutions(r);if(!list.length)return '';
+  const list=recipeSubstitutions(r).filter(x=>!productExcluded(x.from)&&!substitutionConflict(x));if(!list.length)return '';
   return '<details class="recipe-substitutions"><summary>Возможные замены ('+list.length+')</summary><div class="recipe-swap-list">'+list.map(x=>'<div class="recipe-swap"><div class="recipe-swap-from">'+esc(x.from)+'</div><div class="recipe-swap-to">→ '+esc(x.to)+'</div><p>'+esc(x.tip)+'</p></div>').join('')+'<p class="set-hint">Это подсказки, а не автоматические замены. КБЖУ, порции, запасы и покупки рассчитаны для исходного состава. При фактической замене проверь количества и состав самостоятельно.</p></div></details>';
 }
 
@@ -922,7 +1654,7 @@ function recipePhoto(r,place){
   const mode=S.settings.photoMode;
   if(mode==='off'||(place!=='detail'&&mode!=='both'))return '';
   const info=Object.prototype.hasOwnProperty.call(RECIPE_PHOTOS,r.num)?RECIPE_PHOTOS[r.num]:null;
-  if(!info||!Array.isArray(r.ingredients)||!Array.isArray(r.steps)||recipePhotoSignature(r)!==info.signature)return '';
+  if(!info||!Array.isArray(r.ingredients)||!Array.isArray(r.steps)||![info.signature,info.previousSignature].includes(recipePhotoSignature(r)))return '';
   const img='<img class="recipe-photo-img" src="'+esc(info.file+'?v='+info.rev)+'" width="480" height="480" loading="lazy" decoding="async" alt="Иллюстрация подачи: '+esc(r.title)+'">';
   if(place==='thumb')return '<span class="recipe-photo recipe-thumb">'+img+'</span>';
   if(place==='tile')return '<span class="recipe-photo recipe-tile-photo">'+img+'</span>';
@@ -986,9 +1718,11 @@ function tileHTML(r){
 }
 function renderRecipes(){
   renderBookChips(); renderTagChips();
-  const count=F.tags.size+Number(F.time!=='any')+Number(F.sort!=='def')+Number(F.quick==='stock'||F.quick==='almost');
+  const count=F.tags.size+Number(F.batch)+Number(F.time!=='any')+Number(F.sort!=='def')+Number(F.quick==='stock'||F.quick==='almost');
   $('#filterSummary').textContent='Дополнительные фильтры'+(count?' ('+count+')':'');
   $('#onlyAvailable').checked=F.quick==='stock';
+  $('#batchFilter').checked=!!F.batch;
+  const pref=$('#quickExclusions');pref.hidden=!(S.settings.excludedProducts||[]).length;pref.textContent=S.settings.exclusionsEnabled===false?'Исключения: пауза':'Без исключённых продуктов';pref.setAttribute('aria-pressed',String(S.settings.exclusionsEnabled!==false));
   $('#almostAvailable').checked=F.quick==='almost';
   $('#timeFilter').value = F.time;
   $('#sortSel').value = F.sort;
@@ -1089,7 +1823,7 @@ function openRecipeModal(num){
             '<button class="port-btn" data-action="port-dec" aria-label="Меньше">'+I('minus',13)+'</button>' +
             '<span class="port-val" id="portVal"></span>' +
             '<button class="port-btn" data-action="port-inc" aria-label="Больше">'+I('plus',13)+'</button>' +
-            '<span class="port-base">базово: '+esc(r.portionsText)+'</span></div>' +
+            '<span class="port-base">базово: '+esc(r.portionsText)+'</span></div><div id="weightWrap"></div>' +
           '<div class="sect-h">Ингредиенты</div><div id="ingsWrap"></div><div id="pkgWrap"></div>' + recipeSubstitutionHTML(r) +
           (av.mapped || av.unlinked.length ? '<div class="kbju-note" style="margin-top:9px">Запасы: зелёная точка - есть, жёлтая - мало, красная - нет, серая - не отмечено. «Не привязан» означает отсутствие связи с каталогом.</div>' : '') +
           '<div class="sect-h">Инвентарь</div><div class="inv-line">'+I('chef',15)+esc(r.inventory)+'</div>' +
@@ -1117,9 +1851,10 @@ function renderModalScale(r){
   const pv = panel.querySelector('#portVal'), pt = panel.querySelector('#portTotal');
   const iw = panel.querySelector('#ingsWrap'), pw = panel.querySelector('#pkgWrap');
   if(!pv) return;
-  pv.textContent = p;
+  pv.textContent = quantityNumber(p);
+  const weightWrap=panel.querySelector('#weightWrap');if(weightWrap)weightWrap.innerHTML=weightControlHTML(r,p,'modal');
   const scale = p / (r.portionsBase || 1);
-  pt.innerHTML = 'Итого на ' + p + NBSP + pluralPort(p) + ': <b>' + fmtN(r.kbju.k * p) + '</b>' + NBSP + 'ккал' + DOT + 'Б ' + fmtN(r.kbju.p * p) + DOT + 'Ж ' + fmtN(r.kbju.f * p) + DOT + 'У ' + fmtN(r.kbju.c * p);
+  pt.innerHTML = 'Итого на ' + quantityNumber(p) + NBSP + pluralPort(p) + ': <b>' + fmtN(r.kbju.k * p) + '</b>' + NBSP + 'ккал' + DOT + 'Б ' + fmtN(r.kbju.p * p) + DOT + 'Ж ' + fmtN(r.kbju.f * p) + DOT + 'У ' + fmtN(r.kbju.c * p);
   iw.innerHTML = r.ingredients.flatMap(expandIngredient).map(i => {
     const prod=ingredientStockName(i.n), exempt=DATA.noBuy.includes(i.n);
     const status=exempt?'':prod?stockDot(prod):'<span class="sdot" style="background:var(--bad)" title="Не привязан к запасам"></span>';
@@ -1133,21 +1868,7 @@ function renderModalScale(r){
   if(intro)intro.textContent=scaled.intro;
   if(hint){hint.hidden=!scaled.warning;hint.textContent=scaled.warning;}
 }
-function meatHintHTML(r, p){
-  let meat = 0;
-  for(const i of r.ingredients){
-    if(!/грудк|филе|фарш|индейк|куриц|говядин|свинин|мясо|стейк|шницел|котлет/i.test(i.n)) continue;
-    const am = parseAmount(i.a);
-    if(am.q != null && am.unit === 'г') meat += am.q * (p / (r.portionsBase || 1));
-  }
-  if(meat < 300) return '';
-  const packs = Math.ceil(meat / 500);
-  let h = '<div class="pkg-hint"><b>Мясо/птица на ' + p + NBSP + pluralPort(p) + ': ~' + fmtN(meat) + NBSP + 'г</b> - это ' + packs + ' уп. по ~500 г (курица продается блоками 500-800 г, округляй вверх: лишнее уйдет в заморозку).</div>';
-  if((r.inventory || '').toLowerCase().indexOf('сковорода') >= 0 && meat > 1100){
-    h += '<div class="pkg-hint" style="border-left-color:var(--bad); background:var(--badbg)"><b>Сковорода 28 см:</b> за раз в ней умещается примерно 1-1.2 кг мяса. Жарь в два захода или перенеси готовку в духовку, иначе куски будут тушиться, а не жариться.</div>';
-  }
-  return h;
-}
+
 function refreshModalFav(num){
   const panel = MROOT.querySelector('.panel[data-recipe="'+num+'"]');
   if(!panel) return;
@@ -1427,7 +2148,7 @@ function renderPicker(q){
   const inSlot = {};
   slotArr.forEach(x => { if(x && x.t === 'r') inSlot[x.n] = (inSlot[x.n]||0) + (x.p||1); });
   q = (q||'').toLowerCase();
-  const list = RECIPES.filter(r => !q || (r.title + ' ' + r.num + ' ' + r.tags.join(' ')).toLowerCase().includes(q));
+  const list = allowedRecipes().filter(r => !q || (r.title + ' ' + r.num + ' ' + r.tags.join(' ')).toLowerCase().includes(q));
   $('#pickList').innerHTML = list.map(r => {
     const b = BOOK[r.book] || {color:'var(--terra)', bg:'var(--terra-soft)'};
     const added = PICK_CTX.added[r.num];
@@ -1443,7 +2164,7 @@ function renderPicker(q){
 /* preset = 'today' - заголовок «в сегодняшнее меню» (сегодня предвыбран и так,
    и при обычном «В меню…» - день меняется одним тапом) */
 function openSlotChooser(num, portP, preset){
-  const r = REC_BY_NUM[num];
+  const r = REC_BY_NUM[num];if(recipeExcluded(r).length){toast('Рецепт содержит исключённые продукты');return;}
   window.__pickDay = todayDayId();
   window.__pickSlot = null;
   openModal('<div class="panel small" style="max-width:430px">' +
@@ -1542,12 +2263,13 @@ function dishHTML(dish, i, d, sl){
     '<button class="x2btn" data-action="dish-swap" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'" title="Заменить другим блюдом из этой книги">'+I('dice',11)+'</button>' +
     '<button class="del" data-action="dish-del" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">'+I('x',12)+'</button></div>' +
     '<div class="dish-bot"><span class="kc">'+fmtN(r.kbju.k)+NBSP+'ккал/порция'+(r.kbju.note?DOT+esc(r.kbju.note):'')+'</span>' +
-    '<span class="stepper"><button data-action="dish-dec" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">'+I('minus',11)+'</button><span class="pv">'+(dish.p||1)+'</span><button data-action="dish-inc" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">'+I('plus',11)+'</button></span>' +
+    '<span class="stepper"><button data-action="dish-dec" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">'+I('minus',11)+'</button><span class="pv">'+quantityNumber(dish.p||1)+'</span><button data-action="dish-inc" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">'+I('plus',11)+'</button></span>' +
     '<span class="kc"><b style="color:var(--ink2)">'+fmtN(kc)+'</b>'+NBSP+'ккал</span></div>' +
-    '<div class="dish-bot"><span class="kc">Готовлю: '+(dish.p||1)+' · Мне: '+ownPortions(dish)+'</span><button class="btn-linklike" data-action="dish-own" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">Изменить мою порцию</button></div>' +
+    '<div class="dish-bot"><span class="kc">Готовлю: '+quantityNumber(dish.p||1)+' · Мне: '+quantityNumber(ownPortions(dish))+'</span><button class="btn-linklike" data-action="dish-own" data-day="'+d+'" data-slot="'+sl+'" data-i="'+i+'">Изменить мою порцию</button></div>' +
   '</div>';
 }
 function dishBuyBadge(r){
+  if(recipeExcluded(r).length)return '<span class="buybadge preference-conflict" title="'+esc(recipeExcluded(r).join(', '))+'">Исключено</span>';
   const av = availInfo(r);
   if(!av.missing) return '';
   const names = [...av.out.map(n=>n+' (нет)'),...av.low.map(n=>n+' (мало)'),...av.unset.map(n=>n+' (не отмечено)'),...av.unlinked.map(n=>n+' (не привязан)')].join(', ');
@@ -1609,7 +2331,7 @@ function openCollectModal(){
     '<div class="panel-foot"><button class="btn btn-ghost" data-action="collect-fill">Заполнить пустое</button><button class="btn btn-primary" data-action="collect-rebuild" style="margin-left:auto">Пересобрать всё</button></div></div>', {center:true});
 }
 function menuPools(){
-  const ids=(book,test=()=>true)=>RECIPES.filter(r=>r.book===book && test(r)).map(r=>r.num);
+  const ids=(book,test=()=>true)=>allowedRecipes().filter(r=>r.book===book && test(r)).map(r=>r.num);
   const classic=ids('zav',r=>r.tags.includes('быстрый завтрак'));
   const smooth=ids('zav',r=>r.tags.includes('напиток') || r.num==='З-05');
   const mode=S.settings.breakfastMode || 'mixed';
@@ -1801,7 +2523,7 @@ function renderShop(){
       const src = Array.from(it.srcs).slice(0,6).join(', ');
       return '<label class="sitem'+(isDone?' done':'')+'" style="cursor:default">' +
         '<input type="checkbox" data-action="shop-check" data-key="'+esc(it.key)+'"'+(isDone?' checked':'')+'>' +
-        '<span class="nm"><span class="t1">'+esc(it.name)+'</span>' + (src ? '<span class="t2">'+esc(src)+(it.extra?DOT+'добавлено из карточки':'')+'</span>' : '') + '</span>' +
+        '<span class="nm"><span class="t1">'+esc(it.name)+(productExcluded(it.name)?' <small class="preference-conflict">исключено</small>':'')+'</span>' + (src ? '<span class="t2">'+esc(src)+(it.extra?DOT+'добавлено из карточки':'')+'</span>' : '') + '</span>' +
         '<span class="qty">'+esc(fmtQty(it))+'</span>' +
         '<button class="del" data-action="shop-del" data-key="'+esc(it.key)+'" title="Убрать из списка">'+I('trash',13)+'</button>' +
       '</label>';
@@ -1825,6 +2547,7 @@ function renderShopNote(stockHidden){
    в статусе «есть» - сначала показываем вопрос, и только после подтверждения
    добавляем. Возвращает true, если был показан вопрос (или рецепт неизвестен). */
 function finishAddToShop(num, mp){
+  if(recipeExcluded(REC_BY_NUM[num]).length){toast('Рецепт содержит исключённые продукты');return;}
   const base = (REC_BY_NUM[num] && REC_BY_NUM[num].portionsBase) || 1;
   S.shopExtra.push(mp && mp !== base ? {num: num, p: mp} : {num: num});
   save();
@@ -2050,6 +2773,8 @@ function openSettings(){
       '<div class="set-sect"><div class="sect-h">Фото рецептов</div>' +
         '<label class="ed-l" for="photoMode">Показывать изображения</label><select class="inp" id="photoMode">'+[['both','В списке и карточке'],['detail','Только в карточке'],['off','Без фото']].map(([v,t])=>'<option value="'+v+'"'+(S.settings.photoMode===v?' selected':'')+'>'+t+'</option>').join('')+'</select>'+
         '<div class="set-hint">Фото - сгенерированные иллюстрации подачи, не точный результат приготовления. Загружаются по мере просмотра. Карточки без изображения работают как прежде.</div></div>' +
+      '<div class="set-sect"><div class="sect-h">Пищевые предпочтения</div><label class="pref-row"><input id="excludeEnabled" type="checkbox"'+(S.settings.exclusionsEnabled!==false?' checked':'')+'> Применять исключения</label><p class="set-hint">Скрывает блюда и продукты из запасов, не удаляя данные. Не предназначено для контроля аллергенов. Уже составленные меню и готовка сохраняются с предупреждением.</p><details class="pref-details"><summary id="excludeSummary">Исключённые продукты</summary><input class="inp" id="excludedSearch" type="search" placeholder="Поиск продукта"><div id="excludedRows" class="pref-list"></div><button class="btn btn-ghost" data-action="exclude-clear">Снять все исключения</button></details></div>' +
+      '<div class="set-sect"><div class="sect-h">Посуда и упаковки</div><p class="set-hint">Полная вместимость сковороды до краёв. Рабочая загрузка оценивается по этапам.</p><div class="pan-settings">'+[24,28].map(n=>'<label>Сковорода '+n+' см <input class="inp" id="pan'+n+'" type="number" min="0.5" max="12" step="0.1" value="'+(S.settings.panLiters[n]||DEFAULT_PANS[n])+'"> л</label>').join('')+'</div><details class="pref-details"><summary>Размеры упаковок</summary><label class="ed-l">Продукт</label><select class="inp" id="packProduct">'+preferenceNames().map(n=>'<option value="'+esc(n)+'"'+(n==='Фарш из птицы'?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select><label class="ed-l">Вес упаковки, г</label><input id="packGrams" class="inp" type="number" min="1" max="20000" step="1" value="'+(packageSize('Фарш из птицы')||'')+'"><div class="weight-presets"><button class="btn btn-primary" data-action="pack-save">Сохранить</button><button class="btn btn-ghost" data-action="pack-reset">По умолчанию</button></div><p class="set-hint">Сырое филе по умолчанию переменного веса. Изменения хранятся на устройстве.</p></details></div>' +
       '<div class="set-sect"><div class="sect-h">Цели на день: ккал / Б / Ж / У (г)</div>' +
         '<label class="ed-l">Обычный день</label><div class="k-row">' +
         tgInp('tgN','k',fmtN(tg.norm.k).replace(/\u2009/g,''))+tgInp('tgN','p',tg.norm.p)+tgInp('tgN','f',tg.norm.f)+tgInp('tgN','c',tg.norm.c)+'</div>' +
@@ -2071,6 +2796,7 @@ function openSettings(){
         '</div>' +
         '<div class="set-hint">«Рецепты к сборнику» вернёт все карточки к версии из PDF-сборника и уберёт собственные блюда. «Сбросить всё» - ещё и избранное, меню, запасы и настройки. Данные живут в памяти этого браузера, на другом устройстве их переносят через «Экспорт».</div></div>' +
     '</div></div>');
+  preferenceRows();
 }
 function applyImportText(){
   const ta = $('#dataArea');
@@ -2160,7 +2886,7 @@ function shopReport(){
     const g = groups.get(cat); if(!g || !g.length) return;
     out += '\n' + cat + ':';
     g.forEach(i => {
-      let line = '- ' + i.name;
+      let line = '- ' + i.name+(productExcluded(i.name)?' [исключённый продукт]':'');
       const q = fmtQty(i);
       if(q && q !== 'по вкусу') line += ' - ' + q;
       const src = Array.from(i.srcs).join(', ');
@@ -2299,7 +3025,12 @@ document.addEventListener('click', e => {
       if(!['list','tiles'].includes(el.dataset.mode))break;
       S.settings.catalogMode=el.dataset.mode;save();renderRecipes();break;
     }
-    case 'reset-filters': F.tags.clear(); F.time='any';F.sort='def';F.quick='';renderRecipes();break;
+    case 'reset-filters': F.tags.clear(); F.time='any';F.sort='def';F.quick='';F.batch=false;renderRecipes();break;
+    case 'toggle-exclusions': S.settings.exclusionsEnabled=S.settings.exclusionsEnabled===false;refreshPreferenceUI();break;
+    case 'weight-preset': applyWeight(el,el.dataset.grams);break;
+    case 'exclude-clear': S.settings.excludedProducts=[];refreshPreferenceUI();break;
+    case 'pack-save': {const n=$('#packProduct')?.value,v=Number($('#packGrams')?.value);if(!n||!Number.isFinite(v)||v<=0||v>20000){toast('Укажи массу упаковки от 1 до 20000 г');break;}S.settings.packGrams={...S.settings.packGrams,[n]:v};save();toast('Размер упаковки сохранён');break;}
+    case 'pack-reset': {const n=$('#packProduct')?.value;if(n){delete S.settings.packGrams[n];$('#packGrams').value=packageSize(n)||'';save();toast('Размер упаковки сброшен');}break;}
     case 'go': e.stopPropagation(); go(el.dataset.view); break;
     case 'open-stats': openStats(); break;
     case 'cal-prev': { CAL_M.m--; if(CAL_M.m < 0){ CAL_M.m = 11; CAL_M.y--; } CAL_SEL = null; renderStats(); break; }
@@ -2348,7 +3079,7 @@ document.addEventListener('click', e => {
       if(!r) break;
       const base = r.portionsBase || 1;
       let p = ((MODAL_PORT && MODAL_PORT.num === num) ? MODAL_PORT.p : base) + (a === 'port-inc' ? 1 : -1);
-      MODAL_PORT = {num: num, p: Math.max(1, Math.min(10, p))};
+      MODAL_PORT = {num: num, p: Math.max(.5, Math.min(100, p))};
       renderModalScale(r);
       break;
     }
@@ -2499,7 +3230,7 @@ document.addEventListener('click', e => {
     }
     case 'pick-day': case 'pick-slot': break;
     case 'pick-confirm': {
-      const n = el.dataset.num;
+      const n = el.dataset.num;if(recipeExcluded(REC_BY_NUM[n]).length){toast('Рецепт содержит исключённые продукты');break;}
       if(!window.__pickDay || !window.__pickSlot){ toast('Выбери приём пищи'); break; }
       const pp = el.dataset.p ? parseFloat(String(el.dataset.p).replace(',', '.')) || 1 : 1;
       const sl = window.__pickSlot;
@@ -2545,7 +3276,7 @@ document.addEventListener('click', e => {
     }
     case 'pick': {
       if(!PICK_CTX) break;
-      const n = el.dataset.num;
+      const n = el.dataset.num;if(recipeExcluded(REC_BY_NUM[n]).length)break;
       addDishToSlot(PICK_CTX.day, PICK_CTX.slot, {t:'r', n: n, p:1});
       PICK_CTX.added[n] = true;
       save(); renderNav();
@@ -2578,6 +3309,7 @@ document.addEventListener('click', e => {
       const arr = dayState(d).slots[sl];
       const dish = arr[i];
       if(!dish) break;
+      if(dish.t==='r'&&recipeExcluded(REC_BY_NUM[dish.n]).length){toast('Рецепт содержит исключённые продукты');break;}
       const twin = addDishToSlot(DAY_IDS[di + 1], sl, JSON.parse(JSON.stringify(dish)));
       save(); renderMenu(); renderNav();
       toast(twin
@@ -2637,7 +3369,7 @@ document.addEventListener('click', e => {
       if(dish.t === 'c'){ toast('Своё блюдо меняется руками: удали и добавь новое'); break; }
       const cur = REC_BY_NUM[dish.n];
       if(!cur) break;
-      const cands = RECIPES.filter(r => r.book === cur.book && r.num !== dish.n);
+      const cands = allowedRecipes().filter(r => r.book === cur.book && r.num !== dish.n);
       if(!cands.length){ toast('Из этой книги пока нечем заменить'); break; }
       const usedWeek = new Set();
       DAY_IDS.forEach(dd => (dayState(dd).slots[sl]||[]).forEach(x => { if(x.n) usedWeek.add(x.n); }));
@@ -2711,7 +3443,7 @@ document.addEventListener('click', e => {
       const v = cleanDash((inp && inp.value || '').trim());
       if(!v){ toast('Впиши название продукта'); break; }
       if(!tapGuard('astock')) break;
-      const dup = stockCatalog().some(p => p.name.toLowerCase() === v.toLowerCase()) || (S.customStock || []).some(x => x.toLowerCase() === v.toLowerCase());
+      const dup = fullStockCatalog().some(p => p.name.toLowerCase() === v.toLowerCase()) || (S.customStock || []).some(x => x.toLowerCase() === v.toLowerCase());
       if(dup){ toast('Такой продукт уже есть в запасах'); break; }
       S.customStock.push(v);
       S.customStock.sort((a,b) => a.localeCompare(b, 'ru'));
@@ -2821,7 +3553,14 @@ function fillFormFromRecipe(r){
 }
 document.addEventListener('change', e => {
   const t = e.target;
-  if(t.id === 'timeFilter'){ F.time = t.value; renderRecipes(); }
+  if(t.id==='batchFilter'){F.batch=t.checked;renderRecipes();}
+  else if(t.dataset?.weightMode){applyWeight(t,t.value);}
+  else if(t.id==='cookPickPortions'){const r=REC_BY_NUM[t.dataset.num];if(r)renderCookPickScale(r);}
+  else if(t.id==='excludeEnabled'){S.settings.exclusionsEnabled=t.checked;refreshPreferenceUI();}
+  else if(t.dataset?.excludeProduct){const n=preferenceCanon(t.dataset.excludeProduct),set=new Set((S.settings.excludedProducts||[]).map(preferenceCanon));if(t.checked)set.add(n);else set.delete(n);S.settings.excludedProducts=[...set];refreshPreferenceUI();}
+  else if(t.id==='pan24'||t.id==='pan28'){const k=t.id.slice(3),v=Number(t.value);if(v>=.5&&v<=12){S.settings.panLiters[k]=v;save();}else{t.value=S.settings.panLiters[k]||DEFAULT_PANS[k];toast('Укажи объём от 0,5 до 12 л');}}
+  else if(t.id==='packProduct'){$('#packGrams').value=packageSize(t.value)||'';}
+  else if(t.id === 'timeFilter'){ F.time = t.value; renderRecipes(); }
   else if(t.id==='onlyAvailable'){F.quick=t.checked?'stock':'';renderRecipes();}
   else if(t.id==='almostAvailable'){F.quick=t.checked?'almost':'';renderRecipes();}
   else if(t.id === 'sortSel'){ F.sort = t.value; renderRecipes(); }
@@ -2837,7 +3576,8 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
-  if(t.id === 'searchInput'){
+  if(t.id==='excludedSearch'){preferenceRows(t.value);}
+  else if(t.id === 'searchInput'){
     F.q = t.value.trim();
     if(currentView() !== 'recipes') go('recipes'); else renderRecipes();
   }
@@ -2866,7 +3606,7 @@ function normalizeCooking(value){
     if(typeof r.num!=='string'||typeof r.title!=='string'||!Array.isArray(r.ingredients)||!Array.isArray(r.steps)||!r.kbju||!['k','p','f','c'].every(k=>Number.isFinite(r.kbju[k])))continue;
     const recipe={num:r.num,title:r.title,inventory:String(r.inventory||''),notes:String(r.notes||''),portionsBase:clampCookNumber(r.portionsBase,0.5,100,1,0.5),ingredients:r.ingredients.filter(i=>i&&typeof i.n==='string').map(i=>({n:i.n,a:String(i.a||'')})),steps:r.steps.map(String),kbju:{k:r.kbju.k,p:r.kbju.p,f:r.kbju.f,c:r.kbju.c},kbjuNote:String(r.kbjuNote||''),kbjuAlt:r.kbjuAlt&&['k','p','f','c'].every(k=>Number.isFinite(r.kbjuAlt[k]))?{k:r.kbjuAlt.k,p:r.kbjuAlt.p,f:r.kbjuAlt.f,c:r.kbjuAlt.c}:null};
     seen.add(d.id);
-    out.dishes.push({id:d.id,recipe,p:clampCookNumber(d.p,0.5,100,recipe.portionsBase,0.5),done:[...new Set((Array.isArray(d.done)?d.done:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.steps.length))],ingredientsDone:[...new Set((Array.isArray(d.ingredientsDone)?d.ingredientsDone:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.ingredients.length))]});
+    out.dishes.push({id:d.id,recipe,p:portionNumber(d.p,recipe.portionsBase),done:[...new Set((Array.isArray(d.done)?d.done:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.steps.length))],ingredientsDone:[...new Set((Array.isArray(d.ingredientsDone)?d.ingredientsDone:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.ingredients.length))]});
   }
   out.active=out.dishes.some(d=>d.id===value.active)?value.active:out.dishes[0]?.id||null;
   const timerIds=new Set();
@@ -2890,7 +3630,7 @@ function addCookingDish(session,r,p,id){
   const existing=session.dishes.find(d=>d.recipe.num===r.num);
   if(existing){session.active=existing.id;return existing;}
   if(session.dishes.length>=30)return null;
-  const dish={id,recipe:cookingSnapshot(r),p:clampCookNumber(p,0.5,100,r.portionsBase||1,0.5),done:[],ingredientsDone:[]};
+  const dish={id,recipe:cookingSnapshot(r),p:portionNumber(p,r.portionsBase||1),done:[],ingredientsDone:[]};
   session.dishes.push(dish);session.active=id;return dish;
 }
 
@@ -3012,7 +3752,7 @@ function cookingBtn(action,label,cls='btn-ghost',attrs=''){
 function renderCookPicker(q=''){
   const wrap=$('#cookPickerList');if(!wrap)return;
   q=q.trim().toLowerCase();
-  const items=RECIPES.filter(r=>!q||(r.title+' '+r.num+' '+r.ingredients.map(i=>i.n).join(' ')).toLowerCase().includes(q));
+  const items=allowedRecipes().filter(r=>!q||(r.title+' '+r.num+' '+r.ingredients.map(i=>i.n).join(' ')).toLowerCase().includes(q));
   items.sort((a,b)=>Number(!!S.fav[b.num])-Number(!!S.fav[a.num]));
   wrap.innerHTML=items.map(r=>{
     const added=S.cooking.dishes.some(d=>d.recipe.num===r.num);
@@ -3027,8 +3767,9 @@ function pickCookingDish(num){
   const current=S.cooking.dishes.find(d=>d.recipe.num===num);
   if(current){S.cooking.active=current.id;saveCooking();closeAllModals();go('cook');return;}
   const r=REC_BY_NUM[num];if(!r)return;
+  if(recipeExcluded(r).length){toast('Рецепт содержит исключённые продукты');return;}
   const p=MODAL_PORT&&MODAL_PORT.num===num&&MROOT.querySelector('.panel[data-recipe="'+num+'"]')?MODAL_PORT.p:r.portionsBase||1;
-  openModal('<div class="panel small"><div class="panel-head"><div class="htxt"><div class="panel-title">'+esc(r.title)+'</div><div class="panel-sub">Сколько расчётных порций готовишь?</div></div><button class="close-x" data-action="close">'+I('x',17)+'</button></div><div class="panel-body cook-picker"><label class="ed-l" for="cookPickPortions">Порций (можно дробное число)</label><input id="cookPickPortions" class="inp" type="number" min="0.5" max="100" step="0.5" value="'+p+'"></div><div class="panel-foot">'+cookingBtn('add','Добавить в готовку','btn-primary','data-num="'+esc(num)+'"')+'</div></div>',{center:true});
+  openModal('<div class="panel small"><div class="panel-head"><div class="htxt"><div class="panel-title">'+esc(r.title)+'</div><div class="panel-sub">Сколько расчётных порций готовишь?</div></div><button class="close-x" data-action="close">'+I('x',17)+'</button></div><div class="panel-body cook-picker"><label class="ed-l" for="cookPickPortions">Порций (можно дробное число)</label><input id="cookPickPortions" class="inp" type="number" min="0.5" max="100" step="any" data-num="'+esc(num)+'" value="'+p+'"><div id="cookPickScale">'+weightControlHTML(r,p,'picker')+meatHintHTML(r,p)+'</div></div><div class="panel-foot">'+cookingBtn('add','Добавить в готовку','btn-primary','data-num="'+esc(num)+'"')+'</div></div>',{center:true});
 }
 function renderCooking(){
   const wrap=$('#cookContent');if(!wrap)return;
@@ -3041,7 +3782,7 @@ function renderCooking(){
     updateCookingTimers();return;
   }
   const r=d.recipe,scale=d.p/r.portionsBase,scaled=scaledRecipeInstructions(r,d.p);
-  const tabs='<div class="cook-tabs" id="cookDishTabs" aria-label="Блюда в готовке">'+c.dishes.map(x=>'<button class="cook-tab'+(x.id===d.id?' on':'')+'" data-action="cook-select" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===d.id)+'"><b>'+esc(x.recipe.title)+'</b><small>'+x.p+' порц. · '+x.done.length+'/'+x.recipe.steps.length+' шагов</small></button>').join('')+'</div>';
+  const tabs='<div class="cook-tabs" id="cookDishTabs" aria-label="Блюда в готовке">'+c.dishes.map(x=>'<button class="cook-tab'+(x.id===d.id?' on':'')+'" data-action="cook-select" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===d.id)+'"><b>'+esc(x.recipe.title)+'</b><small>'+quantityNumber(x.p)+' порц. · '+x.done.length+'/'+x.recipe.steps.length+' шагов</small></button>').join('')+'</div>';
   const ingredients=r.ingredients.map((i,j)=>{
     const done=d.ingredientsDone.includes(j);
     const prod=ingredientStockName(i.n);
@@ -3051,7 +3792,7 @@ function renderCooking(){
   const total=cookingTotals(c),n=c.containers;
   const macros=k=>'<b>'+fmtN(k.k)+' ккал</b> · Б '+fmtN(k.p)+' · Ж '+fmtN(k.f)+' · У '+fmtN(k.c)+' г';
   const divided=Object.fromEntries(Object.entries(total).map(([k,v])=>[k,v/n]));
-  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p><label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="0.5" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label><p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+(scaled.warning?'<p class="set-hint quantity-hint">'+esc(scaled.warning)+'</p>':'')+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(scaled.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section><section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
+  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p><label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="any" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label>'+weightControlHTML(r,d.p,'cook',d.id)+meatHintHTML(r,d.p)+'<p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+(scaled.warning?'<p class="set-hint quantity-hint">'+esc(scaled.warning)+'</p>':'')+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(scaled.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section><section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
   updateCookWakeStatus();updateCookingTimers();
 }
 function timerListHTML(){
@@ -3108,10 +3849,10 @@ function changeCookingField(t){
     if(!Number.isFinite(n)){t.value=c.containers;toast('Укажи от 1 до 100 контейнеров');return;}
     c.containers=n;
   }else if(d&&key==='portions'){
-    const p=clampCookNumber(t.value,0.5,100,NaN,0.5);
+    const p=portionNumber(t.value);
     if(!Number.isFinite(p)){t.value=d.p;toast('Укажи от 0,5 до 100 порций');return;}
-    if(p!==d.p&&d.ingredientsDone.length&&!confirm('Изменить порции и сбросить отметки подготовленных ингредиентов?')){t.value=d.p;return;}
-    if(p!==d.p)d.ingredientsDone=[];d.p=p;
+    if(p!==d.p&&(d.ingredientsDone.length||d.done.length)&&!confirm('Изменить объём и сбросить отметки ингредиентов и шагов?')){renderCooking();return;}
+    if(p!==d.p){d.ingredientsDone=[];d.done=[];}d.p=p;
   }else if(d&&(key==='step'||key==='ingredient')){
     const i=Number(t.dataset.index),limit=key==='step'?d.recipe.steps.length:d.recipe.ingredients.length;
     if(!Number.isInteger(i)||i<0||i>=limit)return;
@@ -3120,7 +3861,7 @@ function changeCookingField(t){
     // Keep scroll position and keyboard focus while checking off steps.
     t.closest(key==='step'?'.cook-step':'.cook-ing')?.classList.toggle('done',t.checked);
     const tab=$$('.cook-tab').find(x=>x.dataset.id===d.id);
-    if(tab)tab.querySelector('small').textContent=d.p+' порц. · '+d.done.length+'/'+d.recipe.steps.length+' шагов';
+    if(tab)tab.querySelector('small').textContent=quantityNumber(d.p)+' порц. · '+d.done.length+'/'+d.recipe.steps.length+' шагов';
     saveCooking();return;
   }else return;
   saveCooking();renderCooking();
@@ -3132,8 +3873,9 @@ function handleCookingAction(a,el){
   if(a==='cook-sound-test'){prepareCookAlarm(true);return;}
   if(a==='cook-jump'){const dest=$('#'+(el.dataset.target==='timers'?'cookTimerSection':'cookDishTabs'));if(dest)dest.scrollIntoView({block:'start',behavior:'smooth'});else openCookPicker();return;}
   if(a==='cook-add'){
-    const r=REC_BY_NUM[el.dataset.num],inp=$('#cookPickPortions'),p=clampCookNumber(inp?.value,0.5,100,NaN,0.5);
+    const r=REC_BY_NUM[el.dataset.num],inp=$('#cookPickPortions'),p=portionNumber(inp?.value);
     if(!r||!Number.isFinite(p)){toast('Укажи от 0,5 до 100 порций');return;}
+    if(recipeExcluded(r).length){toast('Рецепт содержит исключённые продукты');return;}
     if(!addCookingDish(c,r,p,cookingId())){toast('Не больше 30 блюд в одной сессии');return;}
     unlockCookAudio();saveCooking();closeAllModals();go('cook');return;
   }

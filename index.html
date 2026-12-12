@@ -25,7 +25,7 @@
       <div class="brand-mark serif">К</div>
       <div>
         <div class="brand-name">Кулинарная книга</div>
-        <div class="brand-sub" id="brandSub">Мой рацион&nbsp;·&nbsp;издание 5.4.2</div>
+        <div class="brand-sub" id="brandSub">Мой рацион&nbsp;·&nbsp;издание 5.5</div>
       </div>
     </div>
     <nav class="nav-desktop" id="navDesktop"></nav>
@@ -46,7 +46,7 @@
     <div class="bookchips" id="bookChips"></div>
     <div class="simple-tools">
       <label class="sortlbl"><input type="checkbox" id="availSort"> сперва те, на что хватает запасов</label>
-      <button class="btn btn-soft" data-action="add-recipe" id="addRecipeBtn"></button>
+      <button class="btn btn-soft" data-action="add-recipe" id="addRecipeBtn"></button><button type="button" class="btn btn-soft" data-action="toggle-exclusions" id="quickExclusions" aria-pressed="true" hidden></button>
       <div class="catalog-mode" role="group" aria-label="Вид каталога">
         <button type="button" data-action="catalog-mode" data-mode="list" aria-pressed="true" class="on">Список</button>
         <button type="button" data-action="catalog-mode" data-mode="tiles" aria-pressed="false">Плитки</button>
@@ -59,7 +59,7 @@
           <select class="sel" id="timeFilter" aria-label="Время приготовления"><option value="any">Любое время</option><option value="15">До 15 минут</option><option value="30">До 30 минут</option><option value="60">До 60 минут</option></select>
           <select class="sel" id="sortSel" aria-label="Сортировка"><option value="def">Сортировка: по книгам</option><option value="time">Сначала быстрые</option><option value="kcal">Сначала легче</option><option value="cooked">Чаще готовил</option><option value="recent">Недавно готовил</option><option value="name">По алфавиту</option></select>
         </div>
-        <div class="simple-tools"><label class="sortlbl"><input type="checkbox" id="onlyAvailable"> Только всё в наличии</label><label class="sortlbl"><input type="checkbox" id="almostAvailable"> До 2 позиций проверить</label></div>
+        <div class="simple-tools"><label class="sortlbl"><input type="checkbox" id="batchFilter"> Подходит для готовки на неделю</label><label class="sortlbl"><input type="checkbox" id="onlyAvailable"> Только всё в наличии</label><label class="sortlbl"><input type="checkbox" id="almostAvailable"> До 2 позиций проверить</label></div>
         <details class="advanced-tags"><summary>Теги</summary><div class="tagchips open" id="tagChips"></div></details>
         <div class="simple-tools"><button class="btn btn-ghost" data-action="reset-filters">Сбросить дополнительные фильтры</button><button class="btn btn-soft" data-action="random" id="randomBtn"></button></div>
       </div>
