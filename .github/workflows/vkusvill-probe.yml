@@ -1,0 +1,107 @@
+name: VkusVill public MCP probe
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vkusvill-probe.yml'
+permissions: {}
+concurrency:
+  group: vkusvill-mcp-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only public catalog probe
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          async function probe(fetcher, log) {
+            const endpoint = 'https://mcp.vkusvill.ru/mcp';
+            let session = '', protocol = '', seq = 0;
+            async function rpc(method, params, notify = false) {
+              const headers = { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' };
+              if (session) headers['Mcp-Session-Id'] = session;
+              if (protocol) headers['MCP-Protocol-Version'] = protocol;
+              const id = ++seq;
+              const body = { jsonrpc: '2.0', method, params };
+              if (!notify) body.id = id;
+              const response = await fetcher(endpoint, {
+                method: 'POST', headers, body: JSON.stringify(body),
+                redirect: 'error', signal: AbortSignal.timeout(20000)
+              });
+              log(JSON.stringify({ stage: method, http: response.status, type: response.headers.get('content-type'), session: Boolean(response.headers.get('mcp-session-id')) }));
+              if (!response.ok) throw Error(method + ' HTTP ' + response.status);
+              session = response.headers.get('mcp-session-id') || session;
+              if (notify) return;
+              let message;
+              if ((response.headers.get('content-type') || '').includes('text/event-stream')) {
+                const reader = response.body.getReader(), decoder = new TextDecoder();
+                let buffer = '', bytes = 0;
+                const parse = block => {
+                  const data = block.split(/\r?\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trimStart()).join('\n');
+                  try { const x = JSON.parse(data); return x.id === id ? x : undefined; } catch { return undefined; }
+                };
+                try {
+                  while (!message) {
+                    const { done, value } = await reader.read();
+                    if (done) { message = parse(buffer + decoder.decode()); break; }
+                    bytes += value.byteLength;
+                    if (bytes > 2_000_000) throw Error('SSE response exceeds limit');
+                    buffer += decoder.decode(value, { stream: true });
+                    const blocks = buffer.split(/\r?\n\r?\n/); buffer = blocks.pop();
+                    for (const block of blocks) { message = parse(block); if (message) break; }
+                  }
+                } finally { reader.cancel().catch(() => {}); }
+              } else {
+                message = await response.json();
+              }
+              if (!message || message.id !== id) throw Error(method + ': missing matching response');
+              if (message.error) throw Error(method + ': JSON-RPC error ' + message.error.code + ' ' + String(message.error.message || '').slice(0, 150));
+              return message.result;
+            }
+            const init = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'darknexis-menu-probe', version: '0.1' } });
+            if (typeof init?.protocolVersion !== 'string') throw Error('missing protocol version');
+            protocol = init.protocolVersion;
+            await rpc('notifications/initialized', {}, true);
+            const list = await rpc('tools/list', {});
+            const search = list?.tools?.find(t => t.name === 'vkusvill_products_search');
+            if (!search?.inputSchema?.properties?.q) throw Error('search tool or q schema missing');
+            const props = search.inputSchema.properties;
+            log(JSON.stringify({ stage: 'search schema', properties: props, required: search.inputSchema.required || [] }));
+            let successes = 0, priced = 0;
+            for (const q of ['фарш из цыплят бройлеров', 'яйца куриные С1', 'рис жасмин']) {
+              const args = { q };
+              if (Object.hasOwn(props, 'page')) args.page = 1;
+              if (Object.hasOwn(props, 'limit')) args.limit = 3;
+              if (Object.hasOwn(props, 'mode') && props.mode.enum?.includes('full')) args.mode = 'full';
+              try {
+                const r = await rpc('tools/call', { name: search.name, arguments: args });
+                if (r?.isError) throw Error('tool returned isError');
+                let raw = r?.structuredContent;
+                if (!Array.isArray(raw?.products)) {
+                  for (const part of r?.content || []) {
+                    if (part.type !== 'text') continue;
+                    try { const obj = JSON.parse(part.text); if (Array.isArray(obj?.products)) { raw = obj; break; } } catch {}
+                  }
+                }
+                if (!Array.isArray(raw?.products)) {
+                  log(JSON.stringify({ query: q, resultKeys: Object.keys(r || {}), structuredKeys: Object.keys(raw || {}), firstText: String(r?.content?.find(p => p.type === 'text')?.text || '').slice(0, 1500) }));
+                  throw Error('unrecognized product result');
+                }
+                const products = raw.products.slice(0, 3).map(p => ({
+                  id: p.id ?? p.xml_id, name: p.name, price: p.price, weight: p.weight, unit: p.unit, keys: Object.keys(p)
+                }));
+                log(JSON.stringify({ query: q, count: raw.products.length, products }));
+                if (products.length) successes++;
+                priced += products.filter(p => Number.isFinite(Number(p.price?.current)) && Number(p.price.current) > 0).length;
+              } catch (e) {
+                log(JSON.stringify({ query: q, error: String(e.message || e).slice(0, 250) }));
+              }
+            }
+            log(JSON.stringify({ stage: 'summary', queriesWithProducts: successes, productsWithPrice: priced, region: 'unverified public catalog' }));
+            if (successes !== 3 || priced === 0) throw Error('Probe did not confirm all searches and usable prices');
+          }
+          await probe(fetch, console.log).catch(e => { console.error(JSON.stringify({error: String(e.message || e), cause: String(e.cause?.code || '')})); process.exitCode = 1; });
+          JS
