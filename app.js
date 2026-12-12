@@ -74,7 +74,7 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.6';
+const APP_VERSION = '5.6.1';
 const RECIPE_PHOTOS = Object.freeze({
   "З-01": {
     "file": "images/recipes/zav-01.webp",
@@ -1371,6 +1371,156 @@ function sessionCost(c){
   return {total,known,missing:[...missing]};
 }
 function priceUnitText(v){return v?'~'+Math.round(v.price*(v.unit==='шт'?1:1000)/v.qty)+' ₽/'+(v.unit==='г'?'кг':v.unit==='мл'?'л':'шт.'):'Указать цену';}
+
+/* ---------- 5.6.1: experimental public VkusVill MCP read-only search ---------- */
+const VV_MCP_URL='https://mcp.vkusvill.ru/mcp';
+const VV_QUERIES={
+  'Фарш из птицы':'фарш из цыплят бройлеров 500 г',
+  'Филе куриной грудки / индейки':'филе грудки куриное охлажденное',
+  'Готовое запеченное филе грудки':'филе грудки куриной запеченное 200 г',
+  'Яйца куриные С1':'яйцо куриное С1 10 шт',
+  'Молоко УХТ 2.5-3.2%':'молоко ультрапастеризованное 2,5%',
+  'Рис круглозерный или жасмин':'рис жасмин',
+  'Паста из твердых сортов (фузилли, спагетти)':'макароны фузилли твердые сорта',
+  'Молодой картофель мелкий':'картофель молодой',
+  'Сыр пармезан':'сыр пармезан',
+  'Масло сливочное 82.5%':'масло сливочное 82,5%'
+};
+function vvQuery(name){return VV_QUERIES[name]||name;}
+function vvJsonFromEvent(block,id){
+  const payload=block.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).replace(/^ /,'')).join('\n');
+  if(!payload)return null;
+  try{const x=JSON.parse(payload);return x&&x.id===id?x:null;}catch(e){return null;}
+}
+async function vvReadResponse(response,id){
+  if(response.headers.get('content-type')?.includes('text/event-stream')){
+    if(!response.body?.getReader){
+      for(const block of (await response.text()).split(/\r?\n\r?\n/)){const x=vvJsonFromEvent(block,id);if(x)return x;}
+      throw Error('MCP: ответ SSE не содержит результата');
+    }
+    const reader=response.body.getReader(),decoder=new TextDecoder();let text='',total=0;
+    try{
+      while(true){
+        const {done,value}=await reader.read();
+        if(done){text+=decoder.decode();const x=vvJsonFromEvent(text,id);if(x)return x;break;}
+        total+=value.byteLength;if(total>2*1024*1024)throw Error('MCP: слишком большой ответ');
+        text+=decoder.decode(value,{stream:true});
+        const parts=text.split(/\r?\n\r?\n/);text=parts.pop();
+        for(const block of parts){const x=vvJsonFromEvent(block,id);if(x)return x;}
+      }
+    }finally{reader.cancel().catch(()=>{});}
+    throw Error('MCP: ответ SSE не содержит результата');
+  }
+  const x=await response.json();
+  if(!x||x.id!==id)throw Error('MCP: неожиданный идентификатор ответа');
+  return x;
+}
+function vvClient(fetcher=fetch){
+  let session='',version='',seq=0;
+  async function rpc(method,params,notify=false){
+    const headers={'Accept':'application/json, text/event-stream','Content-Type':'application/json'};
+    if(session)headers['Mcp-Session-Id']=session;
+    if(version)headers['MCP-Protocol-Version']=version;
+    const id=++seq,payload={jsonrpc:'2.0',method,params};
+    if(!notify)payload.id=id;
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+    try{
+      const response=await fetcher(VV_MCP_URL,{method:'POST',headers,body:JSON.stringify(payload),signal:ctl.signal,credentials:'omit',cache:'no-store',redirect:'error'});
+      if(!response.ok)throw Error('MCP HTTP '+response.status);
+      const sid=response.headers.get('mcp-session-id');if(sid)session=sid;
+      if(notify)return null;
+      const x=await vvReadResponse(response,id);
+      if(x.error)throw Error('MCP: '+String(x.error.message||'ошибка протокола').slice(0,150));
+      return x.result;
+    }finally{clearTimeout(timer);}
+  }
+  async function search(q){
+    const init=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'darknexis-menu',version:'5.6.1'}});
+    if(!init||typeof init.protocolVersion!=='string')throw Error('MCP: не получена версия протокола');
+    version=init.protocolVersion;
+    await rpc('notifications/initialized',{},true);
+    const list=await rpc('tools/list',{});
+    const tool=list?.tools?.find(t=>t.name==='vkusvill_products_search');
+    const props=tool?.inputSchema?.properties;
+    if(!props||!Object.hasOwn(props,'q'))throw Error('MCP: схема поиска изменилась');
+    const args={q};
+    if(Object.hasOwn(props,'page'))args.page=1;
+    if(Object.hasOwn(props,'sort'))args.sort='popularity';
+    const result=await rpc('tools/call',{name:'vkusvill_products_search',arguments:args});
+    if(result?.isError)throw Error('ВкусВилл вернул ошибку поиска');
+    return vvProducts(result);
+  }
+  return {search};
+}
+function vvProducts(result){
+  let raw=result?.structuredContent;
+  if(!Array.isArray(raw?.products)){
+    const parts=Array.isArray(result?.content)?result.content:[];
+    for(const part of parts){if(part.type!=='text'||typeof part.text!=='string')continue;try{const obj=JSON.parse(part.text);if(Array.isArray(obj?.products)){raw=obj;break;}}catch(e){}}
+  }
+  if(!Array.isArray(raw?.products))throw Error('MCP: неизвестный формат каталога');
+  return raw.products.slice(0,20).filter(p=>p&&typeof p.name==='string').map(p=>{
+    const current=p.price?.current;
+    const price=typeof current==='number'?current:typeof current==='string'&&/^\d+(?:[.,]\d+)?$/.test(current)?Number(current.replace(',','.')):null;
+    const sku=String(p.xml_id??p.id??'').slice(0,100);
+    const url=vvSafeUrl(p.url);
+    return {name:p.name.slice(0,250),sku,price:Number.isFinite(price)&&price>0?price:null,unit:typeof p.unit==='string'?p.unit.slice(0,60):'',weight:typeof p.weight==='string'||typeof p.weight==='number'?String(p.weight).slice(0,60):'',url};
+  });
+}
+function vvSafeUrl(value){
+  if(typeof value!=='string'||!value)return '';
+  try{const u=new URL(value,'https://vkusvill.ru');return u.protocol==='https:'&&['vkusvill.ru','www.vkusvill.ru'].includes(u.hostname)&&!u.username&&!u.password?u.href:'';}catch(e){return '';}
+}
+function vvPrefill(p){
+  // Price per kg/l is independent of package weight. A per-piece price
+  // is usable only with an explicitly stated measure (e.g. "500 г", "10 шт").
+  const unit=String(p.unit).trim().toLowerCase().replace(/^руб(?:\.|лей)?\s*\/\s*|^₽\s*\/\s*/,'').replace(/\.$/,'');
+  if(unit==='кг')return {qty:1000,unit:'г'};
+  if(unit==='л')return {qty:1000,unit:'мл'};
+  if(!['шт','штука','упак','упаковка'].includes(unit))return null;
+  const m=String(p.weight).trim().toLowerCase().match(/^(\d+(?:[.,]\d+)?)\s*(кг|г|мл|л|шт\.?)$/);
+  if(!m)return null;
+  const n=Number(m[1].replace(',','.')),u=m[2];
+  return n>0?{qty:n*(u==='кг'||u==='л'?1000:1),unit:u==='кг'||u==='г'?'г':u==='л'||u==='мл'?'мл':'шт'}:null;
+}
+function vvPanelHTML(name){
+  const q=vvQuery(name);
+  return '<details class="pref-details"><summary>ВкусВилл · экспериментальный поиск</summary><p class="set-hint">Публичный каталог, без входа. Цены для Твери не подтверждены. Поиск отправляет только текст запроса; ничего не покупает и не изменяет цены автоматически.</p><label class="ed-l">Поиск товара</label><input id="vvQuery" class="inp" maxlength="160" value="'+esc(q)+'"><div class="weight-presets"><button class="btn btn-soft" data-action="vv-search">Найти во ВкусВилле</button><button class="btn btn-ghost" data-action="vv-site">Открыть сайт</button></div><div id="vvResults" aria-live="polite"></div></details><input type="hidden" id="vvSource" value="">';
+}
+let vvCandidates=null;
+async function searchVvPrices(){
+  const product=$('#priceProduct'),query=$('#vvQuery'),box=$('#vvResults');
+  if(!product||!query||!box)return;
+  const q=query.value.trim(),name=product.value;
+  if(!q||q.length>160){toast('Укажи название товара');return;}
+  const token={name,box,products:[]};vvCandidates=token;box.textContent='Подключение к публичному MCP...';
+  try{
+    const rows=await vvClient().search(q);
+    if(vvCandidates!==token||$('#vvResults')!==box||$('#priceProduct')?.value!==name)return;
+    token.products=rows;
+    if(!rows.length){box.textContent='Ничего не найдено. Измени запрос или открой сайт.';return;}
+    const linked=S.prices?.[name]?.sku;
+    box.innerHTML='<p class="set-hint">Найдено '+rows.length+' вариантов на первой странице. Сверь упаковку и единицу цены перед сохранением.</p>'+rows.map((p,i)=>{
+      const match=linked&&linked===p.sku;
+      return '<div class="vv-result"><b>'+esc(p.name)+'</b><p class="set-hint">'+esc((p.price===null?'Цена не распознана':p.price+' ₽')+(p.unit?' · '+p.unit:'')+(p.weight?' · '+p.weight:'')+(p.sku?' · ID '+p.sku:'')+(match?' · совпадает с сохранённым артикулом':''))+'</p>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Карточка товара</a> ':'')+'<button class="btn btn-ghost" data-action="vv-pick" data-index="'+i+'">Выбрать</button></div>';
+    }).join('');
+  }catch(e){
+    if(vvCandidates!==token||$('#vvResults')!==box)return;
+    box.textContent='Подключение не удалось: '+(e?.name==='AbortError'?'превышено время ожидания':String(e?.message||e).slice(0,180))+'. Возможны CORS, сеть или ограничение MCP. Используй сайт и ручной ввод / импорт цен.';
+  }
+}
+function selectVvPrice(index){
+  const product=$('#priceProduct'),token=vvCandidates,p=token?.products[index];
+  if(!p||!product||product.value!==token.name||$('#vvResults')!==token.box)return;
+  const measure=vvPrefill(p);
+  $('#priceSku').value=p.sku;
+  $('#priceValue').value=p.price??'';
+  $('#priceQty').value=measure?.qty??'';
+  if(measure)$('#priceUnit').value=measure.unit;
+  $('#vvSource').value='ВкусВилл MCP, публичный каталог (регион не подтверждён)';
+  token.box.innerHTML='<p class="set-hint">Выбран: '+esc(p.name)+'. '+(measure?'Проверь цену и количество.':'Единица цены или масса неоднозначны: введи количество и единицу вручную.')+' Нажми «Сохранить», если данные верны.</p>';
+}
+
 function openPrices(name=''){
   const all=fullStockCatalog().map(p=>p.name).sort((a,b)=>a.localeCompare(b,'ru'));
   const selected=all.includes(name)?name:all[0]||'';
@@ -1380,7 +1530,8 @@ function openPrices(name=''){
 function renderPriceFields(name){
   const v=S.prices?.[name],unit=v?.unit||(/Яйца|булочки|Тортильи/i.test(name)?'шт':'г'),size=v?.qty||packageSize(name)||(unit==='шт'?1:1000);
   const el=$('#priceFields');if(!el)return;
-  el.innerHTML='<label class="ed-l">Цена, ₽</label><input id="priceValue" class="inp" type="number" min="0.01" step="any" value="'+(v?.price??'')+'"><label class="ed-l">Количество в этой цене</label><div class="price-unit"><input id="priceQty" class="inp" type="number" min="0.01" step="any" value="'+size+'"><select id="priceUnit" class="inp">'+['г','мл','шт'].map(u=>'<option'+(u===unit?' selected':'')+'>'+u+'</option>').join('')+'</select></div><label class="ed-l">Артикул ВкусВилл (необязательно)</label><input id="priceSku" class="inp" maxlength="100" value="'+esc(v?.sku||'')+'" placeholder="Артикул"><p class="set-hint">'+(v?esc(v.source+' · '+(v.updated||'без даты')):'Цена пока не указана')+'</p><div class="weight-presets"><button class="btn btn-primary" data-action="price-save">Сохранить</button><button class="btn btn-ghost" data-action="price-clear">Убрать цену</button></div>';
+  vvCandidates=null;
+  el.innerHTML='<label class="ed-l">Цена, ₽</label><input id="priceValue" class="inp" type="number" min="0.01" step="any" value="'+(v?.price??'')+'"><label class="ed-l">Количество в этой цене</label><div class="price-unit"><input id="priceQty" class="inp" type="number" min="0.01" step="any" value="'+size+'"><select id="priceUnit" class="inp">'+['г','мл','шт'].map(u=>'<option'+(u===unit?' selected':'')+'>'+u+'</option>').join('')+'</select></div><label class="ed-l">Артикул ВкусВилл (необязательно)</label><input id="priceSku" class="inp" maxlength="100" value="'+esc(v?.sku||'')+'" placeholder="Артикул"><p class="set-hint">'+(v?esc(v.source+' · '+(v.updated||'без даты')):'Цена пока не указана')+'</p><div class="weight-presets"><button class="btn btn-primary" data-action="price-save">Сохранить</button><button class="btn btn-ghost" data-action="price-clear">Убрать цену</button></div>'+vvPanelHTML(name);
 }
 function refreshPrices(name){
   saveCooking();closeModal();
@@ -3592,7 +3743,10 @@ document.addEventListener('click', e => {
       break;
     }
     case 'prices-open': openPrices(el.dataset.name||'');break;
-    case 'price-save': {const name=$('#priceProduct').value,v=normalizePriceCatalog({[name]:{price:$('#priceValue').value,qty:$('#priceQty').value,unit:$('#priceUnit').value,sku:$('#priceSku').value,updated:new Date().toISOString().slice(0,10),source:'Ручной ввод'}})[name];if(!v){toast('Укажи положительную цену и количество');break;}S.prices[name]=v;refreshPrices(name);toast('Цена сохранена');break;}
+    case 'vv-search': searchVvPrices();break;
+    case 'vv-site': {const q=$('#vvQuery')?.value.trim();if(q)window.open('https://vkusvill.ru/search/?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');break;}
+    case 'vv-pick': selectVvPrice(Number(el.dataset.index));break;
+    case 'price-save': {const name=$('#priceProduct').value,v=normalizePriceCatalog({[name]:{price:$('#priceValue').value,qty:$('#priceQty').value,unit:$('#priceUnit').value,sku:$('#priceSku').value,updated:new Date().toISOString().slice(0,10),source:$('#vvSource')?.value||'Ручной ввод'}})[name];if(!v){toast('Укажи положительную цену и количество');break;}S.prices[name]=v;refreshPrices(name);toast('Цена сохранена');break;}
     case 'price-clear': {const name=$('#priceProduct').value;delete S.prices[name];refreshPrices(name);break;}
     case 'prices-export': {const t=JSON.stringify({prices:S.prices},null,2);$('#priceData').value=t;copyText(t,'Цены скопированы');break;}
     case 'prices-import': applyPriceImport();break;
