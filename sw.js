@@ -1,15 +1,15 @@
 /* Кулинарная книга: офлайн-кэш */
-const CACHE = 'ration-v61';
+const CACHE = 'ration-v62';
 const PHOTO_CACHE = 'ration-photos-v1';
 const PHOTO_MAX = 64;
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
-  './styles.css', './recipes.js', './config.js', './app.js', './audio/timer.wav',
+  './styles.css', './recipes.js', './config.js', './app.js', './vkusvill-candidates.json', './audio/timer.wav',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
 /* код и данные (в том числе recipes.js) обновляем из сети при каждом открытии
    онлайн, офлайн отдаем из кэша - так правки рецептов с GitHub доходят до
    телефона без переустановки приложения и без изменений в sw.js */
-const NET_FIRST = ['index.html', 'styles.css', 'recipes.js', 'config.js', 'app.js'];
+const NET_FIRST = ['index.html', 'styles.css', 'recipes.js', 'config.js', 'app.js', 'vkusvill-candidates.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });

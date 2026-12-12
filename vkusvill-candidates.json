@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-12T23:35:09Z",
+  "region": "public",
+  "requestedRegion": "Тверь",
+  "items": {
+    "Фарш из птицы": [
+      {
+        "sku": "21194",
+        "name": "Фарш из цыплят-бройлеров, 500 г",
+        "price": 366,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/farsh-iz-tsyplyat-broylerov-21194/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Яйца куриные С1": [
+      {
+        "sku": "15544",
+        "name": "Яйцо куриное С1",
+        "price": 132,
+        "priceUnit": "шт",
+        "weight": "0.55 кг",
+        "qty": 10,
+        "unit": "шт",
+        "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s1-15544/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Рис круглозерный или жасмин": [
+      {
+        "sku": "28616",
+        "name": "Рис \"Жасмин\"",
+        "price": 155,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ris-zhasmin-28616/",
+        "updated": "2026-12-12"
+      }
+    ]
+  },
+  "skipped": {},
+  "errors": {}
+}
