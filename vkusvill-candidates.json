@@ -1,33 +1,389 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-12T23:35:09Z",
+  "generatedAt": "2026-12-12T23:43:16Z",
   "region": "public",
   "requestedRegion": "Тверь",
   "items": {
-    "Фарш из птицы": [
+    "Авокадо": [
       {
-        "sku": "21194",
-        "name": "Фарш из цыплят-бройлеров, 500 г",
-        "price": 366,
+        "sku": "21270",
+        "name": "Авокадо Хасс, 2 шт",
+        "price": 275,
+        "priceUnit": "шт",
+        "weight": "0.26 кг",
+        "qty": 2,
+        "unit": "шт",
+        "url": "https://vkusvill.ru/goods/avokado-khass-21270/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "16591",
+        "name": "Авокадо Хасс, шт",
+        "price": 155,
+        "priceUnit": "шт",
+        "weight": "0.11 кг",
+        "qty": 110,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/avokado-khass-16591/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "59282",
+        "name": "Авокадо Хасс \"ВВ отборное\", шт",
+        "price": 280,
+        "priceUnit": "шт",
+        "weight": "0.17 кг",
+        "qty": 170,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/avokado-khass-vv-otbornoe-59282/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Гранола": [
+      {
+        "sku": "37589",
+        "name": "Гранола \"Ореховая\"",
+        "price": 252,
+        "priceUnit": "шт",
+        "weight": "0.28 кг",
+        "qty": 280,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/granola-orekhovaya-37589/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Сахар": [
+      {
+        "sku": "67632",
+        "name": "Сахар-песок, 1 кг",
+        "price": 93,
+        "priceUnit": "шт",
+        "weight": "1 кг",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sakhar-pesok-67632/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "18396",
+        "name": "Сахар тростниковый нерафинированный",
+        "price": 340,
+        "priceUnit": "шт",
+        "weight": "1 кг",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sakhar-trostnikovyy-nerafinirovannyy-18396/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "15428",
+        "name": "Сахар кокосовый",
+        "price": 388,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sakhar-kokosovyy-15428/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Моцарелла": [
+      {
+        "sku": "97781",
+        "name": "Сыр \"Моцарелла Фиор Ди Латте\", 180 г",
+        "price": 156,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-motsarella-fior-di-latte-97781/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "16509",
+        "name": "Сыр \"Моцарелла для пиццы\" мягкий, 250 г",
+        "price": 310,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-motsarella-dlya-pitstsy-myagkiy-16509/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "15350",
+        "name": "Сыр \"Моццарелла пикколо\" мягкий, 120 г",
+        "price": 184,
+        "priceUnit": "шт",
+        "weight": "0.12 кг",
+        "qty": 120,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-motstsarella-pikkolo-myagkiy-15350/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Соль": [
+      {
+        "sku": "66801",
+        "name": "Соль йодированная сорт экстра",
+        "price": 85,
         "priceUnit": "шт",
         "weight": "0.5 кг",
         "qty": 500,
         "unit": "г",
-        "url": "https://vkusvill.ru/goods/farsh-iz-tsyplyat-broylerov-21194/",
+        "url": "https://vkusvill.ru/goods/sol-yodirovannaya-sort-ekstra-66801/",
         "updated": "2026-12-12"
+      },
+      {
+        "sku": "103071",
+        "name": "Соль пищевая каменная, 1 кг",
+        "price": 50,
+        "priceUnit": "шт",
+        "weight": "1 кг",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sol-pishchevaya-kamennaya-103071/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "36241",
+        "name": "Соль гималайская розовая пищевая, 400 г",
+        "price": 116,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sol-gimalayskaya-rozovaya-pishchevaya-36241/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Филе куриной грудки / индейки": [
+      {
+        "sku": "24950",
+        "name": "Филе грудки цыпленка-бройлера Халяль",
+        "price": 775,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/file-grudki-tsyplenka-broylera-khalyal-24950/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Фарш из птицы": [
+      {
+        "sku": "37018",
+        "name": "Фарш из индейки, 500 г",
+        "price": 443,
+        "qty": 500,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/37018",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
       }
     ],
     "Яйца куриные С1": [
       {
-        "sku": "15544",
-        "name": "Яйцо куриное С1",
-        "price": 132,
-        "priceUnit": "шт",
-        "weight": "0.55 кг",
+        "sku": "115276",
+        "name": "Яйцо куриное С0 белое",
+        "price": 138,
         "qty": 10,
         "unit": "шт",
-        "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s1-15544/",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/115276",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Молоко УХТ 2.5-3.2%": [
+      {
+        "sku": "88784",
+        "name": "Молоко ультрапастеризованное 3.2%, 500 мл",
+        "price": 96,
+        "qty": 500,
+        "unit": "мл",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/88784",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      },
+      {
+        "sku": "35895",
+        "name": "Молоко ультрапастеризованное 3,2%",
+        "price": 143,
+        "qty": 973,
+        "unit": "мл",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/35895",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Сливки 20%": [
+      {
+        "sku": "122752",
+        "name": "Сливки ультрапастеризованные 20%, 200 мл",
+        "price": 106,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/slivki-ultrapasterizovannye-20-122752/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true,
+        "note": "В карточке 200 мл; MCP указывает 200 г, приближённо для рецептов в граммах."
+      }
+    ],
+    "Сыр гауда": [
+      {
+        "sku": "88574",
+        "name": "Сыр \"Гауда\", 200 г",
+        "price": 283,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-gauda-88574/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Сыр пармезан": [
+      {
+        "sku": "115018",
+        "name": "Сыр \"Пармезан\" 45% тертый (6 мес.), 90 г",
+        "price": 236,
+        "priceUnit": "шт",
+        "weight": "0.09 кг",
+        "qty": 90,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-parmezan-45-tertyy-6-mes--115018/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Творог 9%": [
+      {
+        "sku": "27695",
+        "name": "Творог 5%, 180 г",
+        "price": 108,
+        "qty": 180,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/27695",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Греческий йогурт": [
+      {
+        "sku": "357143",
+        "name": "Йогурт греческий Teos 2%, 140 г",
+        "price": null,
+        "qty": 140,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "140 г",
+        "url": "https://www.globus.ru/products/jogurt-grecheskij-teos-2-140g-357143_ST",
+        "updated": "",
+        "source": "Глобус, цена не получена",
+        "store": "Глобус",
+        "confirmed": true
+      }
+    ],
+    "Коктейли Exponenta": [
+      {
+        "sku": "97288",
+        "name": "Напиток кисломолочный PROTEIN+ \"Манго-персик\", 200 г",
+        "price": 185,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/napitok-kislomolochnyy-protein-mango-persik-97288/",
         "updated": "2026-12-12"
+      },
+      {
+        "sku": "118698",
+        "name": "Напиток кисломолочный безлактозный ПРОТЕИН+ \"Ананас-кокос\"",
+        "price": 194,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/napitok-kislomolochnyy-bezlaktoznyy-protein-ananas-kokos-118698/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "14526",
+        "name": "Сметана 15%, 250 г",
+        "price": 100,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/smetana-15-14526/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Масло сливочное 82.5%": [
+      {
+        "sku": "43701",
+        "name": "Масло сливочное 82,5%, 100 г",
+        "price": 155,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-slivochnoe-82-43701/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Творожный сливочный сыр": [
+      {
+        "sku": "25169",
+        "name": "Сыр творожный \"Сливочный\", 140 г",
+        "price": 190,
+        "priceUnit": "шт",
+        "weight": "0.14 кг",
+        "qty": 140,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-tvorozhnyy-slivochnyy-25169/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
       }
     ],
     "Рис круглозерный или жасмин": [
@@ -41,9 +397,2963 @@
         "unit": "г",
         "url": "https://vkusvill.ru/goods/ris-zhasmin-28616/",
         "updated": "2026-12-12"
+      },
+      {
+        "sku": "78937",
+        "name": "Рис \"Жасмин\" (пакетики), 400 г",
+        "price": 140,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ris-zhasmin-paketiki-78937/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "121189",
+        "name": "Вок с курицей в соусе терияки и рисом жасмин",
+        "price": 347,
+        "priceUnit": "шт",
+        "weight": "0.23 кг",
+        "qty": 230,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/vok-s-kuritsey-v-souse-teriyaki-i-risom-zhasmin-121189/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Гречка": [
+      {
+        "sku": "17699",
+        "name": "Крупа гречневая ядрица, 900 г",
+        "price": 97,
+        "priceUnit": "шт",
+        "weight": "0.9 кг",
+        "qty": 900,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/krupa-grechnevaya-yadritsa-17699/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "28617",
+        "name": "Крупа гречневая (пакетики)",
+        "price": 90,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/krupa-grechnevaya-paketiki-28617/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "17681",
+        "name": "Крупа гречневая зеленая непропаренная",
+        "price": 148,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/krupa-grechnevaya-zelenaya-neproparennaya-17681/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Паста из твердых сортов (фузилли, спагетти)": [
+      {
+        "sku": "766790",
+        "name": "Barilla Фузилли цельнозерновые",
+        "price": null,
+        "qty": 450,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "450 г",
+        "url": "https://www.globus.ru/products/makaronnye-izdeliya-barilla-fuzilli-celnozernovye-450g-766790_ST",
+        "updated": "",
+        "source": "Глобус, цена не получена",
+        "store": "Глобус",
+        "confirmed": true
+      },
+      {
+        "sku": "766818",
+        "name": "Barilla Спагетти цельнозерновые",
+        "price": null,
+        "qty": 450,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "450 г",
+        "url": "https://www.globus.ru/products/makaronnye-izdeliya-barilla-spagetti-celnozernovye-450g-766818_ST",
+        "updated": "",
+        "source": "Глобус, цена не получена",
+        "store": "Глобус",
+        "confirmed": true
+      }
+    ],
+    "Лаваш армянский листовой": [
+      {
+        "sku": "21482",
+        "name": "Лаваш \"Армянский\" тандырный, 150 г",
+        "price": 74,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/lavash-armyanskiy-tandyrnyy-21482/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Овсяные хлопья": [
+      {
+        "sku": "64315",
+        "name": "Хлопья овсяные, 400 г",
+        "price": 65,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/khlopya-ovsyanye-64315/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "1248",
+        "name": "Геркулес \"Овсяные хлопья\", 400 г",
+        "price": 54,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/gerkules-ovsyanye-khlopya-1248/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "34756",
+        "name": "Хлопья овсяные из голозерного овса без глютена",
+        "price": 222,
+        "priceUnit": "шт",
+        "weight": "0.375 кг",
+        "qty": 375,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/khlopya-ovsyanye-iz-golozernogo-ovsa-bez-glyutena-34756/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Молодой картофель мелкий": [
+      {
+        "sku": "45357",
+        "name": "Картофель бэби",
+        "price": 148,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kartofel-bebi-45357/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Хлеб тостовый / бриоши": [
+      {
+        "sku": "37314",
+        "name": "Изделие х/б \"Бриошь\", нарезка",
+        "price": 133,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/izdelie-kh-b-briosh-37314/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Тортильи пшеничные": [
+      {
+        "sku": "24852",
+        "name": "Тортилья пшеничная",
+        "price": 80,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/tortilya-pshenichnaya-24852/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true,
+        "note": "Вес упаковки 150 г; число лепёшек не подтверждено."
+      }
+    ],
+    "Кускус": [
+      {
+        "sku": "19749",
+        "name": "Кускус",
+        "price": 134,
+        "priceUnit": "шт",
+        "weight": "0.35 кг",
+        "qty": 350,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kuskus-19749/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "117192",
+        "name": "Филе лосося запеченное со сливочным пюре из шпината и кускусом",
+        "price": 478,
+        "priceUnit": "шт",
+        "weight": "0.215 кг",
+        "qty": 215,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/file-lososya-zapechennoe-so-slivochnym-pyure-iz-shpinata-i-kuskusom-117192/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "122739",
+        "name": "Куриное филе с кускусом и зеленым горошком",
+        "price": 358,
+        "priceUnit": "шт",
+        "weight": "0.21 кг",
+        "qty": 210,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kurinoe-file-s-kuskusom-i-zelenym-goroshkom-122739/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Булгур": [
+      {
+        "sku": "19759",
+        "name": "Булгур",
+        "price": 105,
+        "priceUnit": "шт",
+        "weight": "0.35 кг",
+        "qty": 350,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/bulgur-19759/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "66488",
+        "name": "Булгур цельнозерновой",
+        "price": 127,
+        "priceUnit": "шт",
+        "weight": "0.35 кг",
+        "qty": 350,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/bulgur-tselnozernovoy-66488/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "85404",
+        "name": "Булгур (пакетики), 400 г",
+        "price": 112,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/bulgur-paketiki-85404/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Рисовая лапша": [
+      {
+        "sku": "83450",
+        "name": "Лапша рисовая безглютеновая",
+        "price": 206,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/lapsha-risovaya-bezglyutenovaya-83450/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "100354",
+        "name": "Суп Фо Бо, 580 г",
+        "price": 518,
+        "priceUnit": "шт",
+        "weight": "0.58 кг",
+        "qty": 580,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sup-fo-bo-100354/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "91332",
+        "name": "Суп Фо Бо",
+        "price": 350,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sup-fo-bo-91332/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Мука пшеничная": [
+      {
+        "sku": "43204",
+        "name": "Мука пшеничная в/с",
+        "price": 78,
+        "priceUnit": "шт",
+        "weight": "1 кг",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/muka-pshenichnaya-v-s-43204/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "71556",
+        "name": "Мука пшеничная хлебопекарная в/с, 2 кг",
+        "price": 138,
+        "priceUnit": "шт",
+        "weight": "2 кг",
+        "qty": 2000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/muka-pshenichnaya-khlebopekarnaya-v-s-71556/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "113674",
+        "name": "Мука пшеничная высокобелковая",
+        "price": 242,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/muka-pshenichnaya-vysokobelkovaya-113674/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Молочный шоколад": [
+      {
+        "sku": "113561",
+        "name": "Шоколад молочный 33%, 80 г",
+        "price": 210,
+        "priceUnit": "шт",
+        "weight": "0.08 кг",
+        "qty": 80,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/shokolad-molochnyy-33-113561/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "60744",
+        "name": "Шоколад молочный, ВЕС",
+        "price": 2514,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/shokolad-molochnyy-60744/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "122571",
+        "name": "Шоколад молочный с малиновой начинкой, ВЕС",
+        "price": 2245,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/shokolad-molochnyy-s-malinovoy-nachinkoy-122571/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Печенье песочное (типа Юбилейного)": [
+      {
+        "sku": "63793",
+        "name": "Печенье песочное \"Тающее удовольствие\"",
+        "price": 298,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pechene-pesochnoe-tayushchee-udovolstvie-63793/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "18291",
+        "name": "Курабье Бакинское",
+        "price": 158,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kurabe-bakinskoe-18291/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "74008",
+        "name": "Печенье песочное \"Палочки с изюмом\"",
+        "price": 235,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pechene-pesochnoe-palochki-s-izyumom-74008/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Удон (пшеничная лапша)": [
+      {
+        "sku": "27866",
+        "name": "Лапша пшеничная \"Удон\"",
+        "price": 97,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/lapsha-pshenichnaya-udon-27866/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "119435",
+        "name": "Лапша удон с кальмарами, креветками и овощами",
+        "price": 338,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/lapsha-udon-s-kalmarami-119435/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "119946",
+        "name": "Лапша из батата с говядиной и овощами",
+        "price": 368,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/lapsha-iz-batata-s-govyadinoy-i-ovoshchami-119946/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Стручковая фасоль замороженная": [
+      {
+        "sku": "16091",
+        "name": "Фасоль стручковая, свежезамороженная",
+        "price": 159,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/fasol-struchkovaya-16091/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "101868",
+        "name": "Смесь овощная \"Классический гарнир\", зам.",
+        "price": 145,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/smes-ovoshchnaya-klassicheskiy-garnir-101868/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "82198",
+        "name": "Форель с овощами в масле с травами зам., 300 г",
+        "price": 395,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/forel-s-ovoshchami-v-masle-s-travami-zam-82198/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Зеленый горошек замороженный": [
+      {
+        "sku": "29706",
+        "name": "Горошек зеленый, замороженный",
+        "price": 170,
+        "priceUnit": "шт",
+        "weight": "0.35 кг",
+        "qty": 350,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/goroshek-zelenyy-29706/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "31754",
+        "name": "Итальянский микс",
+        "price": 230,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/italyanskiy-miks-31754/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "101868",
+        "name": "Смесь овощная \"Классический гарнир\", зам.",
+        "price": 145,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/smes-ovoshchnaya-klassicheskiy-garnir-101868/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Перец резаный замороженный": [
+      {
+        "sku": "61838",
+        "name": "Перец сладкий быстрозамороженный",
+        "price": 170,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/perets-sladkiy-bystrozamorozhennyy-61838/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "106857",
+        "name": "Морошка, быстрозамороженная 125 г",
+        "price": 595,
+        "priceUnit": "шт",
+        "weight": "0.125 кг",
+        "qty": 125,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/moroshka-106857/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "31748",
+        "name": "Морковь кубиками зам.",
+        "price": 120,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/morkov-kubikami-zam-31748/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Томаты черри": [
+      {
+        "sku": "24372",
+        "name": "Томаты черри красные на ветке, 250 г",
+        "price": 214,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/tomaty-cherri-krasnye-na-vetke-24372/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Огурцы гладкие": [
+      {
+        "sku": "16645",
+        "name": "Огурцы гладкие",
+        "price": 385,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ogurtsy-gladkie-16645/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "60334",
+        "name": "Огурцы гладкие, 600 г",
+        "price": 298,
+        "priceUnit": "шт",
+        "weight": "0.6 кг",
+        "qty": 600,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ogurtsy-gladkie-60334/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "127454",
+        "name": "Огурцы мини гладкие \"Ботаника\"",
+        "price": 164,
+        "priceUnit": "шт",
+        "weight": "0.125 кг",
+        "qty": 125,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ogurtsy-mini-gladkie-botanika-127454/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Лук репчатый": [
+      {
+        "sku": "605",
+        "name": "Лук репчатый",
+        "price": 74,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/luk-repchatyy-605/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "125688",
+        "name": "Лук репчатый быстрозамороженный",
+        "price": 88,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/luk-repchatyy-bystrozamorozhennyy-125688/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "109206",
+        "name": "Лук крымский, 300 г",
+        "price": 160,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/luk-krymskiy-109206/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Морковь": [
+      {
+        "sku": "606",
+        "name": "Морковь",
+        "price": 68,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/morkov-606/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "18735",
+        "name": "Морковь мытая",
+        "price": 98,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/morkov-mytaya-18735/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "44310",
+        "name": "Морковь резаная \"Сочная морковь\"",
+        "price": 125,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/morkov-rezanaya-sochnaya-morkov-44310/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Морская капуста": [
+      {
+        "sku": "22458",
+        "name": "Морская капуста хрустящая классическая, 10 г",
+        "price": 138,
+        "priceUnit": "шт",
+        "weight": "0.01 кг",
+        "qty": 10,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/morskaya-kapusta-khrustyashchaya-klassicheskaya-22458/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "109249",
+        "name": "Салат из морской капусты \"Витаминный\", 200 г",
+        "price": 104,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/salat-iz-morskoy-kapusty-vitaminnyy-109249/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "20437",
+        "name": "Морская капуста хрустящая классическая, 5 г",
+        "price": 75,
+        "priceUnit": "шт",
+        "weight": "0.005 кг",
+        "qty": 5,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/morskaya-kapusta-khrustyashchaya-klassicheskaya-20437/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Брокколи замороженная": [
+      {
+        "sku": "16122",
+        "name": "Капуста брокколи быстрозам. 400 г",
+        "price": 250,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kapusta-brokkoli-bystrozam-400-g-16122/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "78718",
+        "name": "Пицца с форелью, креветкой и брокколи с лимонно-горчичным соусом, зам.",
+        "price": 817,
+        "priceUnit": "шт",
+        "weight": "0.48 кг",
+        "qty": 480,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pitstsa-s-forelyu-78718/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "23546",
+        "name": "Медальоны из нерки, тунца и брокколи, зам., 180 г",
+        "price": 395,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/medalony-iz-nerki-23546/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Шпинат замороженный": [
+      {
+        "sku": "19658",
+        "name": "Шпинат, свежезамороженный",
+        "price": 195,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/shpinat-19658/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "89924",
+        "name": "Котлеты из индейки с сыром и шпинатом, замороженные, ВЕС",
+        "price": 1070,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kotlety-iz-indeyki-s-syrom-i-shpinatom-89924/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "89925",
+        "name": "Котлеты овощные из брокколи и шпината, замороженные, ВЕС",
+        "price": 730,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kotlety-ovoshchnye-iz-brokkoli-i-shpinata-89925/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Базилик свежий или сушеный": [
+      {
+        "sku": "16361",
+        "name": "Зелень сушеная \"Базилик\"",
+        "price": 44,
+        "priceUnit": "шт",
+        "weight": "0.007 кг",
+        "qty": 7,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/zelen-sushenaya-bazilik-16361/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "62711",
+        "name": "Соус \"Песто Фреш с зелёным базиликом\"",
+        "price": 375,
+        "priceUnit": "шт",
+        "weight": "0.09 кг",
+        "qty": 90,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-pesto-fresh-s-zelyenym-bazilikom-62711/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "18727",
+        "name": "Соус \"Песто\"",
+        "price": 450,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-pesto-18727/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Кукуруза замороженная": [
+      {
+        "sku": "31752",
+        "name": "Кукуруза зам.",
+        "price": 210,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kukuruza-zam-31752/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "126677",
+        "name": "Соус по-мексикански с говядиной, зам.",
+        "price": 255,
+        "priceUnit": "шт",
+        "weight": "0.14 кг",
+        "qty": 140,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-po-meksikanski-s-govyadinoy-126677/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "111516",
+        "name": "Котлеты овощные жареные фри, зам.",
+        "price": 330,
+        "priceUnit": "шт",
+        "weight": "0.35 кг",
+        "qty": 350,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kotlety-ovoshchnye-zharenye-fri-111516/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Бананы": [
+      {
+        "sku": "731",
+        "name": "Бананы",
+        "price": 172,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/banany-731/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true,
+        "note": "Цена за килограмм с кожурой; в рецептах очищенный вес. Не включать в массовое заполнение до измерения выхода."
+      }
+    ],
+    "Голубика свежая": [
+      {
+        "sku": "88589",
+        "name": "Голубика \"ВВ Отборное\", 125 г",
+        "price": 309,
+        "priceUnit": "шт",
+        "weight": "0.125 кг",
+        "qty": 125,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/golubika-vv-otbornoe-88589/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "22618",
+        "name": "Голубика, 500 г",
+        "price": 995,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/golubika-22618/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "46868",
+        "name": "Голубика \"ВВ Отборное\", 250 г",
+        "price": 720,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/golubika-vv-otbornoe-46868/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Ягоды замороженные (вишня, клубника, черника)": [
+      {
+        "sku": "37144",
+        "name": "Вишня без косточки свежезамороженная",
+        "price": 340,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/vishnya-bez-kostochki-svezhezamorozhennaya-37144/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "125521",
+        "name": "Вишня в белом и молочном шоколаде, быстрозам.",
+        "price": 675,
+        "priceUnit": "шт",
+        "weight": "0.13 кг",
+        "qty": 130,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/vishnya-v-belom-i-molochnom-shokolade-125521/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "56180",
+        "name": "Смесь ягодная, быстрозамороженная",
+        "price": 310,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/smes-yagodnaya-56180/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Яблоки крепкие кисло-сладкие": [
+      {
+        "sku": "117564",
+        "name": "Яблоки Лебедянские \"Собрано в саду\", 4 шт",
+        "price": 287,
+        "priceUnit": "шт",
+        "weight": "0.6 кг",
+        "qty": 4,
+        "unit": "шт",
+        "url": "https://vkusvill.ru/goods/yabloki-lebedyanskie-sobrano-v-sadu-117564/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "29450",
+        "name": "Яблоко Медовый хруст",
+        "price": 225,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/yabloko-medovyy-khrust-29450/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "81271",
+        "name": "Яблоко крымское красное",
+        "price": 220,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/yabloko-krymskoe-krasnoe-81271/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Лимон": [
+      {
+        "sku": "730",
+        "name": "Лимоны",
+        "price": 235,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/limony-730/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "22495",
+        "name": "Лимоны Узбекистан, 2 шт",
+        "price": 245,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 2,
+        "unit": "шт",
+        "url": "https://vkusvill.ru/goods/limony-uzbekistan-22495/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "54714",
+        "name": "Лимоны, 300 г",
+        "price": 165,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/limony-54714/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Груши крепкие": [
+      {
+        "sku": "659",
+        "name": "Груша Конференция",
+        "price": 398,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/grusha-konferentsiya-659/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "16063",
+        "name": "Груша Лесная красавица",
+        "price": 295,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/grusha-lesnaya-krasavitsa-16063/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "103650",
+        "name": "Груша Шу",
+        "price": 372,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/grusha-shu-103650/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Томатная паста": [
+      {
+        "sku": "80956",
+        "name": "Томатная паста (мини формат пирамидка), 70 г",
+        "price": 44,
+        "priceUnit": "шт",
+        "weight": "0.07 кг",
+        "qty": 70,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/tomatnaya-pasta-mini-format-piramidka-80956/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "56687",
+        "name": "Томатная паста, 140 гр",
+        "price": 66,
+        "priceUnit": "шт",
+        "weight": "0.14 кг",
+        "qty": 140,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/tomatnaya-pasta-56687/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "110868",
+        "name": "Паста томатная, 260 г",
+        "price": 127,
+        "priceUnit": "шт",
+        "weight": "0.26 кг",
+        "qty": 260,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pasta-tomatnaya-110868/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Соевый соус легкий": [
+      {
+        "sku": "91730",
+        "name": "Соус соевый слабосоленый",
+        "price": 125,
+        "priceUnit": "шт",
+        "weight": "0.278 кг",
+        "qty": 278,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-soevyy-slabosolenyy-91730/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "58088",
+        "name": "Соус соевый, 250 мл",
+        "price": 128,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-soevyy-58088/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "78058",
+        "name": "Соус соевый, 220 мл",
+        "price": 96,
+        "priceUnit": "шт",
+        "weight": "0.22 кг",
+        "qty": 220,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-soevyy-78058/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Горчица": [
+      {
+        "sku": "62717",
+        "name": "Горчица \"Дижонская\"",
+        "price": 130,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/gorchitsa-dizhonskaya-62717/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "80306",
+        "name": "Горчица \"Зернистая с медом\"",
+        "price": 130,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/gorchitsa-zernistaya-s-medom-80306/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "98135",
+        "name": "Горчица \"Баварская\"",
+        "price": 130,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/gorchitsa-bavarskaya-98135/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Приправа карри": [
+      {
+        "sku": "20162",
+        "name": "Соус \"Карри\"",
+        "price": 125,
+        "priceUnit": "шт",
+        "weight": "0.33 кг",
+        "qty": 330,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-karri-20162/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "85861",
+        "name": "Приправа для плова по-узбекски, 20 г",
+        "price": 38,
+        "priceUnit": "шт",
+        "weight": "0.02 кг",
+        "qty": 20,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/priprava-dlya-plova-po-uzbekski-85861/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "37246",
+        "name": "Приправа для куриной грудки",
+        "price": 62,
+        "priceUnit": "шт",
+        "weight": "0.025 кг",
+        "qty": 25,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/priprava-dlya-kurinoy-grudki-37246/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Копченая паприка": [
+      {
+        "sku": "104877",
+        "name": "Паприка копчёная красная молотая",
+        "price": 60,
+        "priceUnit": "шт",
+        "weight": "0.015 кг",
+        "qty": 15,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/paprika-kopchyenaya-krasnaya-molotaya-104877/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "114250",
+        "name": "Филе куриной грудки с копченой паприкой",
+        "price": 360,
+        "priceUnit": "шт",
+        "weight": "0.182 кг",
+        "qty": 182,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/file-kurinoy-grudki-s-kopchenoy-paprikoy-114250/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "124563",
+        "name": "Чипсы картофельные рифленые со вкусом \"Острый чеддер с копченой паприкой\"",
+        "price": 168,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/chipsy-kartofelnye-riflenye-so-vkusom-ostryy-chedder-s-kopchenoy-paprikoy-124563/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Чеснок гранулированный": [
+      {
+        "sku": "85776",
+        "name": "Перец черный горошком, 30 г",
+        "price": 107,
+        "priceUnit": "шт",
+        "weight": "0.03 кг",
+        "qty": 30,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/perets-chernyy-goroshkom-85776/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "86225",
+        "name": "Лук жареный",
+        "price": 200,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/luk-zharenyy-86225/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "98319",
+        "name": "Приправа к куриным крылышкам",
+        "price": 61,
+        "priceUnit": "шт",
+        "weight": "0.016 кг",
+        "qty": 16,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/priprava-k-kurinym-krylyshkam-98319/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Чеснок свежий": [
+      {
+        "sku": "35065",
+        "name": "Чеснок,100 г",
+        "price": 120,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/chesnok-35065/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "55867",
+        "name": "Чеснок фермерский,100 г",
+        "price": 150,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/chesnok-fermerskiy-55867/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "50715",
+        "name": "Багет пшенично-ржаной с чесноком, 180 г. Пекарня",
+        "price": 126,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/baget-pshenichno-rzhanoy-s-chesnokom-50715/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Имбирь свежий (корень)": [
+      {
+        "sku": "31268",
+        "name": "Имбирь, 200 г",
+        "price": 175,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/imbir-31268/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "125169",
+        "name": "Смесь пряностей для приготовления имбирных пряников",
+        "price": 63,
+        "priceUnit": "шт",
+        "weight": "0.01 кг",
+        "qty": 10,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/smes-pryanostey-dlya-prigotovleniya-imbirnykh-pryanikov-125169/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "33865",
+        "name": "Имбирь молотый",
+        "price": 61,
+        "priceUnit": "шт",
+        "weight": "0.01 кг",
+        "qty": 10,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/imbir-molotyy-33865/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Итальянские травы": [
+      {
+        "sku": "62854",
+        "name": "Соус томатный с итальянскими травами",
+        "price": 122,
+        "priceUnit": "шт",
+        "weight": "0.33 кг",
+        "qty": 330,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-tomatnyy-s-italyanskimi-travami-62854/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "95535",
+        "name": "Палочки хлебные \"Grissini\" с итальянскими травами и морской солью",
+        "price": 64,
+        "priceUnit": "шт",
+        "weight": "0.08 кг",
+        "qty": 80,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/palochki-khlebnye-grissini-s-italyanskimi-travami-i-morskoy-solyu-95535/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "31754",
+        "name": "Итальянский микс",
+        "price": 230,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/italyanskiy-miks-31754/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Кунжут (семена)": [
+      {
+        "sku": "20160",
+        "name": "Смесь кулинарная \"Чёрный и белый кунжут\"",
+        "price": 147,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/smes-kulinarnaya-chyernyy-i-belyy-kunzhut-20160/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "124277",
+        "name": "Смесь семян подсолнечника, тыквы, льна, кунжута, чиа",
+        "price": 280,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/smes-semyan-podsolnechnika-124277/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "107508",
+        "name": "Печенье \"Овсяное мультизлаковое\"",
+        "price": 266,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pechene-ovsyanoe-multizlakovoe-107508/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Кунжутное масло": [
+      {
+        "sku": "17583",
+        "name": "Масло кунжутное, 250 мл",
+        "price": 389,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-kunzhutnoe-17583/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "118337",
+        "name": "Масло кунжутное нераф., спрей",
+        "price": 577,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-kunzhutnoe-neraf-118337/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "57424",
+        "name": "Масло оливковое Extra Virgin нераф., спрей",
+        "price": 595,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-neraf-57424/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Корица молотая": [
+      {
+        "sku": "51887",
+        "name": "Корица молотая, Шри-Ланка",
+        "price": 78,
+        "priceUnit": "шт",
+        "weight": "0.015 кг",
+        "qty": 15,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/koritsa-molotaya-51887/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "57081",
+        "name": "Корица молотая, Шри-Ланка, 10 г",
+        "price": 62,
+        "priceUnit": "шт",
+        "weight": "0.01 кг",
+        "qty": 10,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/koritsa-molotaya-57081/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "125169",
+        "name": "Смесь пряностей для приготовления имбирных пряников",
+        "price": 63,
+        "priceUnit": "шт",
+        "weight": "0.01 кг",
+        "qty": 10,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/smes-pryanostey-dlya-prigotovleniya-imbirnykh-pryanikov-125169/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Мед": [
+      {
+        "sku": "110171",
+        "name": "Мед цветочный \"Майское разнотравье\", 200 г",
+        "price": 298,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/med-tsvetochnyy-mayskoe-raznotrave-110171/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "47316",
+        "name": "Мед натуральный цветочный, 340 г",
+        "price": 398,
+        "priceUnit": "шт",
+        "weight": "0.34 кг",
+        "qty": 340,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/med-naturalnyy-tsvetochnyy-47316/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "16771",
+        "name": "Мед натуральный \"Луговые медоносы\", 500 г",
+        "price": 418,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/med-naturalnyy-lugovye-medonosy-16771/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Арахисовая паста 100%": [
+      {
+        "sku": "113361",
+        "name": "Арахисовая паста мелкого помола, без доб. сахара",
+        "price": 220,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/arakhisovaya-pasta-melkogo-pomola-113361/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "18295",
+        "name": "Арахисовая паста классическая",
+        "price": 215,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/arakhisovaya-pasta-klassicheskaya-18295/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "15882",
+        "name": "Арахисовая паста",
+        "price": 195,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/arakhisovaya-pasta-15882/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Какао с сахаром (Несквик)": [
+      {
+        "sku": "20642",
+        "name": "Какао-напиток растворимый",
+        "price": 270,
+        "priceUnit": "шт",
+        "weight": "0.375 кг",
+        "qty": 375,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kakao-napitok-rastvorimyy-20642/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "24827",
+        "name": "Какао-порошок",
+        "price": 190,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kakao-poroshok-24827/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "58941",
+        "name": "Какао-напиток без добавления сахара",
+        "price": 72,
+        "priceUnit": "шт",
+        "weight": "0.02 кг",
+        "qty": 20,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kakao-napitok-bez-dobavleniya-sakhara-58941/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Зира": [
+      {
+        "sku": "38455",
+        "name": "Зира",
+        "price": 57,
+        "priceUnit": "шт",
+        "weight": "0.015 кг",
+        "qty": 15,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/zira-38455/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "110686",
+        "name": "Томаты красные Зира",
+        "price": 580,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/tomaty-krasnye-zira-110686/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "84441",
+        "name": "Томаты красные Зира, 450 г",
+        "price": 315,
+        "priceUnit": "шт",
+        "weight": "0.45 кг",
+        "qty": 450,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/tomaty-krasnye-zira-84441/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Соус терияки": [
+      {
+        "sku": "112183",
+        "name": "Соус Терияки сладкий, 275 г",
+        "price": 217,
+        "priceUnit": "шт",
+        "weight": "0.275 кг",
+        "qty": 275,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-teriyaki-sladkiy-112183/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "116596",
+        "name": "Соус гастрономический \"Терияки\"",
+        "price": 127,
+        "priceUnit": "шт",
+        "weight": "0.135 кг",
+        "qty": 135,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-gastronomicheskiy-teriyaki-116596/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "100714",
+        "name": "Лапша из батата в соусе терияки с куриным филе",
+        "price": 322,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/lapsha-iz-batata-v-souse-teriyaki-s-kurinym-file-100714/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Устричный соус": [
+      {
+        "sku": "112183",
+        "name": "Соус Терияки сладкий, 275 г",
+        "price": 217,
+        "priceUnit": "шт",
+        "weight": "0.275 кг",
+        "qty": 275,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-teriyaki-sladkiy-112183/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "62854",
+        "name": "Соус томатный с итальянскими травами",
+        "price": 122,
+        "priceUnit": "шт",
+        "weight": "0.33 кг",
+        "qty": 330,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-tomatnyy-s-italyanskimi-travami-62854/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "58088",
+        "name": "Соус соевый, 250 мл",
+        "price": 128,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-soevyy-58088/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Оливковое масло для жарки": [
+      {
+        "sku": "123689",
+        "name": "Масло оливковое Pomace для жарки",
+        "price": 610,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-olivkovoe-pomace-dlya-zharki-123689/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "1213",
+        "name": "Масло оливковое Extra Virgin, Греция",
+        "price": 1250,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-1213/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "17583",
+        "name": "Масло кунжутное, 250 мл",
+        "price": 389,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-kunzhutnoe-17583/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Оливковое масло для салатов": [
+      {
+        "sku": "1213",
+        "name": "Масло оливковое Extra Virgin, Греция",
+        "price": 1250,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-1213/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "67366",
+        "name": "Масло оливковое Extra Virgin, Турция",
+        "price": 690,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-67366/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "89747",
+        "name": "Масло оливковое Extra Virgin, Испания",
+        "price": 844,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-89747/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Протеиновые батончики без сахара": [
+      {
+        "sku": "73825",
+        "name": "Батончик низкоуглеводный \"Миндальное пралине\", кафе",
+        "price": 198,
+        "priceUnit": "шт",
+        "weight": "0.04 кг",
+        "qty": 40,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/batonchik-nizkouglevodnyy-mindalnoe-praline-73825/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "63693",
+        "name": "Батончик протеиновый с фисташками и клюквой (веган)",
+        "price": 187,
+        "priceUnit": "шт",
+        "weight": "0.045 кг",
+        "qty": 45,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/batonchik-proteinovyy-s-fistashkami-i-klyukvoy-vegan-63693/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "73820",
+        "name": "Батончик протеиновый с фисташками и клюквой в шоколаде, кафе",
+        "price": 194,
+        "priceUnit": "шт",
+        "weight": "0.04 кг",
+        "qty": 40,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/batonchik-proteinovyy-s-fistashkami-i-klyukvoy-v-shokolade-73820/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Коктейль Shock, 40 г белка": [
+      {
+        "sku": "20748",
+        "name": "Коктейль из морепродуктов в маринаде, 200 г",
+        "price": 285,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kokteyl-iz-moreproduktov-v-marinade-20748/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "66421",
+        "name": "Коктейль из морепродуктов в масле, 180 г",
+        "price": 290,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kokteyl-iz-moreproduktov-v-masle-66421/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "22492",
+        "name": "Коктейль детский молочный с клубникой 2,5%",
+        "price": 57,
+        "priceUnit": "шт",
+        "weight": "0.205 кг",
+        "qty": 205,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kokteyl-detskiy-molochnyy-s-klubnikoy-2-22492/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Пломбир с коротким составом": [
+      {
+        "sku": "101816",
+        "name": "Пломбир с ванилью",
+        "price": 223,
+        "priceUnit": "шт",
+        "weight": "0.23 кг",
+        "qty": 230,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/plombir-s-vanilyu-101816/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "17823",
+        "name": "Пломбир в вафельном стаканчике",
+        "price": 98,
+        "priceUnit": "шт",
+        "weight": "0.07 кг",
+        "qty": 70,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/plombir-v-vafelnom-stakanchike-17823/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "249",
+        "name": "Пломбир",
+        "price": 385,
+        "priceUnit": "шт",
+        "weight": "0.27 кг",
+        "qty": 270,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/plombir-249/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Слоеное тесто замороженное": [
+      {
+        "sku": "25365",
+        "name": "Тесто слоеное бездрожжевое на слив. масле зам. 500 г",
+        "price": 388,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/testo-sloenoe-bezdrozhzhevoe-na-sliv-masle-zam-500-g-25365/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "25364",
+        "name": "Тесто слоеное дрожжевое на слив. масле зам. 500 г",
+        "price": 399,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/testo-sloenoe-drozhzhevoe-na-sliv-masle-zam-500-g-25364/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "42672",
+        "name": "Тесто замороженное дрожжевое зам. 500 г",
+        "price": 177,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/testo-zamorozhennoe-drozhzhevoe-zam-500-g-42672/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Зерна кукурузы для попкорна": [
+      {
+        "sku": "45134",
+        "name": "Зерно кукурузы для приготовления \"Попкорна\" с солью",
+        "price": 82,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/zerno-kukuruzy-dlya-prigotovleniya-popkorna-s-solyu-45134/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "115146",
+        "name": "Кукуруза жареная с солью",
+        "price": 68,
+        "priceUnit": "шт",
+        "weight": "0.05 кг",
+        "qty": 50,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kukuruza-zharenaya-s-solyu-115146/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "86671",
+        "name": "Попкорн соленый, 120 г",
+        "price": 182,
+        "priceUnit": "шт",
+        "weight": "0.12 кг",
+        "qty": 120,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/popkorn-solenyy-86671/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Сгущенное молоко или джем": [
+      {
+        "sku": "48430",
+        "name": "Молоко сгущенное цельное с сахаром, 100 г",
+        "price": 73,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/moloko-sgushchennoe-tselnoe-s-sakharom-48430/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "17577",
+        "name": "Молоко сгущенное цельное с сахаром, 280 г",
+        "price": 193,
+        "priceUnit": "шт",
+        "weight": "0.28 кг",
+        "qty": 280,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/moloko-sgushchennoe-tselnoe-s-sakharom-17577/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "81495",
+        "name": "Молоко сгущенное цельное с сахаром, 650 г",
+        "price": 286,
+        "priceUnit": "шт",
+        "weight": "0.65 кг",
+        "qty": 650,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/moloko-sgushchennoe-tselnoe-s-sakharom-81495/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Kinder": [
+      {
+        "sku": "104859",
+        "name": "Вафельный рожок \"Фундушок\" с шоколадно-ореховой начинкой",
+        "price": 54,
+        "priceUnit": "шт",
+        "weight": "0.025 кг",
+        "qty": 25,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/vafelnyy-rozhok-fundushok-s-shokoladno-orekhovoy-nachinkoy-104859/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "111883",
+        "name": "Шоколад молочный, 140 г",
+        "price": 352,
+        "priceUnit": "шт",
+        "weight": "0.14 кг",
+        "qty": 140,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/shokolad-molochnyy-111883/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "122571",
+        "name": "Шоколад молочный с малиновой начинкой, ВЕС",
+        "price": 2245,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/shokolad-molochnyy-s-malinovoy-nachinkoy-122571/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Бекон в ломтиках": [
+      {
+        "sku": "31952",
+        "name": "Бекон сырокопченый, нарезка",
+        "price": 288,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/bekon-syrokopchenyy-31952/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "68740",
+        "name": "Бекон по-испански, нарезка",
+        "price": 445,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/bekon-po-ispanski-68740/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "40052",
+        "name": "Бекон свиной копчено-запеченный, нарезка",
+        "price": 370,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/bekon-svinoy-kopcheno-zapechennyy-40052/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Моцарелла для пиццы": [
+      {
+        "sku": "16509",
+        "name": "Сыр \"Моцарелла для пиццы\" мягкий, 250 г",
+        "price": 310,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-motsarella-dlya-pitstsy-myagkiy-16509/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "65890",
+        "name": "Сыр \"Страчателла\" 150 г",
+        "price": 297,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-strachatella-150-g-65890/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "19626",
+        "name": "Сыр \"Страчателла\", 200 г",
+        "price": 370,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-strachatella-19626/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Сыр чеддер": [
+      {
+        "sku": "88523",
+        "name": "Сыр \"Чеддер\", 200 г",
+        "price": 318,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-chedder-88523/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Фета": [
+      {
+        "sku": "51183",
+        "name": "Сыр \"Белая Фета\", 200 г",
+        "price": 257,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-belaya-feta-51183/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "115117",
+        "name": "Сыр \"Белая Фета\" безлактозный, 200 г",
+        "price": 270,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-belaya-feta-bezlaktoznyy-115117/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "106131",
+        "name": "Сыр мягкий \"Свежий для салатов\", 180 г",
+        "price": 184,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-myagkiy-svezhiy-dlya-salatov-106131/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Черный молотый перец": [
+      {
+        "sku": "16844",
+        "name": "Перец черный молотый, 10 г",
+        "price": 45,
+        "priceUnit": "шт",
+        "weight": "0.01 кг",
+        "qty": 10,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/perets-chernyy-molotyy-16844/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "109450",
+        "name": "Приправа для шашлыка",
+        "price": 74,
+        "priceUnit": "шт",
+        "weight": "0.02 кг",
+        "qty": 20,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/priprava-dlya-shashlyka-109450/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "20683",
+        "name": "Перец черный горошком",
+        "price": 68,
+        "priceUnit": "шт",
+        "weight": "0.015 кг",
+        "qty": 15,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/perets-chernyy-goroshkom-20683/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Салатный микс": [
+      {
+        "sku": "22189",
+        "name": "Микс салатный \"Тоскана\"",
+        "price": 215,
+        "priceUnit": "шт",
+        "weight": "0.12 кг",
+        "qty": 120,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/miks-salatnyy-toskana-22189/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "88264",
+        "name": "Микс салатный \"Римини\" 120 г",
+        "price": 170,
+        "priceUnit": "шт",
+        "weight": "0.12 кг",
+        "qty": 120,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/miks-salatnyy-rimini-120-g-88264/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "29853",
+        "name": "Микс салатный \"Месклам\" 125 г",
+        "price": 295,
+        "priceUnit": "шт",
+        "weight": "0.125 кг",
+        "qty": 125,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/miks-salatnyy-mesklam-125-g-29853/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Булочки для бургеров": [
+      {
+        "sku": "112174",
+        "name": "Булочка для бургера зам. 3 шт",
+        "price": 127,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 3,
+        "unit": "шт",
+        "url": "https://vkusvill.ru/goods/bulochka-dlya-burgera-zam-3-sht-112174/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "126665",
+        "name": "Булочка \"Темная \" с семенами льна , зам.",
+        "price": 60,
+        "priceUnit": "шт",
+        "weight": "0.07 кг",
+        "qty": null,
+        "unit": "",
+        "url": "https://vkusvill.ru/goods/bulochka-temnaya-s-semenami-lna--126665/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "126664",
+        "name": "Булочка \"Светлая \" с кунжутом , зам.",
+        "price": 60,
+        "priceUnit": "шт",
+        "weight": "0.07 кг",
+        "qty": null,
+        "unit": "",
+        "url": "https://vkusvill.ru/goods/bulochka-svetlaya-s-kunzhutom--126664/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Картофель фри замороженный": [
+      {
+        "sku": "78529",
+        "name": "Картофель фри быстрозамороженный",
+        "price": 245,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kartofel-fri-bystrozamorozhennyy-78529/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "91449",
+        "name": "Картофель фри быстрозам., 1 кг",
+        "price": 465,
+        "priceUnit": "шт",
+        "weight": "1 кг",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kartofel-fri-bystrozam-91449/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "47643",
+        "name": "Стрипсы из мяса цыплят-бройлеров в панировке, зам.",
+        "price": 490,
+        "priceUnit": "шт",
+        "weight": "0.4 кг",
+        "qty": 400,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/stripsy-iz-myasa-tsyplyat-broylerov-v-panirovke-47643/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Огурцы маринованные": [
+      {
+        "sku": "70381",
+        "name": "Огурцы маринованные (целые)",
+        "price": 225,
+        "priceUnit": "шт",
+        "weight": "0.68 кг",
+        "qty": 680,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ogurtsy-marinovannye-tselye-70381/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "124386",
+        "name": "Огурцы маринованные с зеленью и чесноком",
+        "price": 225,
+        "priceUnit": "шт",
+        "weight": "0.68 кг",
+        "qty": 680,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ogurtsy-marinovannye-s-zelenyu-i-chesnokom-124386/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "104012",
+        "name": "Огурцы маринованные для бутербродов",
+        "price": 216,
+        "priceUnit": "шт",
+        "weight": "0.35 кг",
+        "qty": 350,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ogurtsy-marinovannye-dlya-buterbrodov-104012/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Перец сладкий свежий": [
+      {
+        "sku": "21005",
+        "name": "Перец красный сладкий",
+        "price": 358,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/perets-krasnyy-sladkiy-21005/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "29844",
+        "name": "Перец Рамиро",
+        "price": 498,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/perets-ramiro-29844/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "25052",
+        "name": "Перец сладкий ассорти, 600 г",
+        "price": 285,
+        "priceUnit": "шт",
+        "weight": "0.6 кг",
+        "qty": 600,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/perets-sladkiy-assorti-25052/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Кетчуп": [
+      {
+        "sku": "53817",
+        "name": "Кетчуп \"Томатный\"",
+        "price": 150,
+        "priceUnit": "шт",
+        "weight": "0.35 кг",
+        "qty": 350,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ketchup-tomatnyy-53817/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Соус барбекю": [
+      {
+        "sku": "77796",
+        "name": "Соус \"Барбекю\", 120 мл",
+        "price": 117,
+        "priceUnit": "шт",
+        "weight": "0.12 кг",
+        "qty": 120,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-barbekyu-77796/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "114890",
+        "name": "Мини-чиабатта с курицей, сыром \"Гауда\" и соусом барбекю",
+        "price": 318,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/mini-chiabatta-s-kuritsey-114890/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "79591",
+        "name": "Пицца римская \"Мясное ассорти с соусом барбекю\", зам.",
+        "price": 690,
+        "priceUnit": "шт",
+        "weight": "0.45 кг",
+        "qty": 450,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pitstsa-rimskaya-myasnoe-assorti-s-sousom-barbekyu-79591/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Соус тонкацу": [
+      {
+        "sku": "22417",
+        "name": "Соус \"Цезарь\"",
+        "price": 290,
+        "priceUnit": "шт",
+        "weight": "0.275 кг",
+        "qty": 275,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-tsezar-22417/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "62711",
+        "name": "Соус \"Песто Фреш с зелёным базиликом\"",
+        "price": 375,
+        "priceUnit": "шт",
+        "weight": "0.09 кг",
+        "qty": 90,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-pesto-fresh-s-zelyenym-bazilikom-62711/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "18727",
+        "name": "Соус \"Песто\"",
+        "price": 450,
+        "priceUnit": "шт",
+        "weight": "0.18 кг",
+        "qty": 180,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-pesto-18727/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Японский карри (кубики или паста)": [
+      {
+        "sku": "65385",
+        "name": "Лепешка \"Индийская\" с картофелем и карри (постная)",
+        "price": 170,
+        "priceUnit": "шт",
+        "weight": "0.16 кг",
+        "qty": 160,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/lepeshka-indiyskaya-s-kartofelem-i-karri-postnaya-65385/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "96619",
+        "name": "Чипсы картофельные рифленые со вкусом \"Тайский пряный карри\"",
+        "price": 168,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/chipsy-kartofelnye-riflenye-so-vkusom-tayskiy-pryanyy-karri-96619/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "20162",
+        "name": "Соус \"Карри\"",
+        "price": 125,
+        "priceUnit": "шт",
+        "weight": "0.33 кг",
+        "qty": 330,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/sous-karri-20162/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Картофельный крахмал": [
+      {
+        "sku": "38450",
+        "name": "Крахмал кукурузный",
+        "price": 70,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/krakhmal-kukuruznyy-38450/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "28699",
+        "name": "Приправа для картофельных долек",
+        "price": 60,
+        "priceUnit": "шт",
+        "weight": "0.025 кг",
+        "qty": 25,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/priprava-dlya-kartofelnykh-dolek-28699/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "20969",
+        "name": "Котлета куриная с картофельным пюре",
+        "price": 288,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kotleta-kurinaya-s-kartofelnym-pyure-20969/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Паста кочудян": [
+      {
+        "sku": "112440",
+        "name": "Паста Ризони с сырным соусом и курицей",
+        "price": 300,
+        "priceUnit": "шт",
+        "weight": "0.245 кг",
+        "qty": 245,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pasta-rizoni-s-syrnym-sousom-i-kuritsey-112440/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "118098",
+        "name": "Паста \"Карбонара\" со сливками",
+        "price": 370,
+        "priceUnit": "шт",
+        "weight": "0.3 кг",
+        "qty": 300,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pasta-karbonara-so-slivkami-118098/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "111616",
+        "name": "Паста \"Тальятелле\" с лимонной курицей",
+        "price": 330,
+        "priceUnit": "шт",
+        "weight": "0.22 кг",
+        "qty": 220,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/pasta-talyatelle-s-limonnoy-kuritsey-111616/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Апельсин": [
+      {
+        "sku": "22544",
+        "name": "Апельсины Навелин",
+        "price": 260,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/apelsiny-navelin-22544/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "21621",
+        "name": "Апельсины крупные",
+        "price": 202,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/apelsiny-krupnye-21621/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "729",
+        "name": "Апельсины",
+        "price": 220,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/apelsiny-729/",
+        "updated": "2026-12-12"
+      }
+    ],
+    "Разрыхлитель теста": [
+      {
+        "sku": "38450",
+        "name": "Крахмал кукурузный",
+        "price": 70,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/krakhmal-kukuruznyy-38450/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "43204",
+        "name": "Мука пшеничная в/с",
+        "price": 78,
+        "priceUnit": "шт",
+        "weight": "1 кг",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/muka-pshenichnaya-v-s-43204/",
+        "updated": "2026-12-12"
+      },
+      {
+        "sku": "83790",
+        "name": "Мука рисовая, 500 г",
+        "price": 125,
+        "priceUnit": "шт",
+        "weight": "0.5 кг",
+        "qty": 500,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/muka-risovaya-83790/",
+        "updated": "2026-12-12"
       }
     ]
   },
-  "skipped": {},
-  "errors": {}
+  "skipped": {
+    "Домашние сырники (готовые)": "домашний продукт; не заменять магазинным без согласования",
+    "Специи по вкусу": "обобщенная позиция",
+    "Зелень свежая": "обобщенная позиция",
+    "Желатин + ванильный сахар": "два разных продукта",
+    "Вода, кофе молотый, черный и мятный чай": "несколько разных продуктов",
+    "Витамин D, 4000 МЕ": "не продукт для расчета себестоимости рецептов",
+    "Омега-3": "не продукт для расчета себестоимости рецептов",
+    "Магний бисглицинат, 300-400 мг": "не продукт для расчета себестоимости рецептов",
+    "Рукав для запекания": "расходник, не ингредиент",
+    "Гейнер": "точный бренд/упаковка нужны отдельно",
+    "Креатин моногидрат": "точный бренд/упаковка нужны отдельно",
+    "Смеси Магги для запекания": "нужен точный вариант смеси",
+    "Готовое запеченное филе грудки": "Домашнее запечённое филе; стоимость зависит от фактического выхода из сырого филе. Магазинный товар не подставлять."
+  },
+  "errors": {
+    "Панировочные сухари панко": "HTTP 502, повторить поиск"
+  },
+  "confirmed": {
+    "Филе куриной грудки / индейки": [
+      {
+        "sku": "24950",
+        "name": "Филе грудки цыпленка-бройлера Халяль",
+        "price": 775,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/file-grudki-tsyplenka-broylera-khalyal-24950/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Фарш из птицы": [
+      {
+        "sku": "37018",
+        "name": "Фарш из индейки, 500 г",
+        "price": 443,
+        "qty": 500,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/37018",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Яйца куриные С1": [
+      {
+        "sku": "115276",
+        "name": "Яйцо куриное С0 белое",
+        "price": 138,
+        "qty": 10,
+        "unit": "шт",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/115276",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Молоко УХТ 2.5-3.2%": [
+      {
+        "sku": "88784",
+        "name": "Молоко ультрапастеризованное 3.2%, 500 мл",
+        "price": 96,
+        "qty": 500,
+        "unit": "мл",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/88784",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      },
+      {
+        "sku": "35895",
+        "name": "Молоко ультрапастеризованное 3,2%",
+        "price": 143,
+        "qty": 973,
+        "unit": "мл",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/35895",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Сливки 20%": [
+      {
+        "sku": "122752",
+        "name": "Сливки ультрапастеризованные 20%, 200 мл",
+        "price": 106,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/slivki-ultrapasterizovannye-20-122752/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true,
+        "note": "В карточке 200 мл; MCP указывает 200 г, приближённо для рецептов в граммах."
+      }
+    ],
+    "Масло сливочное 82.5%": [
+      {
+        "sku": "43701",
+        "name": "Масло сливочное 82,5%, 100 г",
+        "price": 155,
+        "priceUnit": "шт",
+        "weight": "0.1 кг",
+        "qty": 100,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/maslo-slivochnoe-82-43701/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Творог 9%": [
+      {
+        "sku": "27695",
+        "name": "Творог 5%, 180 г",
+        "price": 108,
+        "qty": 180,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "",
+        "url": "https://vkusvill.ru/goods/xmlid/27695",
+        "updated": "",
+        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Творожный сливочный сыр": [
+      {
+        "sku": "25169",
+        "name": "Сыр творожный \"Сливочный\", 140 г",
+        "price": 190,
+        "priceUnit": "шт",
+        "weight": "0.14 кг",
+        "qty": 140,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-tvorozhnyy-slivochnyy-25169/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Сыр гауда": [
+      {
+        "sku": "88574",
+        "name": "Сыр \"Гауда\", 200 г",
+        "price": 283,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-gauda-88574/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Сыр пармезан": [
+      {
+        "sku": "115018",
+        "name": "Сыр \"Пармезан\" 45% тертый (6 мес.), 90 г",
+        "price": 236,
+        "priceUnit": "шт",
+        "weight": "0.09 кг",
+        "qty": 90,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-parmezan-45-tertyy-6-mes--115018/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Сыр чеддер": [
+      {
+        "sku": "88523",
+        "name": "Сыр \"Чеддер\", 200 г",
+        "price": 318,
+        "priceUnit": "шт",
+        "weight": "0.2 кг",
+        "qty": 200,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/syr-chedder-88523/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Гранола": [
+      {
+        "sku": "37589",
+        "name": "Гранола \"Ореховая\"",
+        "price": 252,
+        "priceUnit": "шт",
+        "weight": "0.28 кг",
+        "qty": 280,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/granola-orekhovaya-37589/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Лаваш армянский листовой": [
+      {
+        "sku": "21482",
+        "name": "Лаваш \"Армянский\" тандырный, 150 г",
+        "price": 74,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/lavash-armyanskiy-tandyrnyy-21482/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Хлеб тостовый / бриоши": [
+      {
+        "sku": "37314",
+        "name": "Изделие х/б \"Бриошь\", нарезка",
+        "price": 133,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/izdelie-kh-b-briosh-37314/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Тортильи пшеничные": [
+      {
+        "sku": "24852",
+        "name": "Тортилья пшеничная",
+        "price": 80,
+        "priceUnit": "шт",
+        "weight": "0.15 кг",
+        "qty": 150,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/tortilya-pshenichnaya-24852/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true,
+        "note": "Вес упаковки 150 г; число лепёшек не подтверждено."
+      }
+    ],
+    "Молодой картофель мелкий": [
+      {
+        "sku": "45357",
+        "name": "Картофель бэби",
+        "price": 148,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/kartofel-bebi-45357/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Томаты черри": [
+      {
+        "sku": "24372",
+        "name": "Томаты черри красные на ветке, 250 г",
+        "price": 214,
+        "priceUnit": "шт",
+        "weight": "0.25 кг",
+        "qty": 250,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/tomaty-cherri-krasnye-na-vetke-24372/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Бананы": [
+      {
+        "sku": "731",
+        "name": "Бананы",
+        "price": 172,
+        "priceUnit": "кг",
+        "weight": "",
+        "qty": 1000,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/banany-731/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true,
+        "note": "Цена за килограмм с кожурой; в рецептах очищенный вес. Не включать в массовое заполнение до измерения выхода."
+      }
+    ],
+    "Кетчуп": [
+      {
+        "sku": "53817",
+        "name": "Кетчуп \"Томатный\"",
+        "price": 150,
+        "priceUnit": "шт",
+        "weight": "0.35 кг",
+        "qty": 350,
+        "unit": "г",
+        "url": "https://vkusvill.ru/goods/ketchup-tomatnyy-53817/",
+        "updated": "2026-12-12",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
+        "store": "ВкусВилл",
+        "confirmed": true
+      }
+    ],
+    "Греческий йогурт": [
+      {
+        "sku": "357143",
+        "name": "Йогурт греческий Teos 2%, 140 г",
+        "price": null,
+        "qty": 140,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "140 г",
+        "url": "https://www.globus.ru/products/jogurt-grecheskij-teos-2-140g-357143_ST",
+        "updated": "",
+        "source": "Глобус, цена не получена",
+        "store": "Глобус",
+        "confirmed": true
+      }
+    ],
+    "Паста из твердых сортов (фузилли, спагетти)": [
+      {
+        "sku": "766790",
+        "name": "Barilla Фузилли цельнозерновые",
+        "price": null,
+        "qty": 450,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "450 г",
+        "url": "https://www.globus.ru/products/makaronnye-izdeliya-barilla-fuzilli-celnozernovye-450g-766790_ST",
+        "updated": "",
+        "source": "Глобус, цена не получена",
+        "store": "Глобус",
+        "confirmed": true
+      },
+      {
+        "sku": "766818",
+        "name": "Barilla Спагетти цельнозерновые",
+        "price": null,
+        "qty": 450,
+        "unit": "г",
+        "priceUnit": "шт",
+        "weight": "450 г",
+        "url": "https://www.globus.ru/products/makaronnye-izdeliya-barilla-spagetti-celnozernovye-450g-766818_ST",
+        "updated": "",
+        "source": "Глобус, цена не получена",
+        "store": "Глобус",
+        "confirmed": true
+      }
+    ]
+  },
+  "notes": {
+    "Готовое запеченное филе грудки": "Домашнее запечённое филе; стоимость зависит от фактического выхода из сырого филе. Магазинный товар не подставлять.",
+    "Бананы": "Рецепты используют очищенный вес. Массовое заполнение цены пропущено до измерения выхода.",
+    "Яйца куриные С1": "Выбранные яйца С0; расчёт цены по штукам, КБЖУ старых рецептов не пересчитаны.",
+    "Творог 9%": "Выбран творог 5%; КБЖУ старых рецептов не пересчитаны.",
+    "Молоко УХТ 2.5-3.2%": "Первый указанный артикул - основной; второй - альтернатива. Архивные цены не подставляются автоматически."
+  }
 }

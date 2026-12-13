@@ -1,30 +1,22 @@
-name: VkusVill public catalog candidates
+name: VkusVill exact product details
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/vkusvill-probe.yml'
-      - '.github/scripts/vkusvill-catalog.mjs'
+      - '.github/scripts/vkusvill-details.mjs'
 permissions:
   contents: read
 concurrency:
   group: vkusvill-mcp-probe
   cancel-in-progress: true
 jobs:
-  candidates:
+  details:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Fetch read-only catalog candidates
-        run: node .github/scripts/vkusvill-catalog.mjs
-      - name: Save candidates for review
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: vkusvill-candidates
-          path: vkusvill-candidates.json
-          if-no-files-found: warn
-          retention-days: 7
+      - name: Fetch exact public product details
+        run: node .github/scripts/vkusvill-details.mjs

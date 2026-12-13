@@ -74,7 +74,7 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.6.2';
+const APP_VERSION = '5.6.3';
 const RECIPE_PHOTOS = Object.freeze({
   "З-01": {
     "file": "images/recipes/zav-01.webp",
@@ -1376,65 +1376,92 @@ function priceUnitText(v){return v?'~'+Math.round(v.price*(v.unit==='шт'?1:100
 /* ---------- 5.6.2: reviewed candidates from same-origin public catalog snapshot ---------- */
 function vvSafeUrl(value){
   if(typeof value!=='string'||!value)return '';
-  try{const u=new URL(value);return u.protocol==='https:'&&['vkusvill.ru','www.vkusvill.ru'].includes(u.hostname)&&!u.username&&!u.password?u.href:'';}catch(e){return '';}
+  try{const u=new URL(value);return u.protocol==='https:'&&['vkusvill.ru','www.vkusvill.ru','globus.ru','www.globus.ru'].includes(u.hostname)&&!u.username&&!u.password?u.href:'';}catch(e){return '';}
 }
 function normalizeVvSnapshot(raw){
-  if(!raw||raw.schema!==1||raw.region!=='public'||!raw.items||typeof raw.items!=='object'||Array.isArray(raw.items))throw Error('Некорректный справочник ВкусВилла');
-  const result={generatedAt:String(raw.generatedAt||'').slice(0,40),items:Object.create(null),skipped:Object.create(null),errors:Object.create(null)};
-  for(const [name,list] of Object.entries(raw.items).slice(0,1000)){
+  if(!raw||raw.schema!==1||raw.region!=='public'||!raw.items||typeof raw.items!=='object'||Array.isArray(raw.items))throw Error('Некорректный справочник');
+  const result={generatedAt:String(raw.generatedAt||'').slice(0,40),items:Object.create(null),confirmed:Object.create(null),skipped:Object.create(null),errors:Object.create(null),notes:Object.create(null)};
+  for(const field of ['items','confirmed'])for(const [name,list] of Object.entries(raw[field]||{}).slice(0,1000)){
     if(!Array.isArray(list)||['__proto__','constructor','prototype'].includes(name))continue;
-    result.items[name]=list.slice(0,10).filter(p=>p&&/^\d{1,15}$/.test(String(p.sku))&&typeof p.name==='string'&&Number.isFinite(p.price)&&p.price>0&&p.price<=10000000).map(p=>({sku:String(p.sku),name:p.name.slice(0,250),price:p.price,priceUnit:String(p.priceUnit||'').slice(0,40),weight:String(p.weight||'').slice(0,40),qty:Number.isFinite(p.qty)&&p.qty>0&&p.qty<=1000000?p.qty:null,unit:['г','мл','шт'].includes(p.unit)?p.unit:'',url:vvSafeUrl(p.url),updated:/^\d{4}-\d{2}-\d{2}$/.test(p.updated||'')?p.updated:''}));
+    result[field][name]=list.slice(0,10).filter(p=>p&&/^\d{1,15}$/.test(String(p.sku))&&typeof p.name==='string'&&(p.price===null||Number.isFinite(p.price)&&p.price>0&&p.price<=10000000)).map(p=>({sku:String(p.sku),name:p.name.slice(0,250),price:p.price,priceUnit:String(p.priceUnit||'').slice(0,40),weight:String(p.weight||'').slice(0,40),qty:Number.isFinite(p.qty)&&p.qty>0&&p.qty<=1000000?p.qty:null,unit:['г','мл','шт'].includes(p.unit)?p.unit:'',url:vvSafeUrl(p.url),updated:/^\d{4}-\d{2}-\d{2}$/.test(p.updated||'')?p.updated:'',source:String(p.source||'ВкусВилл MCP, публичный каталог (регион не подтверждён)').slice(0,100),store:p.store==='Глобус'?'Глобус':'ВкусВилл',note:String(p.note||'').slice(0,250)}));
   }
-  for(const field of ['skipped','errors'])for(const [name,reason] of Object.entries(raw[field]||{}).slice(0,1000))if(!['__proto__','constructor','prototype'].includes(name))result[field][name]=String(reason).slice(0,250);
+  for(const field of ['skipped','errors','notes'])for(const [name,reason] of Object.entries(raw[field]||{}).slice(0,1000))if(!['__proto__','constructor','prototype'].includes(name))result[field][name]=String(reason).slice(0,300);
   return result;
 }
+async function loadVvSnapshot(){
+  const response=await fetch('./vkusvill-candidates.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  return normalizeVvSnapshot(await response.json());
+}
+function confirmedPricePatch(snapshot,existing,names){
+  const out=Object.create(null),allowed=new Set(names);
+  for(const [name,list] of Object.entries(snapshot.confirmed)){
+    const p=list[0];
+    if(!allowed.has(name)||Object.hasOwn(existing,name)||name==='Бананы'||!p||p.store!=='ВкусВилл'||p.source!=='ВкусВилл MCP, публичный каталог (регион не подтверждён)'||!p.updated||!p.qty||!p.unit||!p.price)continue;
+    out[name]={price:p.price,qty:p.qty,unit:p.unit,sku:p.sku,updated:p.updated,source:p.source};
+  }
+  return normalizePriceCatalog(out);
+}
+async function fillConfirmedPrices(){
+  const select=$('#priceProduct');if(!select)return;
+  try{
+    const snapshot=await loadVvSnapshot();
+    if($('#priceProduct')!==select)return;
+    const patch=confirmedPricePatch(snapshot,S.prices,fullStockCatalog().map(p=>p.name)),n=Object.keys(patch).length;
+    if(!n){toast('Новых подтверждённых цен нет. Сохранённые цены не изменены.');return;}
+    if(!confirm('Заполнить '+n+' пустых цен из публичного каталога ВкусВилла? Цены не подтверждены для Твери. Существующие цены сохранятся.'))return;
+    S.prices=normalizePriceCatalog({...S.prices,...patch});refreshPrices(select.value);toast('Заполнено цен: '+n);
+  }catch(e){toast('Не удалось загрузить справочник; цены не изменены');}
+}
 function vvPanelHTML(name){
-  return '<details class="pref-details"><summary>ВкусВилл · варианты из каталога</summary><p class="set-hint">Общие цены, не подтверждённые для Твери. Варианты загружены из отдельного справочника; прямой запрос к MCP заблокирован браузером. Выбери подходящий товар, проверь упаковку и цену. Для Твери сверь карточку на сайте с выбранным адресом доставки.</p><div class="weight-presets"><button class="btn btn-soft" data-action="vv-search">Показать варианты</button><button class="btn btn-ghost" data-action="vv-site">Открыть ВкусВилл</button></div><div id="vvResults" aria-live="polite"></div><label class="pref-row"><input type="checkbox" id="vvTver"> Цена проверена мной для Твери</label></details><input type="hidden" id="vvSource" value=""><input type="hidden" id="vvUpdated" value="">';
+  return '<details class="pref-details"><summary>ВкусВилл / Глобус · товары</summary><p class="set-hint">Указанные артикулы отмечены как выбранные. Остальные варианты требуют проверки. Публичные цены не подтверждены для Твери; архивные цены помечены отдельно.</p><div class="weight-presets"><button class="btn btn-soft" data-action="vv-search">Показать товары</button><button class="btn btn-ghost" data-action="vv-site">Открыть ВкусВилл</button></div><div id="vvResults" aria-live="polite"></div><label class="pref-row"><input type="checkbox" id="vvTver"> Цена проверена мной для Твери</label></details><input type="hidden" id="vvSource" value=""><input type="hidden" id="vvUpdated" value=""><input type="hidden" id="vvOriginal" value="">';
 }
 let vvCandidates=null;
 async function searchVvPrices(){
   const product=$('#priceProduct'),box=$('#vvResults');if(!product||!box)return;
   const name=product.value,token={name,box,products:[]};vvCandidates=token;box.textContent='Загрузка справочника...';
   try{
-    const response=await fetch('./vkusvill-candidates.json',{cache:'no-cache'});
-    if(!response.ok)throw Error('HTTP '+response.status);
-    const snapshot=normalizeVvSnapshot(await response.json());
+    const snapshot=await loadVvSnapshot();
     if(vvCandidates!==token||$('#vvResults')!==box||$('#priceProduct')?.value!==name)return;
-    const rows=snapshot.items[name]||[];token.products=rows;
-    if(!rows.length){box.textContent=snapshot.skipped[name]?'Требуется ручная привязка: '+snapshot.skipped[name]:snapshot.errors[name]?'Варианты временно недоступны: '+snapshot.errors[name]:'Вариантов в текущем справочнике пока нет. Можно открыть сайт и указать цену вручную.';return;}
+    const preferred=snapshot.confirmed[name]||[],rows=preferred.length?preferred:snapshot.items[name]||[];token.products=rows;
+    const note=snapshot.notes[name]?'<p class="set-hint">'+esc(snapshot.notes[name])+'</p>':'';
+    if(!rows.length){box.textContent=snapshot.notes[name]||snapshot.skipped[name]||snapshot.errors[name]||'Вариантов в текущем справочнике пока нет. Можно открыть сайт и указать цену вручную.';return;}
     const linked=S.prices?.[name]?.sku;
-    box.innerHTML='<p class="set-hint">Вариантов: '+rows.length+' · публичный каталог · '+esc(snapshot.generatedAt.slice(0,10))+' · не Тверь</p>'+rows.map((p,i)=>'<div class="vv-result"><b>'+esc(p.name)+'</b><p class="set-hint">'+esc(p.price+' ₽ · '+p.priceUnit+(p.weight?' · '+p.weight:'')+' · ID '+p.sku+(linked===p.sku?' · сохранённый артикул':''))+'</p>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Карточка товара</a> ':'')+'<button class="btn btn-ghost" data-action="vv-pick" data-index="'+i+'">Выбрать</button></div>').join('');
+    box.innerHTML=note+'<p class="set-hint">'+(preferred.length?'Подтверждённые артикулы: ':'Непроверенные варианты: ')+rows.length+'</p>'+rows.map((p,i)=>'<div class="vv-result"><b>'+esc(p.name)+'</b><p class="set-hint">'+esc(p.store+' · '+(p.price===null?'цена не получена':p.price+' ₽ · '+p.priceUnit)+(p.qty&&p.unit?' · '+p.qty+' '+p.unit:'')+' · ID '+p.sku+(linked===p.sku?' · сохранённый артикул':''))+'</p><p class="set-hint">'+esc(p.source+(p.updated?' · '+p.updated:'')+(p.note?' · '+p.note:''))+'</p>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Карточка товара</a> ':'')+'<button class="btn btn-ghost" data-action="vv-pick" data-index="'+i+'">Выбрать</button></div>').join('');
   }catch(e){if(vvCandidates===token&&$('#vvResults')===box)box.textContent='Не удалось загрузить справочник. Ручной ввод доступен.';}
 }
 function selectVvPrice(index){
   const product=$('#priceProduct'),token=vvCandidates,p=token?.products[index];
   if(!p||!product||product.value!==token.name||$('#vvResults')!==token.box)return;
-  $('#priceSku').value=p.sku;$('#priceValue').value=p.price;
+  $('#priceSku').value=p.sku;$('#priceValue').value=p.price??'';
   $('#priceQty').value=p.qty&&p.unit?p.qty:'';
   if(p.qty&&p.unit)$('#priceUnit').value=p.unit;
   $('#vvTver').checked=false;
-  $('#vvSource').value='ВкусВилл MCP, публичный каталог (регион не подтверждён)';
+  $('#vvSource').value=p.source;
   $('#vvUpdated').value=p.updated;
-  token.box.innerHTML='<p class="set-hint">Выбран: '+esc(p.name)+'. '+(p.qty&&p.unit?'Сверь цену и количество.':'Введи количество и единицу вручную.')+' Для Твери проверь стоимость на сайте, исправь цену и поставь отметку. Затем нажми «Сохранить».</p>';
+  $('#vvOriginal').value=JSON.stringify([p.price,p.qty,p.unit,p.sku]);
+  token.box.innerHTML='<p class="set-hint">Выбран: '+esc(p.name)+'. '+(p.price===null?'Укажи цену вручную. ':p.source.includes('архив')?'Архивная цена: проверь и при необходимости исправь. ':'Сверь цену. ')+(p.qty&&p.unit?'':'Введи количество и единицу вручную. ')+' Затем нажми «Сохранить».</p>';
 }
 function vvPriceMetadata(){
   const checked=$('#vvTver')?.checked,source=$('#vvSource')?.value;
-  return {source:checked?'ВкусВилл Тверь, проверено пользователем':source||'Ручной ввод',updated:checked||!source?new Date().toISOString().slice(0,10):$('#vvUpdated')?.value||''};
+  const current=JSON.stringify([Number($('#priceValue')?.value),Number($('#priceQty')?.value),$('#priceUnit')?.value,$('#priceSku')?.value]);
+  const unchanged=current===$('#vvOriginal')?.value;
+  return {source:checked?'ВкусВилл Тверь, проверено пользователем':unchanged&&source?source:'Ручной ввод',updated:checked||!unchanged||!source?new Date().toISOString().slice(0,10):$('#vvUpdated')?.value||''};
 }
 
 function openPrices(name=''){
   const all=fullStockCatalog().map(p=>p.name).sort((a,b)=>a.localeCompare(b,'ru'));
   const selected=all.includes(name)?name:all[0]||'';
-  openModal('<div class="panel small"><div class="panel-head"><div class="htxt"><div class="panel-title">Стоимость продуктов</div><div class="panel-sub">Ориентировочная цена, без финансового учёта</div></div><button class="close-x" data-action="close">'+I('x',17)+'</button></div><div class="panel-body"><p class="set-hint">Заполнено '+all.filter(n=>S.prices?.[n]).length+' из '+all.length+'. Выбери продукт, укажи стоимость и количество в упаковке либо цену за 1000 г / мл или 1 шт.</p><label class="ed-l">Продукт</label><select id="priceProduct" class="inp">'+all.map(n=>'<option value="'+esc(n)+'"'+(n===selected?' selected':'')+'>'+esc(n)+' · '+esc(priceUnitText(S.prices?.[n]))+'</option>').join('')+'</select><div id="priceFields"></div><details class="pref-details"><summary>Импорт / экспорт цен JSON</summary><p class="set-hint">Формат: {"prices":{"Фарш из птицы":{"price":250,"qty":500,"unit":"г","sku":"","updated":"2026-12-13","source":"Ручной ввод"}}}. Импорт обновляет только перечисленные цены.</p><textarea id="priceData" class="data-area" placeholder="JSON"></textarea><div class="weight-presets"><button class="btn btn-soft" data-action="prices-export">Экспорт цен</button><button class="btn btn-primary" data-action="prices-import">Импорт цен</button></div></details></div></div>');
+  openModal('<div class="panel small"><div class="panel-head"><div class="htxt"><div class="panel-title">Стоимость продуктов</div><div class="panel-sub">Ориентировочная цена, без финансового учёта</div></div><button class="close-x" data-action="close">'+I('x',17)+'</button></div><div class="panel-body"><p class="set-hint">Заполнено '+all.filter(n=>S.prices?.[n]).length+' из '+all.length+'. Выбери продукт, укажи стоимость и количество в упаковке либо цену за 1000 г / мл или 1 шт.</p><button class="btn btn-soft" data-action="prices-fill-confirmed">Заполнить подтверждённые цены</button><p class="set-hint">Только пустые позиции; сохранённые цены не заменяются. Архивные цены и неоднозначные меры пропускаются.</p><label class="ed-l">Продукт</label><select id="priceProduct" class="inp">'+all.map(n=>'<option value="'+esc(n)+'"'+(n===selected?' selected':'')+'>'+esc(n)+' · '+esc(priceUnitText(S.prices?.[n]))+'</option>').join('')+'</select><div id="priceFields"></div><details class="pref-details"><summary>Импорт / экспорт цен JSON</summary><p class="set-hint">Формат: {"prices":{"Фарш из птицы":{"price":250,"qty":500,"unit":"г","sku":"","updated":"2026-12-13","source":"Ручной ввод"}}}. Импорт обновляет только перечисленные цены.</p><textarea id="priceData" class="data-area" placeholder="JSON"></textarea><div class="weight-presets"><button class="btn btn-soft" data-action="prices-export">Экспорт цен</button><button class="btn btn-primary" data-action="prices-import">Импорт цен</button></div></details></div></div>');
   renderPriceFields(selected);
 }
 function renderPriceFields(name){
   const v=S.prices?.[name],unit=v?.unit||(/Яйца|булочки|Тортильи/i.test(name)?'шт':'г'),size=v?.qty||packageSize(name)||(unit==='шт'?1:1000);
   const el=$('#priceFields');if(!el)return;
   vvCandidates=null;
-  el.innerHTML='<label class="ed-l">Цена, ₽</label><input id="priceValue" class="inp" type="number" min="0.01" step="any" value="'+(v?.price??'')+'"><label class="ed-l">Количество в этой цене</label><div class="price-unit"><input id="priceQty" class="inp" type="number" min="0.01" step="any" value="'+size+'"><select id="priceUnit" class="inp">'+['г','мл','шт'].map(u=>'<option'+(u===unit?' selected':'')+'>'+u+'</option>').join('')+'</select></div><label class="ed-l">Артикул ВкусВилл (необязательно)</label><input id="priceSku" class="inp" maxlength="100" value="'+esc(v?.sku||'')+'" placeholder="Артикул"><p class="set-hint">'+(v?esc(v.source+' · '+(v.updated||'без даты')):'Цена пока не указана')+'</p><div class="weight-presets"><button class="btn btn-primary" data-action="price-save">Сохранить</button><button class="btn btn-ghost" data-action="price-clear">Убрать цену</button></div>'+vvPanelHTML(name);
+  el.innerHTML='<label class="ed-l">Цена, ₽</label><input id="priceValue" class="inp" type="number" min="0.01" step="any" value="'+(v?.price??'')+'"><label class="ed-l">Количество в этой цене</label><div class="price-unit"><input id="priceQty" class="inp" type="number" min="0.01" step="any" value="'+size+'"><select id="priceUnit" class="inp">'+['г','мл','шт'].map(u=>'<option'+(u===unit?' selected':'')+'>'+u+'</option>').join('')+'</select></div><label class="ed-l">Артикул товара (необязательно)</label><input id="priceSku" class="inp" maxlength="100" value="'+esc(v?.sku||'')+'" placeholder="Артикул"><p class="set-hint">'+(v?esc(v.source+' · '+(v.updated||'без даты')):'Цена пока не указана')+'</p><div class="weight-presets"><button class="btn btn-primary" data-action="price-save">Сохранить</button><button class="btn btn-ghost" data-action="price-clear">Убрать цену</button></div>'+vvPanelHTML(name);
   if(v?.source==='ВкусВилл Тверь, проверено пользователем')$('#vvTver').checked=true;
-  if(v?.source?.startsWith('ВкусВилл MCP')){$('#vvSource').value=v.source;$('#vvUpdated').value=v.updated||'';}
+  if(v){$('#vvSource').value=v.source;$('#vvUpdated').value=v.updated||'';$('#vvOriginal').value=JSON.stringify([v.price,v.qty,v.unit,v.sku]);}
 }
 function refreshPrices(name){
   saveCooking();closeModal();
@@ -3646,10 +3673,11 @@ document.addEventListener('click', e => {
       break;
     }
     case 'prices-open': openPrices(el.dataset.name||'');break;
+    case 'prices-fill-confirmed': fillConfirmedPrices();break;
     case 'vv-search': searchVvPrices();break;
     case 'vv-site': {const q=$('#priceProduct')?.value;if(q)window.open('https://vkusvill.ru/search/?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');break;}
     case 'vv-pick': selectVvPrice(Number(el.dataset.index));break;
-    case 'price-save': {const name=$('#priceProduct').value,v=normalizePriceCatalog({[name]:{price:$('#priceValue').value,qty:$('#priceQty').value,unit:$('#priceUnit').value,sku:$('#priceSku').value,...vvPriceMetadata()}})[name];if(!v){toast('Укажи положительную цену и количество');break;}if(S.prices[name]?.source==='ВкусВилл Тверь, проверено пользователем'&&v.source.startsWith('ВкусВилл MCP')&&!confirm('Заменить проверенную цену Твери общей ценой каталога?'))break;S.prices[name]=v;refreshPrices(name);toast('Цена сохранена');break;}
+    case 'price-save': {const name=$('#priceProduct').value,v=normalizePriceCatalog({[name]:{price:$('#priceValue').value,qty:$('#priceQty').value,unit:$('#priceUnit').value,sku:$('#priceSku').value,...vvPriceMetadata()}})[name];if(!v){toast('Укажи положительную цену и количество');break;}if(S.prices[name]?.source==='ВкусВилл Тверь, проверено пользователем'&&v.source.startsWith('ВкусВилл')&&v.source!=='ВкусВилл Тверь, проверено пользователем'&&!confirm('Заменить проверенную цену Твери общей ценой каталога?'))break;S.prices[name]=v;refreshPrices(name);toast('Цена сохранена');break;}
     case 'price-clear': {const name=$('#priceProduct').value;delete S.prices[name];refreshPrices(name);break;}
     case 'prices-export': {const t=JSON.stringify({prices:S.prices},null,2);$('#priceData').value=t;copyText(t,'Цены скопированы');break;}
     case 'prices-import': applyPriceImport();break;
