@@ -74,7 +74,7 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.7';
+const APP_VERSION = '5.7.1';
 const RECIPE_PHOTOS = Object.freeze({
   "З-01": {
     "file": "images/recipes/zav-01.webp",
@@ -1149,7 +1149,9 @@ function scaledRecipeInstructions(r,p){
   if(needsReview)warning='В изменённых или пользовательских строках без явных привязок количества остаются базовыми. Сверяй их со списком ингредиентов. В редакторе можно указать {{кол:350 мл}} или {{инг:точное название ингредиента}}.';
   else if(scale!==1)warning='Количества пересчитаны; время, температура, размеры посуды и пропорции на одну порцию сохранены. При большом объёме готовь партиями и проверяй готовность.';
   if(scale!==1&&(r.ingredients||[]).some(i=>/креатин/i.test(i.n)))warning+=(warning?' ':'')+'Креатин в списке - расчёт на весь объём, а не личная дневная доза. Добавляй его отдельно, не увеличивая индивидуальную дозировку.';
-  return {steps:stepResults.map(x=>x.text),notes:notes.text,intro:intro.text,warning};
+  const newMacros=r.audit57?.status==='recalculated'||String(r.kbjuNote||'').startsWith('Оценка 5.7');
+  const noteText=newMacros?notes.text.replace(/фарш птицы 7%/g,'фарш индейки (оценка по этикетке)'):notes.text;
+  return {steps:stepResults.map(x=>x.text),notes:noteText,intro:intro.text,warning};
 }
 
 
@@ -1163,6 +1165,7 @@ const BATCH_RATINGS=Object.freeze({"О-01":"high","О-02":"high","О-05":"high",
 const BATCH_NOTES=Object.freeze({"О-23":"Мясо заранее, лаваш, овощи и соус перед едой.","О-24":"Горячая начинка заранее; лаваш и йогурт перед подачей.","О-25":"Фарш с томатами заранее, соус и лаваш отдельно.","О-27":"Мясо заранее, фри жарь перед сборкой.","О-29":"Храни начинку отдельно от лепёшек.","О-30":"Подготовь фарш и соус, жарь лепёшки перед едой.","О-32":"Котлеты можно заморозить; булочки, дольки и соус лучше свежими.","О-33":"Подготовь филе; собери бургер перед едой.","О-34":"Начинка заранее, тесто и сборка перед подачей.","О-35":"Начинка заранее, тесто и сборка перед подачей.","О-39":"Фарш удобен для заготовки, дольки теряют хруст, сырный соус лучше хранить отдельно и готовить небольшими партиями.","О-40":"Заготовь фарш; рис отдельно, яйцо и огурец добавляй перед едой.","О-45":"Большой объём кармашков требует нескольких заходов; рис отдельно.","О-46":"Фарш и рис заранее; туши перцы партиями."});
 const DEFAULT_PANS={24:2,28:3.3};
 const SEED_56_HASHES=Object.freeze({"З-01":"d33978a9","З-02":"28a5cdcb","З-03":"c798ec4e","З-04":"1b8a2b23","З-05":"962651ab","З-06":"b659fa54","О-01":"dda6cd60","О-02":"e9bc6206","О-03":"f88c476d","П-01":"a912d368","П-02":"a8d0a741","П-03":"3ffcafbd","П-04":"29a95ecf","П-05":"2a2e7300","Г-01":"ea15eee9","З-07":"d51c8c9e","О-04":"e78b363c","О-08":"604874e0","Д-01":"17b761aa","З-08":"f7d959c2","О-05":"7cdcda9a","О-06":"eea76033","О-07":"2e95440c","Г-02":"7708e85d","Г-03":"054e80d1","Г-04":"75946e70","М-01":"0be0c9bd","М-02":"1b343bf0","М-03":"995b026e","М-04":"ecd64fab","Д-02":"9e8a3e92","Д-03":"0293424f","Д-04":"f3632996","Д-05":"aa415411","З-09":"b6ca23e6","З-10":"25d153c6","З-11":"ad5b3884","З-12":"ab34a824","Г-05":"5a3f1396","Г-06":"120dc886","П-06":"92369a8a","Д-06":"509ed59b","Д-07":"9335ae4d","Д-08":"d2ed45c8","О-09":"6979c438","О-10":"28da45cf","О-11":"bab3a191","О-12":"4d730929","О-13":"5b7a2113","О-14":"02da4cfa","О-15":"5a48671b","Г-07":"41d03e7a","Г-08":"074758a1","Г-09":"4a9904c9","Г-10":"0951f184","Г-11":"c0f13ad1","М-05":"df063641","З-13":"ab0c9d1b","Д-09":"5c576e95","Д-10":"a136a3fa","Д-11":"c03620f2","П-07":"29824e99","П-08":"4550fd21","З-14":"a25bf69e","З-15":"920bd267","О-16":"87aed89e","О-17":"03e1f059","О-18":"549141bd","П-09":"1e1a0425","П-10":"69215533","Г-12":"79e387d4","М-06":"f18ffe79","Д-12":"05565723","Д-13":"9bb03ee8","Д-14":"24ccc557","Д-15":"4294ea5a","З-16":"7402caf8","О-19":"36623ece","П-11":"8e7a3056","Г-13":"99f4dadf","З-17":"4406e430","З-18":"2821dbd6","Д-16":"dbe1c6b3","Д-17":"d4edc5a1","З-19":"0f6164c1","З-20":"ffc87b5f","З-21":"1fe9a219","З-22":"03845c70","З-23":"d9062562","З-24":"654b5294","З-25":"c0766067","З-26":"12461884","З-27":"cdc22d97","З-28":"1840c155","З-29":"470d0354","З-30":"835abbbf","З-31":"98b4acd1","З-32":"83a7becb","З-33":"e9bb2fff","З-34":"9150720f","О-20":"35bfa7f6","О-21":"f1e498cc","О-22":"1ff5a014","Г-14":"dc215652","Г-15":"c5012873","З-35":"d2498985","З-36":"b334a74d","З-37":"568b9e33","Г-16":"85d836dd","О-23":"2ea512c8","О-24":"483c8286","О-25":"5cdb4d8a","О-26":"74029287","О-27":"c3d3f4a7","О-28":"c1d7aaa3","О-29":"18c807bf","О-30":"a194f298","О-31":"8ab96528","О-32":"42c4bce4","О-33":"fbb3b0f2","О-34":"7a94bdc3","О-35":"56a71a77","О-36":"20b3f190","О-37":"3afccbbc","О-38":"30ab87e6","О-39":"e9a51bd1","О-40":"2b20f7fd","О-41":"74f7588e","О-42":"c3f467e2","О-43":"f2897efe","О-44":"0ec066ce","О-45":"32bb0fb3","О-46":"f76dd2ba","О-47":"d297ecdd","О-48":"c5a5f6ea","С-01":"013ceebe","С-02":"ccc57b6c","С-03":"068d6042","С-04":"be2c01ad","С-05":"31479efe","С-06":"e893e3da","С-07":"afcd88a2","С-08":"dd2d7e07"});
+const SEED_57_HASHES=Object.freeze({"З-01":"0c2da799","З-02":"804a3cad","З-03":"d735aac9","З-04":"9fe76881","З-05":"928820ea","З-06":"da6bf7b0","О-01":"33db8901","О-02":"c7219050","О-03":"9615e14c","П-01":"01eff466","П-02":"271bba99","П-03":"509c8333","П-04":"ffb14c99","П-05":"df7c6a3d","Г-01":"b20c2396","З-07":"b022fa49","О-04":"eb554bcc","О-08":"cff9e66e","Д-01":"4ab76dd3","З-08":"eb8f2ea2","О-05":"d7ba675e","О-06":"23b79aa5","О-07":"d3206256","Г-02":"91389d82","Г-03":"52ac4c03","Г-04":"830ca9c7","М-01":"08674f64","М-02":"ccea7aae","М-03":"96c43e6f","М-04":"920a02ff","Д-02":"6d85f08e","Д-03":"efe761d6","Д-04":"934dc628","Д-05":"2d357a95","З-09":"b1f3a000","З-10":"405f72ef","З-11":"7c9013d6","З-12":"eea7ecc5","Г-05":"83ede878","Г-06":"d02fa50d","П-06":"26447079","Д-06":"10f95462","Д-07":"57396abf","Д-08":"ba3f2642","О-09":"d360380a","О-10":"c5f7096f","О-11":"2a139d66","О-12":"5d7e4368","О-13":"f7bbcdea","О-14":"43e2005d","О-15":"622be636","Г-07":"9f9e7a58","Г-08":"cb0c17bd","Г-09":"d66da9c0","Г-10":"e44d9431","Г-11":"de123a6c","М-05":"4783a370","З-13":"34350bb1","Д-09":"4700e1d4","Д-10":"c60243cc","Д-11":"1d56bb5e","П-07":"42e643d7","П-08":"e6f9e903","З-14":"01fda8c3","З-15":"83cff0bd","О-16":"7af4d7eb","О-17":"731a53a1","О-18":"8f42b3f4","П-09":"4026be4b","П-10":"23bd2901","Г-12":"b781f4ee","М-06":"e1b36520","Д-12":"a2f45ef5","Д-13":"7b775f53","Д-14":"dae1bbf5","Д-15":"329f81e1","З-16":"01271ef7","О-19":"272baac8","П-11":"9259527a","Г-13":"f91671d9","З-17":"5e5fce18","З-18":"50559168","Д-16":"aec27bd0","Д-17":"a37b6874","З-19":"a2aea453","З-20":"0c01b9a3","З-21":"c71e6269","З-22":"6fb5152f","З-23":"f70b863d","З-24":"abd7434e","З-25":"65607eec","З-26":"330d046e","З-27":"f12ebc6c","З-28":"fa8b919a","З-29":"f63506e3","З-30":"5a348d8a","З-31":"1821cfda","З-32":"ec86042b","З-33":"6baefea0","З-34":"2304f9c9","О-20":"fb63c7e0","О-21":"6386ae13","О-22":"2096d1b9","Г-14":"4afb8bb7","Г-15":"76ff0124","З-35":"1ad32cdf","З-36":"05099859","З-37":"4203abfe","Г-16":"4c126964","О-23":"7b562101","О-24":"ad0cbf0c","О-25":"b4957503","О-26":"266c0d0d","О-27":"2021ebe9","О-28":"fbabaf5e","О-29":"3bf10ca2","О-30":"9b7d2da5","О-31":"4161f996","О-32":"77e88037","О-33":"924a2d41","О-34":"8607fca9","О-35":"8c37c1e1","О-36":"d1b06347","О-37":"acd357a6","О-38":"8cc95312","О-39":"cc5ca5a7","О-40":"0b6a6e28","О-41":"a511db2a","О-42":"1b802023","О-43":"edd80c12","О-44":"f5064c75","О-45":"628f410b","О-46":"b96c6ed4","О-47":"9844e530","О-48":"fff225ed","С-01":"58e88dc3","С-02":"65bf9d85","С-03":"efd2d77d","С-04":"b4b8c509","С-05":"def53f2c","С-06":"9ede0072","С-07":"f99d210f","С-08":"f2882cb7"});
 function recipeSeedHash(r){return quantityHash(JSON.stringify(Object.keys(r).filter(k=>k!=='custom').sort().map(k=>[k,r[k]])));}
 function normalizePreferences(x){
   x.excludedProducts=Array.isArray(x.excludedProducts)?[...new Set(x.excludedProducts.filter(n=>typeof n==='string'&&n.trim()).map(n=>n.trim().slice(0,200)))].slice(0,500):[];
@@ -1198,7 +1201,8 @@ function conflictHTML(r){
 }
 function packageSize(n){
   const name=preferenceCanon(n),override=S.settings.packGrams?.[name];
-  return Number.isFinite(override)&&override>0?override:(DATA.stock.find(p=>p.name===name)?.packGrams||0);
+  const p=activeProduct57(name),known=p?.packGrams&&!p.costBlocked&&!p.packGramsApprox&&!['Яйца куриные С1','Кунжутное масло','Сливки 20%'].includes(name)?p.packGrams:0;
+  return Number.isFinite(override)&&override>0?override:(known||DATA.stock.find(p=>p.name===name)?.packGrams||0);
 }
 function weightGrams(a,allowVolume=true){
   const s=String(a||'').trim(),m=s.match(/^(\d+(?:[.,]\d+)?)\s*(кг|г|мл|л)(?=$|[\s.,;)])/iu);
@@ -1259,7 +1263,7 @@ function meatHintHTML(r,p){
     if(size>0){const packs=Math.ceil(g/size-1e-8),rest=Math.max(0,packs*size-g);lines.push('<div class="pkg-hint"><b>'+esc(n)+': '+quantityNumber(g)+' г</b> - '+packs+' уп. по '+quantityNumber(size)+' г'+(rest>.005?' · останется '+quantityNumber(rest)+' г':' · без остатка')+'</div>');}
     else if(n==='Филе куриной грудки / индейки')lines.push('<div class="pkg-hint"><b>Филе грудки: '+quantityNumber(g)+' г</b> · упаковки переменного веса, сверяй этикетку.</div>');
   }
-  return lines.join('')+capacityHTML(r,p)+conflictHTML(r);
+  return (lines.length>3?lines.slice(0,2).join('')+'<details class="cost-box"><summary>Остальные упаковки ('+(lines.length-2)+')</summary>'+lines.slice(2).join('')+'</details>':lines.join(''))+capacityHTML(r,p)+conflictHTML(r);
 }
 
 
@@ -1335,6 +1339,11 @@ function activeProduct57(name){
   return variants.find(p=>p.sku===sku)||variants[0]||null;
 }
 function productLabel57(name){return productEntry57(name)?.label||name;}
+function productWarning57(r){
+  const warnings=[];
+  for(const i of r.ingredients||[]){const n=ingredientStockName(i.n);if(n==='Тортильи пшеничные'&&/65 г|130 г|250 г/i.test(i.a))warnings.push('Твои тортильи 16 см и 30 г/шт. Для указанной закладки нужен крупный формат либо несколько маленьких лепёшек; не заменяй 65 г одной маленькой.');if(n==='Булочки для бургеров'&&/180 г|225 г/i.test(i.a))warnings.push('Клаб Дуо 70 г/шт.; исходная граммовка рассчитана на более крупные булочки.');}
+  return [...new Set(warnings)].map(w=>'<p class="set-hint quantity-hint">'+esc(w)+'</p>').join('');
+}
 function productDefaultPrice57(name){
   const p=activeProduct57(name);
   if(!p||p.costBlocked||!p.regularPrice||!p.qty||!p.unit)return null;
@@ -1352,6 +1361,12 @@ function effectivePrice57(name){
 function displayPrice57(name){
   const v=effectivePrice57(name);if(v)return priceUnitText(v);
   const p=activeProduct57(name);return p&&!(S.settings.hiddenPrices||[]).includes(name)&&p.regularPrice?'~'+p.regularPrice+' ₽ / '+p.qty+' '+p.unit+' · уточнить выход':'Указать цену';
+}
+function resetImportedMcpPrices57(){
+  const keys=Object.keys(S.prices||{}).filter(n=>productDefaultPrice57(n)&&S.prices[n].source==='ВкусВилл MCP, публичный каталог (регион не подтверждён)');
+  if(!keys.length){toast('Нет старых цен MCP для замены');return;}
+  if(!confirm('Вернуть справочные цены для '+keys.length+' старых записей MCP? Ручные и проверенные цены Твери сохранятся.'))return;
+  for(const n of keys)delete S.prices[n];refreshPrices($('#priceProduct').value);toast('Справочные цены восстановлены: '+keys.length);
 }
 function selectProduct57(name,sku){
   const entry=productEntry57(name);if(!entry?.variants.some(p=>p.sku===sku))return;
@@ -1389,16 +1404,23 @@ function amountForPrice(raw,unit,name,priceRecord=null){
   if(gramsEach&&['Тортильи пшеничные','Булочки для бургеров'].includes(name)&&main?.u==='г'&&unit==='шт')return main.q/gramsEach;
   for(const a of [main,secondary])if(a&&a.u===unit)return a.q;
   if(gramsEach&&['Тортильи пшеничные','Булочки для бургеров'].includes(name)&&main?.u==='шт'&&unit==='г')return main.q*gramsEach;
-  const density=/^Молоко УХТ/.test(name)?1.03:/^(Оливковое масло|Кунжутное масло)/.test(name)?0.92:null;
+  const density=/^Молоко УХТ/.test(name)?(same&&variant.packMl&&variant.packGrams?variant.packGrams/variant.packMl:1.03):/^(Оливковое масло|Кунжутное масло)/.test(name)?0.92:null;
   if(density&&main&&main.u==='г'&&unit==='мл')return main.q/density;
   if(density&&main&&main.u==='мл'&&unit==='г')return main.q*density;
   return null;
 }
+function baseCost57(r){
+  if(r.custom)return null;
+  const seed=SEED.recipes.find(x=>x.num===r.num),list=seed?.audit57?.baseCost;
+  if(!Array.isArray(list)||recipePhotoSignature(r)!==recipePhotoSignature(seed))return null;
+  return list;
+}
 function recipeCost(r,p){
   const rows=[],missing=new Set();let total=0,known=0;
-  if(r.kbjuAlt)return {total,known,missing:['Отдельные варианты рецепта: стоимость не суммируется'],rows};
+  const base=baseCost57(r);
+  if(r.kbjuAlt&&!base)return {total,known,missing:['Отдельные варианты рецепта: стоимость не суммируется'],rows};
   const scale=p/(r.portionsBase||1);
-  for(const ing of (r.ingredients||[]).flatMap(expandIngredient)){
+  for(const ing of (base||r.ingredients||[]).flatMap(expandIngredient)){
     if(DATA.noBuy.includes(ing.n))continue;
     const name=ingredientStockName(ing.n)||ing.n,v=effectivePrice57(name);
     const q=v?amountForPrice(ing.a,v.unit,name,v):null;
@@ -1418,7 +1440,7 @@ function cardCostHTML(r){
 }
 function costDetailHTML(r,p){
   const c=recipeCost(r,p);
-  return '<details class="cost-box"><summary>Себестоимость: '+esc(costText(c))+(c.known?' · '+esc(costText(c,p))+'/порция':'')+'</summary><p class="set-hint">Оценка использованного количества; без учёта закупки целых пачек, скидок и отходов.</p>'+c.rows.map(x=>'<div class="cost-line"><span>'+esc(x.name)+'</span><b>'+esc(x.value==null?'нет цены / меры':'~'+Math.round(x.value)+' ₽')+'</b></div>').join('')+(c.missing.length?'<p class="set-hint">Не учтено: '+esc(c.missing.join(', '))+'. Заполни цену и единицу в запасах.</p>':'')+'<button class="btn btn-ghost" data-action="prices-open">Цены продуктов</button></details>';
+  return '<details class="cost-box"><summary>Себестоимость: '+esc(costText(c))+(c.known?' · '+esc(costText(c,p))+'/порция':'')+'</summary><p class="set-hint">Оценка использованного количества; без учёта закупки целых пачек, скидок и отходов.'+(baseCost57(r)?' Только базовый вариант.':'')+'</p>'+c.rows.map(x=>'<div class="cost-line"><span>'+esc(x.name)+'</span><b>'+esc(x.value==null?'нет цены / меры':'~'+Math.round(x.value)+' ₽')+'</b></div>').join('')+(c.missing.length?'<p class="set-hint">Не учтено: '+esc(c.missing.join(', '))+'. Заполни цену и единицу в запасах.</p>':'')+'<button class="btn btn-ghost" data-action="prices-open">Цены продуктов</button></details>';
 }
 function sessionCost(c){
   let total=0,known=0;const missing=new Set();
@@ -1501,14 +1523,14 @@ function selectVvPrice(index){
 function vvPriceMetadata(){
   const checked=$('#vvTver')?.checked,source=$('#vvSource')?.value;
   const current=JSON.stringify([Number($('#priceValue')?.value),Number($('#priceQty')?.value),$('#priceUnit')?.value,$('#priceSku')?.value]);
-  const unchanged=current===$('#vvOriginal')?.value;
-  return {source:checked?'ВкусВилл Тверь, проверено пользователем':unchanged&&source?source:'Ручной ввод',updated:checked||!unchanged||!source?new Date().toISOString().slice(0,10):$('#vvUpdated')?.value||''};
+  const unchanged=current===$('#vvOriginal')?.value,regional=checked&&activeProduct57($('#priceProduct')?.value)?.store!=='Глобус';
+  return {source:regional?'ВкусВилл Тверь, проверено пользователем':unchanged&&source?source:'Ручной ввод',updated:regional||!unchanged||!source?new Date().toISOString().slice(0,10):$('#vvUpdated')?.value||''};
 }
 
 function openPrices(name=''){
   const all=fullStockCatalog().map(p=>p.name).sort((a,b)=>a.localeCompare(b,'ru'));
   const selected=all.includes(name)?name:all[0]||'';
-  openModal('<div class="panel small"><div class="panel-head"><div class="htxt"><div class="panel-title">Стоимость продуктов</div><div class="panel-sub">Ориентировочная цена, без финансового учёта</div></div><button class="close-x" data-action="close">'+I('x',17)+'</button></div><div class="panel-body"><p class="set-hint">Заполнено '+all.filter(n=>effectivePrice57(n)).length+' из '+all.length+'. Справочные цены действуют автоматически. Вручную можно изменить цену и выбрать товар. Неизвестный съедобный выход не считается нулевой стоимостью.</p><label class="ed-l">Продукт</label><select id="priceProduct" class="inp">'+all.map(n=>'<option value="'+esc(n)+'"'+(n===selected?' selected':'')+'>'+esc(productLabel57(n))+' · '+esc(displayPrice57(n))+'</option>').join('')+'</select><div id="priceFields"></div><details class="pref-details"><summary>Импорт / экспорт цен JSON</summary><p class="set-hint">Формат: {"prices":{"Фарш из птицы":{"price":250,"qty":500,"unit":"г","sku":"","updated":"2026-12-13","source":"Ручной ввод"}}}. Импорт обновляет только перечисленные цены.</p><textarea id="priceData" class="data-area" placeholder="JSON"></textarea><div class="weight-presets"><button class="btn btn-soft" data-action="prices-export">Экспорт цен</button><button class="btn btn-primary" data-action="prices-import">Импорт цен</button></div></details></div></div>');
+  openModal('<div class="panel small"><div class="panel-head"><div class="htxt"><div class="panel-title">Стоимость продуктов</div><div class="panel-sub">Ориентировочная цена, без финансового учёта</div></div><button class="close-x" data-action="close">'+I('x',17)+'</button></div><div class="panel-body"><p class="set-hint">Заполнено '+all.filter(n=>effectivePrice57(n)).length+' из '+all.length+'. Справочные цены действуют автоматически. Вручную можно изменить цену и выбрать товар. Неизвестный съедобный выход не считается нулевой стоимостью.</p>'+(Object.keys(S.prices||{}).some(n=>productDefaultPrice57(n)&&S.prices[n].source==='ВкусВилл MCP, публичный каталог (регион не подтверждён)')?'<button class="btn btn-ghost" data-action="prices-reset-mcp">Обновить старые цены MCP из справочника</button>':'')+'<label class="ed-l">Продукт</label><select id="priceProduct" class="inp">'+all.map(n=>'<option value="'+esc(n)+'"'+(n===selected?' selected':'')+'>'+esc(productLabel57(n))+' · '+esc(displayPrice57(n))+'</option>').join('')+'</select><div id="priceFields"></div><details class="pref-details"><summary>Импорт / экспорт цен JSON</summary><p class="set-hint">Формат: {"prices":{"Фарш из птицы":{"price":250,"qty":500,"unit":"г","sku":"","updated":"2026-12-13","source":"Ручной ввод"}}}. Импорт обновляет только перечисленные цены.</p><textarea id="priceData" class="data-area" placeholder="JSON"></textarea><div class="weight-presets"><button class="btn btn-soft" data-action="prices-export">Экспорт цен</button><button class="btn btn-primary" data-action="prices-import">Импорт цен</button></div></details></div></div>');
   renderPriceFields(selected);
 }
 function renderPriceFields(name){
@@ -1534,7 +1556,7 @@ function applyPriceImport(){
     const normalized=normalizePriceCatalog(v),names=new Set(fullStockCatalog().map(p=>p.name)),keys=Object.keys(v);
     if(!keys.length||keys.length!==Object.keys(normalized).length||keys.some(k=>!names.has(k)))throw Error();
     if(!confirm('Обновить цены '+keys.length+' продуктов? Остальные цены сохранятся.'))return;
-    S.prices=normalizePriceCatalog({...S.prices,...normalized});S.settings.hiddenPrices=(S.settings.hiddenPrices||[]).filter(n=>!keys.includes(n));for(const n of keys)if(productEntry57(n)?.variants.some(p=>p.sku===normalized[n].sku))S.settings.productVariants={...(S.settings.productVariants||{}),[n]:normalized[n].sku};refreshPrices($('#priceProduct').value);toast('Цены обновлены');
+    S.prices=normalizePriceCatalog({...S.prices,...normalized});S.settings.hiddenPrices=(S.settings.hiddenPrices||[]).filter(n=>!keys.includes(n));for(const n of keys){if(productEntry57(n)?.variants.some(p=>p.sku===normalized[n].sku))S.settings.productVariants={...(S.settings.productVariants||{}),[n]:normalized[n].sku};else if(S.settings.productVariants)delete S.settings.productVariants[n];}refreshPrices($('#priceProduct').value);toast('Цены обновлены');
   }catch(e){toast('Некорректный JSON: проверь названия, цену, количество и единицу');}
 }
 function storageRule(r){
@@ -1625,6 +1647,7 @@ function mergeSeed(d){
   if(d.recipes){
     d.recipes=d.recipes.map(r=>{
       const s=seedById[r.num];if(!s||r.custom)return r;
+      if(d.seedVersion==='5.7'&&recipeSeedHash(r)===SEED_57_HASHES[r.num])return JSON.parse(JSON.stringify(s));
       if(d.seedVersion==='5.6'&&recipeSeedHash(r)===SEED_56_HASHES[r.num])return JSON.parse(JSON.stringify(s));
       if(recipeSeedHash(r)===SEED_55_HASHES[r.num]&&d.seedVersion==='5.5')return JSON.parse(JSON.stringify(s));
       if(recipeSeedHash(r)===SEED_54_HASHES[r.num]){if(REBASE_55[r.num]&&knownOld)adopted.add(r.num);return JSON.parse(JSON.stringify(s));}
@@ -2045,7 +2068,7 @@ function openRecipeModal(num){
   const av = availInfo(r);
   const k = r.kbju;
   let altHTML = '';
-  if(r.kbjuAlt) altHTML = '<div class="kbju-note">Вариант Б (тосты с корицей): ' + fmtN(r.kbjuAlt.k) + ' ккал, Б ' + r.kbjuAlt.p + ' / Ж ' + r.kbjuAlt.f + ' / У ' + r.kbjuAlt.c + '</div>';
+  if(r.kbjuAlt) altHTML = '<div class="kbju-note">' + esc(r.audit57?.altLabel||'Альтернативный вариант') + ': ' + fmtN(r.kbjuAlt.k) + ' ккал, Б ' + r.kbjuAlt.p + ' / Ж ' + r.kbjuAlt.f + ' / У ' + r.kbjuAlt.c + '</div>';
   const steps = r.steps.map(s => '<li>' + esc(s) + '</li>').join('');
   const tags = r.tags.map(t => '<span class="minitag">'+esc(t)+'</span>').join('');
   const fav = !!S.fav[r.num];
@@ -2110,10 +2133,11 @@ function renderModalScale(r){
   iw.innerHTML = r.ingredients.flatMap(expandIngredient).map(i => {
     const prod=ingredientStockName(i.n), exempt=DATA.noBuy.includes(i.n);
     const status=exempt?'':prod?stockDot(prod):'<span class="sdot" style="background:var(--bad)" title="Не привязан к запасам"></span>';
-    const info=exempt?'':!prod?' (не привязан)':!S.stock[prod]?' (не отмечено)':'';
+    const label=prod&&productLabel57(prod)!==prod?' (в базе: '+productLabel57(prod)+')':'';
+    const info=exempt?'':(!prod?' (не привязан)':!S.stock[prod]?' (не отмечено)':'')+label;
     return '<div class="ing-row">'+status+'<span class="ing-name">'+esc(i.n)+(info?'<small style="color:var(--muted)">'+esc(info)+'</small>':'')+'</span><span class="ing-amt">'+esc(scaledAmt(i.a,scale))+'</span></div>';
   }).join('');
-  pw.innerHTML = meatHintHTML(r, p)+costDetailHTML(r,p)+nutritionAuditHTML(r)+storageHTML(r);
+  pw.innerHTML = productWarning57(r)+meatHintHTML(r, p)+costDetailHTML(r,p)+nutritionAuditHTML(r)+storageHTML(r);
   const scaled=scaledRecipeInstructions(r,p),steps=panel.querySelector('#recipeScaledSteps'),notes=panel.querySelector('#recipeScaledNotes'),intro=panel.querySelector('#recipeScaledIntro'),hint=panel.querySelector('#recipeScaleHint');
   if(steps)steps.innerHTML=scaled.steps.map(s=>'<li>'+esc(s)+'</li>').join('');
   if(notes)notes.textContent=scaled.notes+(r.audit57?.status==='recalculated'?'\nКБЖУ выше пересчитаны по данным 5.7; прежние числовые ориентиры КБЖУ в тексте относятся к старой версии.':'');
@@ -2860,13 +2884,14 @@ function renderStock(){
   let h = '';
   let shown = 0;
   cats.forEach((prods, cat) => {
-    const rows = prods.filter(p => matchSt(S.stock[p.name]) && (!q || (p.name + ' ' + p.cat).toLowerCase().includes(q)));
+    const rows = prods.filter(p => matchSt(S.stock[p.name]) && (!q || (p.name+' '+productLabel57(p.name)+' '+(activeProduct57(p.name)?.name||'')+' '+p.cat).toLowerCase().includes(q)));
     if(!rows.length) return;
     shown += rows.length;
     h += '<div class="stock-group"><div class="stock-ghead">'+esc(cat)+'</div>';
     h += rows.map(p => {
       const st = S.stock[p.name] || '';
-      const sub = [p.pack, p.freq].filter(Boolean).join(DOT);
+      const vp=activeProduct57(p.name),actual=vp?(vp.packMl?vp.packMl+' мл':vp.packGrams?(vp.packGramsApprox?'~':'')+vp.packGrams+' г':vp.priceUnit==='кг'?'весовой':'')+(vp.packCount>1?' · '+vp.packCount+' шт.':''):'';
+      const sub = [actual||p.pack,p.freq].filter(Boolean).join(DOT);
       const isCustom = p.cat === 'Мои продукты';
       return '<div class="stk-row"><span class="nm"><span class="t1">'+esc(productLabel57(p.name))+'</span>'+(sub?'<span class="t2">'+esc(sub)+'</span>':'')+'<button class="price-edit" data-action="prices-open" data-name="'+esc(p.name)+'">'+esc(displayPrice57(p.name))+'</button></span>' +
         '<span class="seg">' +
@@ -3734,8 +3759,9 @@ document.addEventListener('click', e => {
     case 'vv-search': searchVvPrices();break;
     case 'vv-site': {const q=$('#priceProduct')?.value;if(q)window.open('https://vkusvill.ru/search/?q='+encodeURIComponent(q),'_blank','noopener,noreferrer');break;}
     case 'vv-pick': selectVvPrice(Number(el.dataset.index));break;
-    case 'price-save': {const name=$('#priceProduct').value,v=normalizePriceCatalog({[name]:{price:$('#priceValue').value,qty:$('#priceQty').value,unit:$('#priceUnit').value,sku:$('#priceSku').value,...vvPriceMetadata()}})[name];if(!v){toast('Укажи положительную цену и количество');break;}if(S.prices[name]?.source==='ВкусВилл Тверь, проверено пользователем'&&v.source.startsWith('ВкусВилл')&&v.source!=='ВкусВилл Тверь, проверено пользователем'&&!confirm('Заменить проверенную цену Твери общей ценой каталога?'))break;S.prices[name]=v;S.settings.hiddenPrices=(S.settings.hiddenPrices||[]).filter(n=>n!==name);if(productEntry57(name)?.variants.some(p=>p.sku===v.sku))S.settings.productVariants={...(S.settings.productVariants||{}),[name]:v.sku};refreshPrices(name);toast('Цена сохранена');break;}
+    case 'price-save': {const name=$('#priceProduct').value,v=normalizePriceCatalog({[name]:{price:$('#priceValue').value,qty:$('#priceQty').value,unit:$('#priceUnit').value,sku:$('#priceSku').value,...vvPriceMetadata()}})[name];if(!v){toast('Укажи положительную цену и количество');break;}if(S.prices[name]?.source==='ВкусВилл Тверь, проверено пользователем'&&v.source.startsWith('ВкусВилл')&&v.source!=='ВкусВилл Тверь, проверено пользователем'&&!confirm('Заменить проверенную цену Твери общей ценой каталога?'))break;S.prices[name]=v;S.settings.hiddenPrices=(S.settings.hiddenPrices||[]).filter(n=>n!==name);if(productEntry57(name)?.variants.some(p=>p.sku===v.sku))S.settings.productVariants={...(S.settings.productVariants||{}),[name]:v.sku};else if(S.settings.productVariants)delete S.settings.productVariants[name];refreshPrices(name);toast('Цена сохранена');break;}
     case 'price-clear': {const name=$('#priceProduct').value;S.settings.hiddenPrices=[...new Set([...(S.settings.hiddenPrices||[]),name])];refreshPrices(name);break;}
+    case 'prices-reset-mcp': resetImportedMcpPrices57();break;
     case 'price-default': {const name=$('#priceProduct').value;if(S.prices[name]&&!confirm('Удалить локальную цену для этого продукта и вернуться к справочной?'))break;delete S.prices[name];S.settings.hiddenPrices=(S.settings.hiddenPrices||[]).filter(n=>n!==name);refreshPrices(name);break;}
     case 'prices-export': {const t=JSON.stringify({prices:S.prices},null,2);$('#priceData').value=t;copyText(t,'Цены скопированы');break;}
     case 'prices-import': applyPriceImport();break;
@@ -4071,7 +4097,7 @@ function renderCooking(){
   const total=cookingTotals(c),n=c.containers,cost=sessionCost(c);
   const macros=k=>'<b>'+fmtN(k.k)+' ккал</b> · Б '+fmtN(k.p)+' · Ж '+fmtN(k.f)+' · У '+fmtN(k.c)+' г';
   const divided=Object.fromEntries(Object.entries(total).map(([k,v])=>[k,v/n]));
-  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p><label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="any" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label>'+weightControlHTML(r,d.p,'cook',d.id)+meatHintHTML(r,d.p)+costDetailHTML(r,d.p)+storageHTML(r)+'<p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+(scaled.warning?'<p class="set-hint quantity-hint">'+esc(scaled.warning)+'</p>':'')+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(scaled.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p>Себестоимость всей готовки: <b>'+esc(costText(cost))+'</b></p><p class="cook-container-total">На контейнер: '+esc(costText(cost,n))+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section>'+storagePlanHTML(c)+'<section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
+  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p><label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="any" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label>'+weightControlHTML(r,d.p,'cook',d.id)+productWarning57(r)+meatHintHTML(r,d.p)+costDetailHTML(r,d.p)+storageHTML(r)+'<p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+(scaled.warning?'<p class="set-hint quantity-hint">'+esc(scaled.warning)+'</p>':'')+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(scaled.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p>Себестоимость всей готовки: <b>'+esc(costText(cost))+'</b></p><p class="cook-container-total">На контейнер: '+esc(costText(cost,n))+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section>'+storagePlanHTML(c)+'<section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
   updateCookWakeStatus();updateCookingTimers();
 }
 function timerListHTML(){
