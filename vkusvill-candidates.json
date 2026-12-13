@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-12T23:43:16Z",
+  "generatedAt": "2026-12-13T00:27:55Z",
   "region": "public",
   "requestedRegion": "Тверь",
   "items": {
@@ -180,14 +180,14 @@
       {
         "sku": "37018",
         "name": "Фарш из индейки, 500 г",
-        "price": 443,
+        "price": 458,
         "qty": 500,
         "unit": "г",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/37018",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "0.5 кг",
+        "url": "https://vkusvill.ru/goods/farsh-iz-indeyki-37018/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
         "confirmed": true
       }
@@ -196,16 +196,17 @@
       {
         "sku": "115276",
         "name": "Яйцо куриное С0 белое",
-        "price": 138,
+        "price": 158,
         "qty": 10,
         "unit": "шт",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/115276",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "0.7 кг",
+        "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s0-beloe-115276/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
-        "confirmed": true
+        "confirmed": true,
+        "note": "10 яиц С0, масса упаковки 700 г. Цена за десяток, КБЖУ старых рецептов не пересчитаны."
       }
     ],
     "Молоко УХТ 2.5-3.2%": [
@@ -216,26 +217,27 @@
         "qty": 500,
         "unit": "мл",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/88784",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "0.513 кг",
+        "url": "https://vkusvill.ru/goods/moloko-ultrapasterizovannoe-3-2-88784/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
         "confirmed": true
       },
       {
         "sku": "35895",
         "name": "Молоко ультрапастеризованное 3,2%",
-        "price": 143,
-        "qty": 973,
-        "unit": "мл",
+        "price": 144,
+        "qty": 1000,
+        "unit": "г",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/35895",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "1 кг",
+        "url": "https://vkusvill.ru/goods/moloko-ultrapasterizovannoe-3-35895/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
-        "confirmed": true
+        "confirmed": true,
+        "note": "MCP указывает массу 1 кг; объём упаковки не подтверждён, для расчёта используется масса."
       }
     ],
     "Сливки 20%": [
@@ -291,14 +293,14 @@
       {
         "sku": "27695",
         "name": "Творог 5%, 180 г",
-        "price": 108,
+        "price": 114,
         "qty": 180,
         "unit": "г",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/27695",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "0.18 кг",
+        "url": "https://vkusvill.ru/goods/tvorog-5-27695/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
         "confirmed": true
       }
@@ -3001,14 +3003,14 @@
       {
         "sku": "37018",
         "name": "Фарш из индейки, 500 г",
-        "price": 443,
+        "price": 458,
         "qty": 500,
         "unit": "г",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/37018",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "0.5 кг",
+        "url": "https://vkusvill.ru/goods/farsh-iz-indeyki-37018/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
         "confirmed": true
       }
@@ -3017,16 +3019,17 @@
       {
         "sku": "115276",
         "name": "Яйцо куриное С0 белое",
-        "price": 138,
+        "price": 158,
         "qty": 10,
         "unit": "шт",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/115276",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "0.7 кг",
+        "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s0-beloe-115276/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
-        "confirmed": true
+        "confirmed": true,
+        "note": "10 яиц С0, масса упаковки 700 г. Цена за десяток, КБЖУ старых рецептов не пересчитаны."
       }
     ],
     "Молоко УХТ 2.5-3.2%": [
@@ -3037,26 +3040,27 @@
         "qty": 500,
         "unit": "мл",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/88784",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "0.513 кг",
+        "url": "https://vkusvill.ru/goods/moloko-ultrapasterizovannoe-3-2-88784/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
         "confirmed": true
       },
       {
         "sku": "35895",
         "name": "Молоко ультрапастеризованное 3,2%",
-        "price": 143,
-        "qty": 973,
-        "unit": "мл",
+        "price": 144,
+        "qty": 1000,
+        "unit": "г",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/35895",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "1 кг",
+        "url": "https://vkusvill.ru/goods/moloko-ultrapasterizovannoe-3-35895/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
-        "confirmed": true
+        "confirmed": true,
+        "note": "MCP указывает массу 1 кг; объём упаковки не подтверждён, для расчёта используется масса."
       }
     ],
     "Сливки 20%": [
@@ -3096,14 +3100,14 @@
       {
         "sku": "27695",
         "name": "Творог 5%, 180 г",
-        "price": 108,
+        "price": 114,
         "qty": 180,
         "unit": "г",
         "priceUnit": "шт",
-        "weight": "",
-        "url": "https://vkusvill.ru/goods/xmlid/27695",
-        "updated": "",
-        "source": "ВкусВилл, архив карточки сайта (~4 мес.), регион не подтверждён",
+        "weight": "0.18 кг",
+        "url": "https://vkusvill.ru/goods/tvorog-5-27695/",
+        "updated": "2026-12-13",
+        "source": "ВкусВилл MCP, публичный каталог (регион не подтверждён)",
         "store": "ВкусВилл",
         "confirmed": true
       }
@@ -3354,6 +3358,6 @@
     "Бананы": "Рецепты используют очищенный вес. Массовое заполнение цены пропущено до измерения выхода.",
     "Яйца куриные С1": "Выбранные яйца С0; расчёт цены по штукам, КБЖУ старых рецептов не пересчитаны.",
     "Творог 9%": "Выбран творог 5%; КБЖУ старых рецептов не пересчитаны.",
-    "Молоко УХТ 2.5-3.2%": "Первый указанный артикул - основной; второй - альтернатива. Архивные цены не подставляются автоматически."
+    "Молоко УХТ 2.5-3.2%": "Первый указанный артикул - основной (500 мл); второй - альтернатива (MCP масса 1 кг, объём не подтверждён)."
   }
 }
