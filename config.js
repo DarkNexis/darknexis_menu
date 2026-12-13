@@ -1,25 +1,3 @@
-/* ============================================================================
-   КУЛИНАРНАЯ КНИГА АРТЁМА - СЛУЖЕБНЫЕ СЛОВАРИ (config.js)
-   ============================================================================
-   Этот файл отвечает за то, как приложение понимает продукты и интерфейс.
-   Обычно править его не нужно. Стоит заглянуть сюда, только если хочешь
-   добавить свой продукт в каталог запасов, новый тег фильтра или раздел
-   списка покупок. Рецепты живут в соседнем файле recipes.js.
-
-   filterTags - теги фильтра на экране "Рецепты" (recipe.tags ссылаются сюда);
-   shopCats   - разделы списка покупок (раздел конкретному продукту ставит ingCat);
-   ingCat     - "ингредиент рецепта" -> "раздел списка покупок";
-   ing2stock  - "ингредиент рецепта" -> "продукт каталога запасов" (stock):
-                именно эта связка позволяет приложению знать, что уже дома;
-   noBuy      - позиции, которые никогда не попадают в список покупок
-                (вода, кипяток и т.п.);
-   stock      - каталог "Моих запасов": cat (группа), name (название),
-                pack (фасовка/подсказка), usage (в каких рецептах встречается -
-                подсказка для человека, приложение её не читает);
-   tips       - карточки раздела "Памятки" (title + body: массив абзацев);
-   days/slots - дни недели и приёмы пищи для экрана "Меню";
-   targets    - цели КБЖУ по умолчанию (обычный день и воскресенье).
-   ============================================================================ */
 const CONFIG = {
   "filterTags": [
     "быстрый завтрак",
@@ -1337,6 +1315,1855 @@ const CONFIG = {
       "f": 120,
       "c": 600,
       "label": "воскресенье"
+    }
+  },
+  "products57": {
+    "schema": 1,
+    "updated": "2026-12-13",
+    "products": {
+      "Филе куриной грудки / индейки": {
+        "label": "Филе куриной грудки / индейки",
+        "variants": [
+          {
+            "sku": "24950",
+            "name": "Филе грудки цыпленка-бройлера Халяль",
+            "store": "ВкусВилл",
+            "price": 817,
+            "regularPrice": 817,
+            "qty": 1000,
+            "unit": "г",
+            "packGrams": null,
+            "packMl": null,
+            "packCount": null,
+            "weight": "весовой",
+            "priceUnit": "кг",
+            "url": "https://vkusvill.ru/goods/file-grudki-tsyplenka-broylera-khalyal-24950/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 116,
+                "p": 20,
+                "f": 4,
+                "c": null
+              },
+              {
+                "k": 103.2,
+                "p": 23.1,
+                "f": 1.2,
+                "c": null
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [
+              "c"
+            ],
+            "costBlocked": false,
+            "note": ""
+          },
+          {
+            "sku": "23995",
+            "name": "Стейк из филе грудки цыпленка-бройлера",
+            "store": "ВкусВилл",
+            "price": 391,
+            "regularPrice": 391,
+            "qty": 450,
+            "unit": "г",
+            "packGrams": 450,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "450 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/steyk-iz-file-grudki-tsyplenka-broylera-23995/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 116,
+                "p": 20,
+                "f": 4,
+                "c": null
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [
+              "c"
+            ],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Фарш из птицы": {
+        "label": "Фарш индейки",
+        "variants": [
+          {
+            "sku": "37018",
+            "name": "Фарш из индейки, 500 г",
+            "store": "ВкусВилл",
+            "price": 481,
+            "regularPrice": 481,
+            "qty": 500,
+            "unit": "г",
+            "packGrams": 500,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "500 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/farsh-iz-indeyki-37018/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 108.7,
+                "p": 23.8,
+                "f": 1.5,
+                "c": null
+              },
+              {
+                "k": 106.5,
+                "p": 21,
+                "f": 2.5,
+                "c": null
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [
+              "c"
+            ],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Яйца куриные С1": {
+        "label": "Яйца С0",
+        "variants": [
+          {
+            "sku": "115276",
+            "name": "Яйцо куриное С0 белое",
+            "store": "ВкусВилл",
+            "price": 168,
+            "regularPrice": 168,
+            "qty": 10,
+            "unit": "шт",
+            "packGrams": 700,
+            "packMl": null,
+            "packCount": 10,
+            "weight": "700 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s0-beloe-115276/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 135.7,
+                "p": 11.2,
+                "f": 9.3,
+                "c": 1.8
+              },
+              {
+                "k": 157.1,
+                "p": 12.7,
+                "f": 11.5,
+                "c": 0.7
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "Фактически С0, 10 шт.; вес со скорлупой 700/725 г. Съедобная масса одного яйца ориентировочно 60 г, не измерена."
+          },
+          {
+            "sku": "22658",
+            "name": "Яйцо куриное С0",
+            "store": "ВкусВилл",
+            "price": 159,
+            "regularPrice": 159,
+            "qty": 10,
+            "unit": "шт",
+            "packGrams": 725,
+            "packMl": null,
+            "packCount": 10,
+            "weight": "725 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s0-22658/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 157.1,
+                "p": 12.7,
+                "f": 11.5,
+                "c": 0.7
+              },
+              {
+                "k": 135.7,
+                "p": 11.2,
+                "f": 9.3,
+                "c": 1.8
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "Фактически С0, 10 шт.; вес со скорлупой 700/725 г. Съедобная масса одного яйца ориентировочно 60 г, не измерена."
+          }
+        ]
+      },
+      "Молоко УХТ 2.5-3.2%": {
+        "label": "Молоко УХТ 3,2%",
+        "variants": [
+          {
+            "sku": "88784",
+            "name": "Молоко ультрапастеризованное 3.2%, 500 мл",
+            "store": "ВкусВилл",
+            "price": 100,
+            "regularPrice": 100,
+            "qty": 500,
+            "unit": "мл",
+            "packGrams": 513,
+            "packMl": 500,
+            "packCount": 1,
+            "weight": "513 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/moloko-ultrapasterizovannoe-3-2-88784/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 59.6,
+                "p": 3,
+                "f": 3.2,
+                "c": 4.7
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "Фактически 3,2%; 500 мл = 513 г по API, альтернативная упаковка 1000 г (объём не указан)."
+          },
+          {
+            "sku": "35895",
+            "name": "Молоко ультрапастеризованное 3,2%",
+            "store": "ВкусВилл",
+            "price": 150,
+            "regularPrice": 150,
+            "qty": 1000,
+            "unit": "г",
+            "packGrams": 1000,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "1000 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/moloko-ultrapasterizovannoe-3-35895/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 59.6,
+                "p": 3,
+                "f": 3.2,
+                "c": 4.7
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "Фактически 3,2%; 500 мл = 513 г по API, альтернативная упаковка 1000 г (объём не указан)."
+          }
+        ]
+      },
+      "Сливки 20%": {
+        "label": "Сливки 20%",
+        "variants": [
+          {
+            "sku": "122752",
+            "name": "Сливки ультрапастеризованные 20%, 200 мл",
+            "store": "ВкусВилл",
+            "price": 111,
+            "regularPrice": 111,
+            "qty": 200,
+            "unit": "г",
+            "packGrams": 200,
+            "packMl": 200,
+            "packCount": 1,
+            "weight": "200 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/slivki-ultrapasterizovannye-20-122752/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 206,
+                "p": 2.5,
+                "f": 20,
+                "c": 4
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "200 мл на упаковке; API указывает 200 г, приближённо для рецептов в граммах."
+          }
+        ]
+      },
+      "Масло сливочное 82.5%": {
+        "label": "Масло сливочное 82.5%",
+        "variants": [
+          {
+            "sku": "43701",
+            "name": "Масло сливочное 82,5%, 100 г",
+            "store": "ВкусВилл",
+            "price": 163,
+            "regularPrice": 163,
+            "qty": 100,
+            "unit": "г",
+            "packGrams": 100,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "100 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/maslo-slivochnoe-82-43701/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 748.1,
+                "p": 0.6,
+                "f": 82.5,
+                "c": 0.8
+              },
+              {
+                "k": 749.7,
+                "p": 0.8,
+                "f": 82.5,
+                "c": 1
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Творог 9%": {
+        "label": "Творог 5%",
+        "variants": [
+          {
+            "sku": "27695",
+            "name": "Творог 5%, 180 г",
+            "store": "ВкусВилл",
+            "price": 117,
+            "regularPrice": 117,
+            "qty": 180,
+            "unit": "г",
+            "packGrams": 180,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "180 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/tvorog-5-27695/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 117.4,
+                "p": 15,
+                "f": 5,
+                "c": 3.1
+              },
+              {
+                "k": 116.2,
+                "p": 16,
+                "f": 5,
+                "c": 1.8
+              },
+              {
+                "k": 125,
+                "p": 17.3,
+                "f": 5,
+                "c": 2.7
+              },
+              {
+                "k": 117,
+                "p": 15,
+                "f": 5,
+                "c": 3
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "Фактически творог 5%; старый ключ сохранён для совместимости."
+          }
+        ]
+      },
+      "Творожный сливочный сыр": {
+        "label": "Творожный сливочный сыр",
+        "variants": [
+          {
+            "sku": "25169",
+            "name": "Сыр творожный \"Сливочный\", 140 г",
+            "store": "ВкусВилл",
+            "price": 183,
+            "regularPrice": 183,
+            "qty": 140,
+            "unit": "г",
+            "packGrams": 140,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "140 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/syr-tvorozhnyy-slivochnyy-25169/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 199,
+                "p": 7.5,
+                "f": 17,
+                "c": 4
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Сыр гауда": {
+        "label": "Сыр гауда",
+        "variants": [
+          {
+            "sku": "88574",
+            "name": "Сыр \"Гауда\", 200 г",
+            "store": "ВкусВилл",
+            "price": 297,
+            "regularPrice": 297,
+            "qty": 200,
+            "unit": "г",
+            "packGrams": 200,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "200 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/syr-gauda-88574/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 333.3,
+                "p": 25.3,
+                "f": 24.9,
+                "c": 2
+              },
+              {
+                "k": 349.9,
+                "p": 24.7,
+                "f": 27.9,
+                "c": null
+              },
+              {
+                "k": 341.6,
+                "p": 27.8,
+                "f": 25.6,
+                "c": null
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Сыр пармезан": {
+        "label": "Сыр пармезан",
+        "variants": [
+          {
+            "sku": "115018",
+            "name": "Сыр \"Пармезан\" 45% тертый (6 мес.), 90 г",
+            "store": "ВкусВилл",
+            "price": 243,
+            "regularPrice": 243,
+            "qty": 90,
+            "unit": "г",
+            "packGrams": 90,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "90 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/syr-parmezan-45-tertyy-6-mes--115018/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 385.4,
+                "p": 31.1,
+                "f": 29,
+                "c": null
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Сыр чеддер": {
+        "label": "Сыр чеддер",
+        "variants": [
+          {
+            "sku": "88523",
+            "name": "Сыр \"Чеддер\", 200 г",
+            "store": "ВкусВилл",
+            "price": 335,
+            "regularPrice": 335,
+            "qty": 200,
+            "unit": "г",
+            "packGrams": 200,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "200 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/syr-chedder-88523/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 333.6,
+                "p": 26.7,
+                "f": 25.2,
+                "c": null
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Гранола": {
+        "label": "Гранола",
+        "variants": [
+          {
+            "sku": "37589",
+            "name": "Гранола \"Ореховая\"",
+            "store": "ВкусВилл",
+            "price": 261,
+            "regularPrice": 290,
+            "qty": 280,
+            "unit": "г",
+            "packGrams": 280,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "280 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/granola-orekhovaya-37589/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 448.7,
+                "p": 11.6,
+                "f": 18.1,
+                "c": 54
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Лаваш армянский листовой": {
+        "label": "Лаваш армянский листовой",
+        "variants": [
+          {
+            "sku": "21482",
+            "name": "Лаваш \"Армянский\" тандырный, 150 г",
+            "store": "ВкусВилл",
+            "price": 77,
+            "regularPrice": 77,
+            "qty": 150,
+            "unit": "г",
+            "packGrams": 150,
+            "packMl": null,
+            "packCount": 2,
+            "weight": "150 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/lavash-armyanskiy-tandyrnyy-21482/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 261.2,
+                "p": 9.8,
+                "f": 1.2,
+                "c": 52.8
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "150 г: один лист, разрезанный пополам (2 половины по 75 г)."
+          }
+        ]
+      },
+      "Хлеб тостовый / бриоши": {
+        "label": "Хлеб тостовый / бриоши",
+        "variants": [
+          {
+            "sku": "37314",
+            "name": "Изделие х/б \"Бриошь\", нарезка",
+            "store": "ВкусВилл",
+            "price": 143,
+            "regularPrice": 143,
+            "qty": 250,
+            "unit": "г",
+            "packGrams": 250,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "250 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/izdelie-kh-b-briosh-37314/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 259.1,
+                "p": 8.1,
+                "f": 9.1,
+                "c": 36.2
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "250 г, масса одного ломтика не подтверждена."
+          }
+        ]
+      },
+      "Тортильи пшеничные": {
+        "label": "Тортильи пшеничные",
+        "variants": [
+          {
+            "sku": "24852",
+            "name": "Тортилья пшеничная",
+            "store": "ВкусВилл",
+            "price": 87,
+            "regularPrice": 87,
+            "qty": 150,
+            "unit": "г",
+            "packGrams": 150,
+            "packMl": null,
+            "packCount": 5,
+            "weight": "150 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/tortilya-pshenichnaya-24852/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 241.5,
+                "p": 7.2,
+                "f": 5.9,
+                "c": 39.9
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "5 шт. / 150 г, 30 г/шт., диаметр 16 см. Для старых рецептов с крупной лепёшкой сохраняется исходная граммовка; при необходимости взять большой формат."
+          }
+        ]
+      },
+      "Молодой картофель мелкий": {
+        "label": "Молодой картофель мелкий",
+        "variants": [
+          {
+            "sku": "45357",
+            "name": "Картофель бэби",
+            "store": "ВкусВилл",
+            "price": 148,
+            "regularPrice": 148,
+            "qty": 1000,
+            "unit": "г",
+            "packGrams": null,
+            "packMl": null,
+            "packCount": null,
+            "weight": "весовой",
+            "priceUnit": "кг",
+            "url": "https://vkusvill.ru/goods/kartofel-bebi-45357/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 76.8,
+                "p": 2,
+                "f": 0.4,
+                "c": 16.3
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Томаты черри": {
+        "label": "Томаты черри",
+        "variants": [
+          {
+            "sku": "24372",
+            "name": "Томаты черри красные на ветке, 250 г",
+            "store": "ВкусВилл",
+            "price": 217,
+            "regularPrice": 239,
+            "qty": 250,
+            "unit": "г",
+            "packGrams": 250,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "250 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/tomaty-cherri-krasnye-na-vetke-24372/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 15.3,
+                "p": 0.8,
+                "f": 0.1,
+                "c": 2.8
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Бананы": {
+        "label": "Бананы",
+        "variants": [
+          {
+            "sku": "731",
+            "name": "Бананы",
+            "store": "ВкусВилл",
+            "price": 168,
+            "regularPrice": 168,
+            "qty": 1000,
+            "unit": "г",
+            "packGrams": null,
+            "packMl": null,
+            "packCount": null,
+            "weight": "весовой",
+            "priceUnit": "кг",
+            "url": "https://vkusvill.ru/goods/banany-731/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 94.5,
+                "p": 1.5,
+                "f": 0.5,
+                "c": 21
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": true,
+            "note": "Цена за килограмм с кожурой, в рецептах очищенный вес; требуется выход."
+          },
+          {
+            "sku": "57587",
+            "name": "Бананы зеленые",
+            "store": "ВкусВилл",
+            "price": 168,
+            "regularPrice": 168,
+            "qty": 1000,
+            "unit": "г",
+            "packGrams": null,
+            "packMl": null,
+            "packCount": null,
+            "weight": "весовой",
+            "priceUnit": "кг",
+            "url": "https://vkusvill.ru/goods/banany-zelenye-57587/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 94.5,
+                "p": 1.5,
+                "f": 0.5,
+                "c": 21
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": true,
+            "note": "Цена за килограмм с кожурой, в рецептах очищенный вес; требуется выход."
+          }
+        ]
+      },
+      "Кетчуп": {
+        "label": "Кетчуп",
+        "variants": [
+          {
+            "sku": "53817",
+            "name": "Кетчуп \"Томатный\"",
+            "store": "ВкусВилл",
+            "price": 150,
+            "regularPrice": 150,
+            "qty": 350,
+            "unit": "г",
+            "packGrams": 350,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "350 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/ketchup-tomatnyy-53817/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 110,
+                "p": 1.5,
+                "f": 0,
+                "c": 26
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Греческий йогурт": {
+        "label": "Греческий йогурт",
+        "variants": [
+          {
+            "sku": "357143",
+            "name": "Йогурт греческий Teos 2%, 140 г",
+            "price": null,
+            "qty": 140,
+            "unit": "г",
+            "priceUnit": "шт",
+            "weight": "140 г",
+            "url": "https://www.globus.ru/products/jogurt-grecheskij-teos-2-140g-357143_ST",
+            "updated": "",
+            "source": "Глобус, цена не получена",
+            "store": "Глобус",
+            "confirmed": true,
+            "regularPrice": null,
+            "packGrams": 140,
+            "packCount": 1,
+            "nutrients": [
+              {
+                "k": 66.8,
+                "p": 8,
+                "f": 2,
+                "c": 4.2
+              }
+            ],
+            "nutritionSource": "Карточка Teos 2%, 140 г: https://vkusvill.ru/goods/yogurt-teos-grecheskiy-2-140-g-42803/",
+            "costBlocked": false,
+            "note": "Основной Teos 2% из Глобуса; ВкусВилл 2% - альтернатива."
+          },
+          {
+            "sku": "118658",
+            "name": "Йогурт греческий 2%",
+            "store": "ВкусВилл",
+            "price": 73,
+            "regularPrice": 73,
+            "qty": 120,
+            "unit": "г",
+            "packGrams": 120,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "120 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/yogurt-grecheskiy-2-118658/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 66,
+                "p": 8,
+                "f": 2,
+                "c": 4
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "Основной Teos 2% из Глобуса; ВкусВилл 2% - альтернатива."
+          }
+        ]
+      },
+      "Паста из твердых сортов (фузилли, спагетти)": {
+        "label": "Паста Barilla цельнозерновая",
+        "variants": [
+          {
+            "sku": "766790",
+            "name": "Barilla Фузилли цельнозерновые",
+            "price": null,
+            "qty": 450,
+            "unit": "г",
+            "priceUnit": "шт",
+            "weight": "450 г",
+            "url": "https://www.globus.ru/products/makaronnye-izdeliya-barilla-fuzilli-celnozernovye-450g-766790_ST",
+            "updated": "",
+            "source": "Глобус, цена не получена",
+            "store": "Глобус",
+            "confirmed": true,
+            "regularPrice": null,
+            "packGrams": 450,
+            "packCount": 1,
+            "nutrients": [
+              {
+                "k": 350,
+                "p": 13,
+                "f": 2,
+                "c": 67
+              }
+            ],
+            "nutritionSource": "Barilla: https://barilla.ru/product/whole-grain-fusilli/",
+            "costBlocked": false,
+            "note": "Цельнозерновая Barilla, 450 г. Цена Глобуса неизвестна."
+          },
+          {
+            "sku": "766818",
+            "name": "Barilla Спагетти цельнозерновые",
+            "price": null,
+            "qty": 450,
+            "unit": "г",
+            "priceUnit": "шт",
+            "weight": "450 г",
+            "url": "https://www.globus.ru/products/makaronnye-izdeliya-barilla-spagetti-celnozernovye-450g-766818_ST",
+            "updated": "",
+            "source": "Глобус, цена не получена",
+            "store": "Глобус",
+            "confirmed": true,
+            "regularPrice": null,
+            "packGrams": 450,
+            "packCount": 1,
+            "nutrients": [
+              {
+                "k": 350,
+                "p": 13,
+                "f": 2,
+                "c": 67
+              }
+            ],
+            "nutritionSource": "Barilla: https://barilla.ru/product/spaghetti-5-iz-celnogo-zerna/",
+            "costBlocked": false,
+            "note": "Цельнозерновая Barilla, 450 г. Цена Глобуса неизвестна."
+          }
+        ]
+      },
+      "Авокадо": {
+        "label": "Авокадо",
+        "variants": [
+          {
+            "sku": "59282",
+            "name": "Авокадо Хасс «ВВ отборное», шт",
+            "store": "ВкусВилл",
+            "price": 288,
+            "regularPrice": 288,
+            "qty": 1,
+            "unit": "шт",
+            "packGrams": 200,
+            "packGramsApprox": true,
+            "packCount": 1,
+            "edibleGrams": null,
+            "weight": "около 200 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/avokado-khass-vv-otbornoe-59282/",
+            "updated": "2026-12-13",
+            "source": "Данные пользователя, 13.12.2026",
+            "nutrients": [
+              {
+                "k": 174.06,
+                "p": 2,
+                "f": 14.66,
+                "c": 8.53
+              }
+            ],
+            "nutritionSource": "Скриншот пользователя",
+            "costBlocked": true,
+            "note": "Около 200 г целого плода, 288 ₽/шт.; масса мякоти неизвестна. Артикул 21270 больше не предлагается."
+          }
+        ]
+      },
+      "Булочки для бургеров": {
+        "label": "Булочки для бургеров",
+        "variants": [
+          {
+            "sku": "126047",
+            "name": "Булочки для бургера \"Клаб Дуо\", 2 шт",
+            "store": "ВкусВилл",
+            "price": 83,
+            "regularPrice": 83,
+            "qty": 140,
+            "unit": "г",
+            "packGrams": 140,
+            "packMl": null,
+            "packCount": 2,
+            "weight": "140 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/bulochki-dlya-burgera-klab-duo-126047/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 268.7,
+                "p": 9.1,
+                "f": 3.5,
+                "c": 50.2
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "2 шт. / 140 г, 70 г/шт. В рецептах с исходной массой 180/225 г нужны более крупные булочки либо согласованная корректировка."
+          }
+        ]
+      },
+      "Бекон в ломтиках": {
+        "label": "Бекон в ломтиках",
+        "variants": [
+          {
+            "sku": "31952",
+            "name": "Бекон сырокопченый, нарезка",
+            "store": "ВкусВилл",
+            "price": 299,
+            "regularPrice": 299,
+            "qty": 150,
+            "unit": "г",
+            "packGrams": 150,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "150 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/bekon-syrokopchenyy-31952/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 424,
+                "p": 16,
+                "f": 40,
+                "c": null
+              },
+              {
+                "k": 420,
+                "p": 14,
+                "f": 40,
+                "c": 1
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Копченая паприка": {
+        "label": "Копченая паприка",
+        "variants": [
+          {
+            "sku": "104877",
+            "name": "Паприка копчёная красная молотая",
+            "store": "ВкусВилл",
+            "price": 64,
+            "regularPrice": 64,
+            "qty": 15,
+            "unit": "г",
+            "packGrams": 15,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "15 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/paprika-kopchyenaya-krasnaya-molotaya-104877/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 419.8,
+                "p": 15.7,
+                "f": 15.8,
+                "c": 53.7
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Голубика свежая": {
+        "label": "Голубика свежая",
+        "variants": [
+          {
+            "sku": "88589",
+            "name": "Голубика \"ВВ Отборное\", 125 г",
+            "store": "ВкусВилл",
+            "price": 310,
+            "regularPrice": 356,
+            "qty": 125,
+            "unit": "г",
+            "packGrams": 125,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "125 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/golubika-vv-otbornoe-88589/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 34.9,
+                "p": 1,
+                "f": 0.5,
+                "c": 6.6
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Огурцы маринованные": {
+        "label": "Огурцы маринованные",
+        "variants": [
+          {
+            "sku": "70381",
+            "name": "Огурцы маринованные (целые)",
+            "store": "ВкусВилл",
+            "price": 234,
+            "regularPrice": 234,
+            "qty": 680,
+            "unit": "г",
+            "packGrams": 680,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "680 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/ogurtsy-marinovannye-tselye-70381/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 16,
+                "p": 0,
+                "f": 0,
+                "c": 4
+              },
+              {
+                "k": 19.6,
+                "p": null,
+                "f": null,
+                "c": 4.9
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": true,
+            "note": "680 г нетто с возможным маринадом; масса огурцов без жидкости неизвестна."
+          }
+        ]
+      },
+      "Сахар": {
+        "label": "Сахар",
+        "variants": [
+          {
+            "sku": "67632",
+            "name": "Сахар-песок, 1 кг",
+            "store": "ВкусВилл",
+            "price": 93,
+            "regularPrice": 93,
+            "qty": 1000,
+            "unit": "г",
+            "packGrams": 1000,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "1000 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/sakhar-pesok-67632/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 400,
+                "p": 0,
+                "f": 0,
+                "c": 100
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Лук репчатый": {
+        "label": "Лук репчатый",
+        "variants": [
+          {
+            "sku": "605",
+            "name": "Лук репчатый",
+            "store": "ВкусВилл",
+            "price": 68,
+            "regularPrice": 68,
+            "qty": 1000,
+            "unit": "г",
+            "packGrams": null,
+            "packMl": null,
+            "packCount": null,
+            "weight": "весовой",
+            "priceUnit": "кг",
+            "url": "https://vkusvill.ru/goods/luk-repchatyy-605/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 40.2,
+                "p": 1.4,
+                "f": 0.2,
+                "c": 8.2
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Морковь": {
+        "label": "Морковь",
+        "variants": [
+          {
+            "sku": "18735",
+            "name": "Морковь мытая",
+            "store": "ВкусВилл",
+            "price": 97,
+            "regularPrice": 97,
+            "qty": 1000,
+            "unit": "г",
+            "packGrams": null,
+            "packMl": null,
+            "packCount": null,
+            "weight": "весовой",
+            "priceUnit": "кг",
+            "url": "https://vkusvill.ru/goods/morkov-mytaya-18735/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 33.7,
+                "p": 1.3,
+                "f": 0.1,
+                "c": 6.9
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Сгущенное молоко или джем": {
+        "label": "Сгущенное молоко или джем",
+        "variants": [
+          {
+            "sku": "48430",
+            "name": "Молоко сгущенное цельное с сахаром, 100 г",
+            "store": "ВкусВилл",
+            "price": 75,
+            "regularPrice": 75,
+            "qty": 100,
+            "unit": "г",
+            "packGrams": 100,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "100 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/moloko-sgushchennoe-tselnoe-s-sakharom-48430/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 327.7,
+                "p": 6.8,
+                "f": 8.5,
+                "c": 56
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "Два разных топпинга; КБЖУ и цена различаются. Основной вариант - сгущённое молоко."
+          },
+          {
+            "sku": "19028",
+            "name": "Джем клубничный",
+            "store": "ВкусВилл",
+            "price": 164,
+            "regularPrice": 164,
+            "qty": 250,
+            "unit": "г",
+            "packGrams": 250,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "250 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/dzhem-klubnichnyy-19028/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 295.6,
+                "p": 0.3,
+                "f": 0,
+                "c": 73.6
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": "Два разных топпинга; КБЖУ и цена различаются. Основной вариант - сгущённое молоко."
+          }
+        ]
+      },
+      "Молочный шоколад": {
+        "label": "Молочный шоколад",
+        "variants": [
+          {
+            "sku": "124382",
+            "name": "Шоколад молочный \"Повод улыбнуться\"",
+            "store": "ВкусВилл",
+            "price": 274,
+            "regularPrice": 274,
+            "qty": 60,
+            "unit": "г",
+            "packGrams": 60,
+            "packMl": null,
+            "packCount": 1,
+            "weight": "60 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/shokolad-molochnyy-povod-ulybnutsya-124382/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 557.4,
+                "p": 7,
+                "f": 36.2,
+                "c": 50.9
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [],
+            "costBlocked": false,
+            "note": ""
+          }
+        ]
+      },
+      "Кунжутное масло": {
+        "label": "Кунжутное масло",
+        "variants": [
+          {
+            "sku": "17583",
+            "name": "Масло кунжутное, 250 мл",
+            "store": "ВкусВилл",
+            "price": 401,
+            "regularPrice": 401,
+            "qty": 250,
+            "unit": "мл",
+            "packGrams": 250,
+            "packMl": 250,
+            "packCount": 1,
+            "weight": "250 г",
+            "priceUnit": "шт",
+            "url": "https://vkusvill.ru/goods/maslo-kunzhutnoe-17583/",
+            "updated": "2026-12-13",
+            "source": "ВкусВилл CLI, 13.12.2026 (регион не подтверждён)",
+            "nutrients": [
+              {
+                "k": 899.1,
+                "p": null,
+                "f": 99.9,
+                "c": null
+              }
+            ],
+            "nutritionSource": "Карточка ВкусВилл, 13.12.2026",
+            "inferredZero": [
+              "p",
+              "c"
+            ],
+            "costBlocked": false,
+            "note": "250 мл на упаковке, API 250 г. Для пересчёта по массе используется оценочная плотность 0,92 г/мл."
+          }
+        ]
+      }
+    },
+    "notes": {
+      "Авокадо": "Около 200 г целого плода, 288 ₽/шт.; масса мякоти неизвестна. Артикул 21270 больше не предлагается.",
+      "Бананы": "Цена за килограмм с кожурой, в рецептах очищенный вес; требуется выход.",
+      "Огурцы маринованные": "680 г нетто с возможным маринадом; масса огурцов без жидкости неизвестна.",
+      "Готовое запеченное филе грудки": "Домашнее запечённое филе: нужен фактический выход из сырой грудки.",
+      "Яйца куриные С1": "Фактически С0, 10 шт.; вес со скорлупой 700/725 г. Съедобная масса одного яйца ориентировочно 60 г, не измерена.",
+      "Тортильи пшеничные": "5 шт. / 150 г, 30 г/шт., диаметр 16 см. Для старых рецептов с крупной лепёшкой сохраняется исходная граммовка; при необходимости взять большой формат.",
+      "Лаваш армянский листовой": "150 г: один лист, разрезанный пополам (2 половины по 75 г).",
+      "Булочки для бургеров": "2 шт. / 140 г, 70 г/шт. В рецептах с исходной массой 180/225 г нужны более крупные булочки либо согласованная корректировка.",
+      "Хлеб тостовый / бриоши": "250 г, масса одного ломтика не подтверждена.",
+      "Сливки 20%": "200 мл на упаковке; API указывает 200 г, приближённо для рецептов в граммах.",
+      "Кунжутное масло": "250 мл на упаковке, API 250 г. Для пересчёта по массе используется оценочная плотность 0,92 г/мл.",
+      "Творог 9%": "Фактически творог 5%; старый ключ сохранён для совместимости.",
+      "Молоко УХТ 2.5-3.2%": "Фактически 3,2%; 500 мл = 513 г по API, альтернативная упаковка 1000 г (объём не указан).",
+      "Сгущенное молоко или джем": "Два разных топпинга; КБЖУ и цена различаются. Основной вариант - сгущённое молоко.",
+      "Греческий йогурт": "Основной Teos 2% из Глобуса; ВкусВилл 2% - альтернатива.",
+      "Паста из твердых сортов (фузилли, спагетти)": "Цельнозерновая Barilla, 450 г. Цена Глобуса неизвестна."
+    },
+    "reference": {
+      "Овсяные хлопья": {
+        "k": 370,
+        "p": 13,
+        "f": 7,
+        "c": 60,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Арахисовая паста 100%": {
+        "k": 590,
+        "p": 25,
+        "f": 50,
+        "c": 18,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Ягоды замороженные (вишня, клубника, черника)": {
+        "k": 50,
+        "p": 0.8,
+        "f": 0.4,
+        "c": 11,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Креатин моногидрат": {
+        "k": 0,
+        "p": 0,
+        "f": 0,
+        "c": 0,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Огурцы гладкие": {
+        "k": 15,
+        "p": 0.7,
+        "f": 0.1,
+        "c": 3.6,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Оливковое масло для жарки": {
+        "k": 884,
+        "p": 0,
+        "f": 100,
+        "c": 0,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Оливковое масло для салатов": {
+        "k": 884,
+        "p": 0,
+        "f": 100,
+        "c": 0,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Чеснок гранулированный": {
+        "k": 331,
+        "p": 16.6,
+        "f": 0.7,
+        "c": 72.7,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Соль": {
+        "k": 0,
+        "p": 0,
+        "f": 0,
+        "c": 0,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Черный молотый перец": {
+        "k": 251,
+        "p": 10.4,
+        "f": 3.3,
+        "c": 64,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Рис круглозерный или жасмин": {
+        "k": 360,
+        "p": 7,
+        "f": 0.7,
+        "c": 79,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Соевый соус легкий": {
+        "k": 53,
+        "p": 8,
+        "f": 0.6,
+        "c": 5,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Кунжут (семена)": {
+        "k": 573,
+        "p": 17.7,
+        "f": 49.7,
+        "c": 23.4,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Томатная паста": {
+        "k": 82,
+        "p": 4.3,
+        "f": 0.5,
+        "c": 19,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Чеснок свежий": {
+        "k": 149,
+        "p": 6.36,
+        "f": 0.5,
+        "c": 33.1,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Итальянские травы": {
+        "k": 270,
+        "p": 10,
+        "f": 5,
+        "c": 50,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Приправа карри": {
+        "k": 325,
+        "p": 14,
+        "f": 14,
+        "c": 56,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Горчица": {
+        "k": 66,
+        "p": 4,
+        "f": 4,
+        "c": 6,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Салатный микс": {
+        "k": 20,
+        "p": 1.5,
+        "f": 0.3,
+        "c": 3,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Брокколи замороженная": {
+        "k": 34,
+        "p": 2.8,
+        "f": 0.4,
+        "c": 6.6,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Перец резаный замороженный": {
+        "k": 28,
+        "p": 1,
+        "f": 0.3,
+        "c": 6,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Стручковая фасоль замороженная": {
+        "k": 31,
+        "p": 1.8,
+        "f": 0.2,
+        "c": 7,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Имбирь свежий (корень)": {
+        "k": 80,
+        "p": 1.8,
+        "f": 0.8,
+        "c": 17.8,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Гречка": {
+        "k": 343,
+        "p": 13.3,
+        "f": 3.4,
+        "c": 71.5,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Корица молотая": {
+        "k": 247,
+        "p": 4,
+        "f": 1.2,
+        "c": 80.6,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Мед": {
+        "k": 304,
+        "p": 0.3,
+        "f": 0,
+        "c": 82.4,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Яблоки крепкие кисло-сладкие": {
+        "k": 52,
+        "p": 0.3,
+        "f": 0.2,
+        "c": 13.8,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Зира": {
+        "k": 375,
+        "p": 17.8,
+        "f": 22.3,
+        "c": 44.2,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Кускус": {
+        "k": 376,
+        "p": 12.8,
+        "f": 0.6,
+        "c": 77.4,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Зеленый горошек замороженный": {
+        "k": 81,
+        "p": 5.4,
+        "f": 0.4,
+        "c": 14.5,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Рисовая лапша": {
+        "k": 364,
+        "p": 6,
+        "f": 0.6,
+        "c": 80,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Булгур": {
+        "k": 342,
+        "p": 12.3,
+        "f": 1.3,
+        "c": 75.9,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Шпинат замороженный": {
+        "k": 23,
+        "p": 2.9,
+        "f": 0.4,
+        "c": 3.6,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Мука пшеничная": {
+        "k": 364,
+        "p": 10.3,
+        "f": 1,
+        "c": 76.3,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Груши крепкие": {
+        "k": 57,
+        "p": 0.4,
+        "f": 0.1,
+        "c": 15.2,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Удон (пшеничная лапша)": {
+        "k": 350,
+        "p": 11,
+        "f": 1.5,
+        "c": 73,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Кукуруза замороженная": {
+        "k": 86,
+        "p": 3.2,
+        "f": 1.2,
+        "c": 19,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Зерна кукурузы для попкорна": {
+        "k": 375,
+        "p": 11,
+        "f": 4.3,
+        "c": 74,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Лимон": {
+        "k": 22,
+        "p": 0.4,
+        "f": 0.2,
+        "c": 6.9,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Картофельный крахмал": {
+        "k": 350,
+        "p": 0,
+        "f": 0,
+        "c": 87,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Апельсин": {
+        "k": 47,
+        "p": 0.9,
+        "f": 0.1,
+        "c": 11.8,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Перец сладкий свежий": {
+        "k": 31,
+        "p": 1,
+        "f": 0.3,
+        "c": 6,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Разрыхлитель теста": {
+        "k": 53,
+        "p": 0,
+        "f": 0,
+        "c": 28,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Панировочные сухари панко": {
+        "k": 370,
+        "p": 12,
+        "f": 4,
+        "c": 72,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Моцарелла": {
+        "k": 250,
+        "p": 18,
+        "f": 19,
+        "c": 2,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Моцарелла для пиццы": {
+        "k": 280,
+        "p": 24,
+        "f": 20,
+        "c": 2,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Фета": {
+        "k": 265,
+        "p": 14,
+        "f": 21,
+        "c": 4,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Пломбир с коротким составом": {
+        "k": 230,
+        "p": 4,
+        "f": 15,
+        "c": 20,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Слоеное тесто замороженное": {
+        "k": 400,
+        "p": 6,
+        "f": 25,
+        "c": 38,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Печенье песочное (типа Юбилейного)": {
+        "k": 460,
+        "p": 7,
+        "f": 16,
+        "c": 70,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Соус терияки": {
+        "k": 100,
+        "p": 4,
+        "f": 0,
+        "c": 20,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Устричный соус": {
+        "k": 100,
+        "p": 1,
+        "f": 0,
+        "c": 23,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Соус барбекю": {
+        "k": 160,
+        "p": 1,
+        "f": 0.5,
+        "c": 39,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Соус тонкацу": {
+        "k": 130,
+        "p": 1,
+        "f": 0,
+        "c": 31,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Паста кочудян": {
+        "k": 220,
+        "p": 5,
+        "f": 2,
+        "c": 45,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Японский карри (кубики или паста)": {
+        "k": 500,
+        "p": 7,
+        "f": 30,
+        "c": 50,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Картофель фри замороженный": {
+        "k": 160,
+        "p": 3,
+        "f": 6,
+        "c": 24,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Какао с сахаром (Несквик)": {
+        "k": 380,
+        "p": 4,
+        "f": 3,
+        "c": 82,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Kinder": {
+        "k": 566,
+        "p": 8.7,
+        "f": 35,
+        "c": 53.5,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      },
+      "Морская капуста": {
+        "k": 45,
+        "p": 1.5,
+        "f": 2,
+        "c": 5,
+        "source": "Типовая ориентировочная оценка 5.7; конкретная упаковка не подтверждена"
+      }
     }
   }
 };
