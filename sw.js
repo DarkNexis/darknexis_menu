@@ -1,5 +1,5 @@
 /* Кулинарная книга: офлайн-кэш */
-const CACHE = 'ration-v68';
+const CACHE = 'ration-v69';
 const PHOTO_CACHE = 'ration-photos-v1';
 const PHOTO_MAX = 64;
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',

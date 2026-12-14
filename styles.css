@@ -921,3 +921,15 @@ input.port-val{width:55px;min-width:0;min-height:40px;background:transparent;bor
   .port-ctl .port-base br{display:none}
   .port-ctl .port-base{display:flex;justify-content:flex-end;gap:4px}
 }
+
+/* Подача и оценка времени для выбранных порций */
+.serving-line,.service-time{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:10px 0;color:var(--ink2);font-size:14px}
+.serving-line select{flex:1;min-width:0;max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;min-height:44px;text-overflow:ellipsis}
+.serving-line>span{font-weight:700}
+.serving-line select[data-share]{flex:0 1 180px;font-size:16px}
+.service-time{font-variant-numeric:tabular-nums;line-height:1.45}
+.service-time b{color:var(--terra)}
+.serving-menu{margin:4px 0;max-width:100%}
+.serving-menu select{min-height:40px}
+@media(max-width:480px){.serving-line select[data-share]{flex:1 0 100%;font-size:16px}.serving-line select{max-width:100%}}
+@media print{.serving-line select{border:0;appearance:none;color:#222;background:white}.service-time b{color:#222}}
