@@ -641,3 +641,81 @@ button.num:hover{background:var(--terra); color:#fff}
   .panel[data-recipe] .rgrid{display:block}
   .panel[data-recipe] .steps li{break-inside:avoid}
 }
+
+/* Меню, закупки и совместная готовка */
+.week-box,.plan-box,.box-plan{box-shadow:var(--shadow-sm)}
+.week-box .cook-section-head{align-items:flex-start}
+.week-options{flex:0 1 auto;max-width:100%}
+.week-options summary,.plan-row summary{cursor:pointer;color:var(--terra-dark);font-weight:750}
+.week-options summary{font-size:14px;padding-block:4px;text-align:right}
+.week-options[open]{flex-basis:100%}
+.week-options[open] summary{text-align:left}
+.week-options>div,.week-switch,.week-grid,.box-inputs,.plan-stats{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.week-switch,.box-inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.week-options label,.box-inputs>*{font-size:13px;font-weight:700;color:var(--ink2)}
+.week-options select,.box-inputs input,.box-inputs strong{display:block;width:100%;margin-top:5px;font-size:16px;min-height:42px}
+.box-inputs strong{display:flex;align-items:center;justify-content:center;background:var(--panel2);border-radius:9px}
+.week-group{background:var(--panel2);padding:10px 12px;border-radius:12px}
+.week-group>div{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.week-group>div+div{margin-top:8px}
+.week-group span,.week-choice small,.plan-row small{display:block;color:var(--ink2);font-size:13px;font-weight:500;line-height:1.45}
+.week-group .btn{flex:auto}
+.week-switch .btn,.week-group .btn{padding:9px 5px;line-height:1.3;min-height:42px;white-space:normal}
+.week-box .set-hint,.plan-box .set-hint,.box-plan .set-hint{margin:8px 0 0;color:var(--ink2);font-size:13px}
+.week-choices{padding:8px 18px}
+.week-choice{display:flex;align-items:flex-start;gap:12px;padding:12px 0;cursor:pointer;overflow-wrap:anywhere}
+.week-choice+.week-choice,.box-lot,.plan-row{border-top:1px solid var(--line)}
+.week-choice input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--terra)}
+.week-choice:has(:disabled){opacity:.7}
+.sitem .nm,.sitem .qty,.box-lot,.plan-row{overflow-wrap:anywhere}
+.sitem .qty{white-space:normal;max-width:32%;text-align:right}
+.pack-line{display:block;margin-top:3px;color:var(--terra-dark);font-weight:700;font-size:12px;line-height:1.4}
+.box-lot{padding:10px 0;font-size:14px;margin-top:10px}
+.box-lot>b{display:block;margin-bottom:8px}
+.box-inputs{margin-bottom:10px}
+.box-totals,.plan-stats{padding:10px;border-radius:9px;background:var(--terra-soft);color:var(--terra-dark);font-weight:750;font-size:14px;margin-bottom:8px}
+.plan-stats{grid-template-columns:1fr auto;align-items:center}
+.plan-stats span{font-size:13px}
+.plan-row{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:start;gap:10px;margin-top:12px;padding-top:12px}
+.plan-minute{background:var(--okbg);color:var(--ok);font-size:13px;font-weight:800;text-align:center;border-radius:8px;padding:5px}
+.plan-row details[open] summary{margin-bottom:8px}
+.plan-row summary{color:var(--ink);font-size:15px;line-height:1.45}
+.plan-row summary small{margin-top:3px}
+.plan-row .cook-step{font-size:14px}
+@media(max-width:740px){
+  .week-grid{grid-template-columns:1fr}
+  .week-group{padding:9px}
+  .week-switch .btn,.week-group .btn{font-size:13px}
+  .plan-row{grid-template-columns:68px minmax(0,1fr);gap:8px}
+  .plan-row details[open] .cook-step,.plan-row details[open] .quantity-hint{margin-left:-76px}
+  .plan-minute{font-size:12px}
+  .week-box,.plan-box,.box-plan{padding:12px}
+}
+@media print{
+  .week-box,.plan-box .btn,.plan-box .pref-row,.box-plan .pref-row{display:none!important}
+  .plan-box,.box-plan,.box-lot,.plan-row,.sitem{box-shadow:none;break-inside:avoid}
+  .plan-row details:not([open])>summary{display:block}
+  .plan-row summary,.plan-row small,.box-totals,.plan-stats,.pack-line,.sitem .qty{color:black}
+}
+.addrow input{min-width:0}
+.week-group .btn,.week-switch .btn{justify-content:center;text-align:center}
+.week-buy-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.week-buy-summary .btn{flex:none;padding-inline:12px}
+.week-buy-summary .set-hint{margin:0}
+.week-buy-note{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.week-buy-note small{display:block;color:var(--ink2)}
+.week-buy-note:last-child{border:0}
+.plan-box,.box-plan{scroll-margin-top:124px}
+.plan-box .pref-row input,.box-plan .pref-row input{width:19px;height:19px;flex:none;accent-color:var(--terra)}
+@media(max-width:410px){
+  .topbar-in{gap:6px;padding:8px 10px}
+  .top-actions{gap:5px}
+  .top-actions .btn{padding:9px}
+  .brand{gap:7px;min-width:0}
+  .brand-mark{display:none}
+  .brand-name{font-size:14px}
+  .brand-sub{font-size:10px;overflow-wrap:anywhere}
+  .week-buy-summary{flex-wrap:wrap}
+  #cookDock{max-width:calc(100% - 12px)}
+  #cookDock button{padding-inline:7px;font-size:12px}
+}

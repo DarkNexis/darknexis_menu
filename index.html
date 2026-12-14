@@ -25,7 +25,7 @@
       <div class="brand-mark serif">К</div>
       <div>
         <div class="brand-name">Кулинарная книга</div>
-        <div class="brand-sub" id="brandSub">Мой рацион&nbsp;·&nbsp;издание 5.5</div>
+        <div class="brand-sub" id="brandSub">Мой рацион&nbsp;·&nbsp;издание 5.9</div>
       </div>
     </div>
     <nav class="nav-desktop" id="navDesktop"></nav>
@@ -82,6 +82,7 @@
   <section class="view" id="view-menu">
     <div class="view-title serif">Меню на неделю</div>
     <div class="view-sub" id="menuSub"></div>
+    <div id="weekMenu"></div>
     <div id="menuList"></div>
     <div class="shop-toolbar" style="margin-top:16px">
       <button class="btn btn-ghost" data-action="open-stats" id="statBtn"></button>
@@ -96,6 +97,7 @@
   <section class="view" id="view-shop">
     <div class="view-title serif">Список покупок</div>
     <div class="view-sub" id="shopSub"></div>
+    <div id="weekShop"></div>
     <div class="addrow">
       <input id="manualItem" type="text" placeholder="Добавить свою позицию, например: свечи для торта...">
       <button class="btn btn-primary" data-action="add-manual" id="addManualBtn"></button>
@@ -132,7 +134,7 @@
 </main>
 
 <button class="cook-return" id="cookReturn" data-action="go" data-view="cook" hidden></button>
-<div class="cook-dock" id="cookDock" hidden><button data-action="cook-jump" data-target="dishes">Блюда</button><button data-action="cook-jump" data-target="timers" id="cookDockTimer">Таймеры</button></div>
+<div class="cook-dock" id="cookDock" hidden><button data-action="cook-overview" id="cookOverview" hidden>План</button><button data-action="cook-jump" data-target="dishes">Блюда</button><button data-action="cook-jump" data-target="timers" id="cookDockTimer">Таймеры</button></div>
 <nav class="bottomnav"><div class="bn-in" id="bottomNav"></div></nav>
 
 <div class="modal-root" id="modalRoot"></div>

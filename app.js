@@ -74,7 +74,7 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.8';
+const APP_VERSION = '5.9';
 const RECIPE_PHOTOS = Object.freeze({
   "З-38": {
     "file": "images/recipes/zav-38.webp",
@@ -1648,7 +1648,7 @@ function storageHTML(r){
 }
 function storagePlanHTML(c){
   const rules=c.dishes.map(d=>storageRule(d.recipe)),hours=Math.min(...rules.map(a=>a.hours)),restricted=rules.some(a=>!a.reviewed||['fresh','cold','frozen','component'].includes(a.kind));
-  const n=c.containers,eat=Number.isInteger(c.storageEat)?Math.min(n,c.storageEat):null;
+  const n=boxCount(c),eat=Number.isInteger(c.storageEat)?Math.min(n,c.storageEat):null;
   if(rules.some(a=>a.kind==='frozen'||a.kind==='fresh'))return '<section class="cook-box"><h2>План хранения</h2><p class="set-hint">В сессии есть блюда для свежей сборки или подачи замороженными. Не раскладывай их все на несколько дней как готовые порции. Храни подходящие компоненты отдельно по правилам карточек, остальные приготовь перед едой. Для полностью приготовленных горячих блюд добавь их в отдельную сессию для расчёта плана.</p></section>';
   return '<section class="cook-box"><h2>План хранения</h2><p class="set-hint">Для общей готовки используй самый короткий ориентир: '+hours+' ч при ≤ +4 °C. Это верхняя граница при правильном охлаждении, не гарантия безопасности.'+(restricted?' Часть блюд лучше собирать свежими / хранить компоненты отдельно; см. карточки.':'')+'</p><label class="ed-l">Сколько контейнеров съешь в пределах '+hours+' ч с момента готовки?</label><input type="number" class="inp" min="0" max="'+n+'" step="1" value="'+(eat??'')+'" placeholder="Укажи число" data-cook-field="storageEat"><label class="pref-row"><input type="checkbox" data-cook-field="storageFreeze"'+(c.storageFreeze?' checked':'')+'> Готов замораживать поздние порции</label>'+(eat===null?'<p class="set-hint">Укажи число с учётом времени ужина и обеда, а не только дней недели.</p>':'<p><b>Холодильник: '+eat+' из '+n+'</b></p>'+(n===eat?'<p class="set-hint">Запланированные порции укладываются в указанный верхний предел; соблюдай отдельные правила карточек.</p>':c.storageFreeze?'<p><b>Поздние порции: '+(n-eat)+'</b> - '+(restricted?'замораживай только подходящие компоненты; остальные готовь позже.':'заморозь в день готовки.')+'</p>':'<p class="pkg-hint capacity-warn"><b>'+ (n-eat)+' порций выходят за срок.</b> Уменьши закладку, приготовь следующую партию позже или заморозь подходящие компоненты.</p>'))+'<p class="set-hint">На работу - термосумка с холодом, затем холодильник. Используй контейнеры с маркировкой для заморозки / микроволновки.</p></section>';
 }
@@ -1657,12 +1657,13 @@ function storagePlanHTML(c){
 const LS_KEY = 'cookbook-artem-v3';
 function defaultState(){
   return {
-    fav:{}, cooked:{}, stock:{}, prices:Object.create(null), menu:{}, shopCustom:[], shopExtra:[], shopDone:{}, openDays:{}, shopHide:{}, skipStock:true, stockFilter:'all', customStock:[], cookLog:[],
+    week:weekSettings(), fav:{}, cooked:{}, stock:{}, prices:Object.create(null), menu:{}, shopCustom:[], shopExtra:[], shopDone:{}, openDays:{}, shopHide:{}, skipStock:true, stockFilter:'all', customStock:[], cookLog:[],
     settings:{availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[], photoMode:'both', catalogMode:'list', excludedProducts:[], exclusionsEnabled:true, panLiters:{}, packGrams:{}, productVariants:{}, hiddenPrices:[]},
     recipes:null, customBooks:[], deletedNums:[], targets:null, seedVersion:null, cooking:emptyCooking()
   };
 }
 function migrateState(d){
+  d.week=weekSettings(d.week);
   d.cooking=normalizeCooking(d.cooking);
   d.prices=normalizePriceCatalog(d.prices);
   d.settings = Object.assign({availSort:false, name:'', theme:'light', breakfastMode:'mixed', sharedDays:[], photoMode:'both', catalogMode:'list', excludedProducts:[], exclusionsEnabled:true, panLiters:{}, packGrams:{}}, d.settings || {});
@@ -1816,8 +1817,7 @@ function navCounts(){
   return {menu: menuCnt, shop: shopPendingCount(), cook:S.cooking.dishes.length};
 }
 function shopPendingCount(){
-  const items = computeShop();
-  return items.reduce((n,it)=> n + (S.shopDone[it.key] ? 0 : 1), 0);
+  return computeShop(0).filter(it=>!it.done).length;
 }
 function renderNav(){
   const c = navCounts();
@@ -2689,7 +2689,144 @@ function dishBuyBadge(r){
   const names = [...av.out.map(n=>n+' (нет)'),...av.low.map(n=>n+' (мало)'),...av.unset.map(n=>n+' (не отмечено)'),...av.unlinked.map(n=>n+' (не привязан)')].join(', ');
   return '<button class="buybadge" data-action="dish-buy" data-num="'+r.num+'" title="Нет, мало или неизвестно в запасах: ' + esc(names) + '. Нажми, чтобы открыть покупки из меню">проверь' + NBSP + av.missing + '</button>';
 }
+/* Две закупки на семь дней. Границы относятся к меню, а не к срокам хранения. */
+function weekSettings(value){
+  const first=DAY_IDS.includes(value?.first)?value.first:'mon';
+  const second=DAY_IDS.includes(value?.second)&&value.second!==first?value.second:DAY_IDS[(DAY_IDS.indexOf(first)+3)%7];
+  return {first,second,view:[1,2].includes(value?.view)?value.view:0};
+}
+function cycleDays(id){
+  const i=DAY_IDS.indexOf(S.week.first),days=DAY_IDS.slice(i).concat(DAY_IDS.slice(0,i));
+  const split=days.indexOf(S.week.second);
+  return id===1?days.slice(0,split):id===2?days.slice(split):days;
+}
+function cycleLabel(id){
+  if(!id)return 'Вся неделя';
+  const names=cycleDays(id).map(d=>DAY_NAMES[DAY_IDS.indexOf(d)]);
+  return names.length===1?names[0]:names[0]+' - '+names.at(-1);
+}
+function weekEntries(){
+  const groups=[1,2].map(id=>({id,menu:[],extra:[],manual:[]}));
+  const planned=new Set();
+  for(const g of groups)for(const day of cycleDays(g.id))for(const slot of SLOT_IDS){
+    for(const row of S.menu[day]?.slots?.[slot]||[]){
+      if(row.t!=='r')continue;
+      planned.add(row.n);
+      g.menu.push({num:row.n,p:row.p??1,day,slot});
+    }
+  }
+  for(const x of S.shopExtra)if(!planned.has(x.num))groups[x.cycle===2?1:0].extra.push(x);
+  for(const x of S.shopCustom)groups[x.cycle===2?1:0].manual.push(x);
+  return groups;
+}
+function cycleRecipes(group){
+  const byNum=new Map();
+  for(const x of group.menu.concat(group.extra)){
+    const r=REC_BY_NUM[x.num];if(!r?.ingredients)continue;
+    const entry=byNum.get(x.num)||{r,p:0,days:new Set()};
+    entry.p=Number((entry.p+(x.p??r.portionsBase??1)).toPrecision(14));
+    entry.days.add(x.day?DAY_NAMES[DAY_IDS.indexOf(x.day)]:'Из покупок');
+    byNum.set(x.num,entry);
+  }
+  return [...byNum.values()];
+}
+function weekOptions(){
+  const select=(key,label)=>'<label>'+label+'<select class="sel" data-week="'+key+'">'+
+    DAY_IDS.map((day,i)=>'<option value="'+day+'"'+(S.week[key]===day?' selected':'')+'>'+DAY_NAMES[i]+'</option>').join('')+'</select></label>';
+  return '<details class="week-options"><summary>Изменить дни</summary><div>'+select('first','1-я группа с')+select('second','2-я группа с')+'</div>'+
+    '<p class="set-hint">Выбери начало каждой группы. При совпадении дни меняются местами. Срок хранения смотри в карточке блюда.</p></details>';
+}
+function weekPanel(shop){
+  const groups=weekEntries();
+  const header='<div class="cook-section-head"><h2>'+(shop?'Когда покупать':'Две готовки в неделю')+'</h2>'+weekOptions()+'</div>';
+  if(shop)return '<section class="cook-box week-box">'+header+'<div class="week-switch">'+[0,1,2].map(id=>
+    '<button class="btn '+(id===S.week.view?'btn-primary':'btn-ghost')+'" data-action="week-shop" data-cycle="'+id+'" aria-pressed="'+(id===S.week.view)+'">'+cycleLabel(id)+'</button>').join('')+
+    '</div><div class="week-buy-summary"><p class="set-hint">Свои позиции и рецепты вне меню идут в закупку «'+cycleLabel(S.week.view||1)+'».</p>'+
+    (S.week.view?'<button class="btn btn-soft" data-action="week-pick" data-cycle="'+S.week.view+'">Выбрать блюда</button>':'')+'</div></section>';
+  return '<section class="cook-box week-box">'+header+'<div class="week-grid">'+groups.map(g=>{
+    const rows=cycleRecipes(g);
+    return '<div class="week-group"><div><strong>'+cycleLabel(g.id)+'</strong><span>Блюд: '+rows.length+'</span></div>'+
+      '<div><button class="btn btn-soft" data-action="week-pick" data-cycle="'+g.id+'">Выбрать блюда</button>'+
+      '<button class="btn btn-ghost" data-action="week-shop" data-cycle="'+g.id+'">Покупки</button></div></div>';
+  }).join('')+'</div><p class="set-hint">Объедини одинаковые блюда за несколько дней в одну готовку. Раскладка по дням не задаёт срок хранения.</p></section>';
+}
+function changeWeek(t){
+  const key=t.dataset.week,other=key==='first'?'second':'first',v=t.value;
+  if(!['first','second'].includes(key)||!DAY_IDS.includes(v))return;
+  if(S.week[other]===v)S.week[other]=S.week[key];
+  S.week[key]=v;
+  saveCooking();renderAll();
+  const opt=document.querySelector('.view.active .week-options');if(opt)opt.open=true;
+}
+function openCyclePicker(id){
+  hideToast();
+  const rows=cycleRecipes(weekEntries()[id-1]);
+  const list=rows.map(({r,p,days},i)=>{
+    const current=S.cooking.dishes.find(d=>d.recipe.num===r.num);
+    const reason=current?'Уже в готовке · '+quantityNumber(current.p)+' порц.':recipeExcluded(r).length?'Есть исключённые продукты':!Number.isFinite(portionNumber(p))?'Раздели на меньшие партии':'';
+    return '<label class="week-choice"><input type="checkbox" data-choice="'+i+'"'+(reason?' disabled':'')+'><span><b>'+esc(r.title)+'</b>'+
+      '<small>'+esc([...days].join(', '))+' · '+quantityNumber(p)+' порц.'+(reason?' · '+esc(reason):batchRating(r)==='low'?' · лучше готовить перед едой':'')+'</small></span></label>';
+  }).join('');
+  openModal('<div class="panel small" data-cycle-picker="'+id+'"><div class="panel-head"><div class="htxt"><div class="panel-title">Готовка · '+cycleLabel(id)+'</div><div class="panel-sub">Порции взяты из меню и дополнительных покупок. Текущие блюда и таймеры сохранятся.</div></div><button class="close-x" data-action="close">'+I('x',17)+'</button></div>'+
+    '<div class="panel-body week-choices">'+(list||'<p>На эти дни пока нет рецептов. Добавь их в меню или в покупки из карточки.</p>')+'</div>'+
+    '<div class="panel-foot"><button class="btn btn-ghost" data-action="week-recipes">К рецептам</button>'+(rows.length?'<button class="btn btn-primary" data-action="week-start">Добавить в готовку</button>':'')+'</div></div>',{center:true});
+}
+function startCycle(el){
+  const panel=el.closest('[data-cycle-picker]'),id=Number(panel.dataset.cyclePicker);
+  const all=cycleRecipes(weekEntries()[id-1]);
+  const rows=Array.from(panel.querySelectorAll('input:checked:not(:disabled)'),t=>all[Number(t.dataset.choice)]);
+  const c=S.cooking;
+  if(!rows.length){toast('Выбери хотя бы одно блюдо');return;}
+  if(rows.length+c.dishes.length>30){toast('Не больше 30 блюд в одной готовке');return;}
+  if(rows.some(x=>!x||!Number.isFinite(portionNumber(x.p))||recipeExcluded(x.r).length||c.dishes.some(d=>d.recipe.num===x.r.num))){
+    toast('Проверь выбранные блюда и порции');return;
+  }
+  const active=c.active;
+  for(const {r,p} of rows)addCookingDish(c,r,p,cookingId());
+  c.active=active||c.dishes[0].id;
+  c.planOpen=c.dishes.length>1;
+  unlockCookAudio();saveCooking();closeAllModals();go('cook');
+}
+function weekAction(a,el){
+  const id=Number(el.dataset.cycle);
+  if(a==='week-save-shop'&&[1,2].includes(id))return buyCooking(id);
+  if(a==='week-start')return startCycle(el);
+  if(a==='week-recipes'){closeAllModals();go('recipes');return;}
+  if(a==='week-pick'&&[1,2].includes(id))return openCyclePicker(id);
+  if(a==='week-shop'&&[0,1,2].includes(id)){closeAllModals();S.week.view=id;saveCooking();go('shop');}
+}
+// Покупки из уже набранной готовки без повторного ввода меню.
+function cookingShoppingRows(){
+  const planned=new Set(weekEntries().flatMap(g=>g.menu.map(x=>x.num)));
+  return S.cooking.dishes.map(d=>{
+    const num=d.recipe.num,r=REC_BY_NUM[num],extra=S.shopExtra.find(e=>e.num===num);
+    let note='';
+    if(!r?.ingredients)note='Карточки уже нет в сборнике';
+    else if(planned.has(num))note='Уже учтено по порциям из меню';
+    else if(extra)note='В покупках · '+cycleLabel(extra.cycle===2?2:1)+' · '+quantityNumber(extra.p??r.portionsBase)+' порц.';
+    else if(recipeExcluded(r).length)note='Есть исключённые продукты';
+    else if(r.portionsBase!==d.recipe.portionsBase||ingredientQuantityKey(cookingSnapshot(r))!==ingredientQuantityKey(d.recipe))note='Состав в карточке изменился';
+    return {num,title:d.recipe.title,p:d.p,note};
+  });
+}
+function openCookingShop(){
+  hideToast();
+  const rows=cookingShoppingRows(),count=rows.filter(x=>!x.note).length;
+  openModal('<div class="panel small"><div class="panel-head"><div class="htxt"><div class="panel-title">Покупки из готовки</div>'+
+    '<div class="panel-sub">Блюд к добавлению: '+count+'. Существующие позиции и порции из меню сохранятся.</div></div>'+
+    '<button class="close-x" data-action="close">'+I('x',17)+'</button></div><div class="panel-body week-choices">'+
+    rows.map(x=>'<div class="week-buy-note"><b>'+esc(x.title)+'</b><small>'+esc(x.note||'Добавить · '+quantityNumber(x.p)+' порц.')+'</small></div>').join('')+
+    '</div><div class="panel-foot">'+(count?[1,2].map(id=>'<button class="btn btn-soft" data-action="week-save-shop" data-cycle="'+id+'">Добавить · '+cycleLabel(id)+'</button>').join(''):
+    '<button class="btn btn-soft" data-action="week-shop" data-cycle="0">Открыть покупки</button>')+'</div></div>',{center:true});
+}
+function buyCooking(id){
+  const fresh=cookingShoppingRows().filter(x=>!x.note);
+  for(const x of fresh)S.shopExtra.push({num:x.num,p:x.p,cycle:id});
+  S.week.view=id;saveCooking();closeAllModals();go('shop');
+}
+
 function renderMenu(){
+  const panel=$('#weekMenu');if(panel)panel.innerHTML=weekPanel(false);
   const TT = targets();
   const TODAY = todayDayId();
   $('#menuSub').textContent = 'Сегодня ' + new Date().toLocaleDateString('ru-RU', {weekday:'long', day:'numeric', month:'long'}) + '. Собери приёмы пищи на неделю - калории и БЖУ посчитаются против целей. Цели правятся в настройках: обычный день ' + fmtN(TT.norm.k) + ' ккал (Б ' + fmtN(TT.norm.p) + ' / Ж ' + fmtN(TT.norm.f) + ' / У ' + fmtN(TT.norm.c) + '), воскресенье ' + fmtN(TT.sun.k) + ' ккал (Б ' + fmtN(TT.sun.p) + ' / Ж ' + fmtN(TT.sun.f) + ' / У ' + fmtN(TT.sun.c) + ').';
@@ -2811,7 +2948,8 @@ function parseAmount(a){
   let unit = (m[2] || 'шт').trim().toLowerCase();
   // Скобки с пояснением не меняют единицу измерения.
   unit = unit.replace(/^(г|мл|шт)\.?\s*\([^()]*\)$/u, '$1');
-  if(unit === 'г' || unit === 'г.') unit = 'г';
+  if(unit==='кг'||unit==='л')return {q:parseFloat(m[1].replace(',','.'))*1000,unit:unit==='кг'?'г':'мл'};
+  if(/^г(?:\.|$| (?:для формы|на подачу|сухого веса|в кускус)$)/u.test(unit))unit='г';
   if(unit === 'мл') unit = 'мл';
   if(unit === 'шт.' || unit === 'шт') unit = 'шт';
   if(!unit) unit = 'шт';
@@ -2829,7 +2967,7 @@ function aggregateRecipes(entries, isExtra){
       const am = parseAmount(ing.a);
       const key = canon + '|' + am.unit;
       let it = items.get(key);
-      if(!it){ it = {name:canon, cat, unit:am.unit, qty:0, loose:false, srcs:new Set(), extra:false, manual:false, fromNums:new Set(), amountBase:ing.a, amountBaseQty:am.q, amountBaseSame:true}; items.set(key, it); }
+      if(!it){ it = {name:canon, cat, unit:am.unit, qty:0, loose:false, srcs:new Set(), extra:false, manual:false, fromNums:new Set(), amountBase:ing.a, amountBaseQty:am.q, amountBaseSame:!/^\d+(?:[.,]\d+)?\s*(кг|л)(?:$|\s)/u.test(ing.a)}; items.set(key, it); }
       if(it.amountBase!==ing.a)it.amountBaseSame=false;
       it.srcs.add(r.num);
       it.fromNums.add(e.num);
@@ -2840,65 +2978,124 @@ function aggregateRecipes(entries, isExtra){
   void isExtra;
   return items;
 }
-let EXTRA_BY_KEY = {};
-function computeShopRaw(){
-  const menuEntries = [];
-  for(const d of DAY_IDS){
-    const ds = S.menu[d]; if(!ds || !ds.slots) continue;
-    for(const sl of SLOT_IDS) for(const dish of (ds.slots[sl]||[])){
-      if(dish.t !== 'r') continue;
-      menuEntries.push({num: dish.n, p: dish.p});
+/* Сначала суммируем расход в одинаковых единицах, затем округляем упаковки. */
+function shopPackage(it){
+  if(it.manual||!Number.isFinite(it.qty)||it.qty<=0||it.cat==='Домашние заготовки')return null;
+  const n=it.name,v=activeProduct57(n),unit=it.unit;
+  const override=S.settings.packGrams?.[n];
+  let size=0;
+  if(unit==='г')size=override||packageSize(n);
+  if(v&&!v.costBlocked&&!v.packGramsApprox){
+    if(unit==='мл')size=v.packMl;
+    if(unit==='шт'&&(v.unit==='шт'||v.packCount>1))size=v.packCount;
+  }
+  if(!Number.isFinite(size)||size<=0)return null;
+  const count=Math.max(1,Math.ceil(it.qty/size-1e-10));
+  return {count,size,unit,left:Math.max(0,count*size-it.qty)};
+}
+function packLine(it){
+  if(it.name==='Тортильи пшеничные'&&it.unit==='г'&&[...it.srcs].some(n=>
+    REC_BY_NUM[n]?.ingredients?.some(i=>ingredientStockName(i.n)===it.name&&/^(65|130|250) г/.test(i.a)))){
+    return 'Нужны крупные лепёшки. Проверь диаметр и вес.';
+  }
+  const p=shopPackage(it);
+  if(!p)return '';
+  return p.count+' уп. по '+quantityNumber(p.size)+' '+p.unit+
+    (p.left>0.005?' · останется '+quantityNumber(p.left)+' '+p.unit:'');
+}
+function shopPartKey(id,key){return 'week'+id+':'+key;}
+function partChecked(it){
+  const flag=S.shopDone[shopPartKey(it.cycle,it.key)]??S.shopDone[it.key];
+  return flag===true||flag===partStamp(it);
+}
+function partStamp(it){
+  return JSON.stringify([it.qty==null?null:Number(it.qty.toPrecision(12)),[...it.srcs].sort()]);
+}
+function partHidden(it){
+  const flag=S.shopHide[shopPartKey(it.cycle,it.key)]??S.shopHide[it.key];
+  return flag===true||flag===partStamp(it);
+}
+function markPart(map,it,value){
+  // При первой правке недельной отметки 5.8 оставляем её и у другого периода.
+  if(Object.hasOwn(map,it.key)){
+    for(const id of [1,2])map[shopPartKey(id,it.key)]??=map[it.key];
+    delete map[it.key];
+  }
+  const key=shopPartKey(it.cycle,it.key);
+  if(value)map[key]=value;else delete map[key];
+}
+function markShopRow(row,checked){
+  for(const part of row.parts)markPart(S.shopDone,part,checked?partStamp(part):false);
+}
+function cycleShop(group){
+  const all=aggregateRecipes([...group.menu,...group.extra]);
+  const extra=new Set(group.extra.map(x=>x.num));
+  const result=[];
+  for(const [key,it] of all){
+    if(!it.unit&&it.loose){
+      const other=[...all.values()].find(x=>x.name===it.name&&x.qty>0);
+      if(other){
+        other.loose=true;
+        it.srcs.forEach(num=>other.srcs.add(num));
+        continue;
+      }
+    }
+    result.push({...it,cycle:group.id,key});
+  }
+  for(const it of result)it.extra=[...it.srcs].some(n=>extra.has(n));
+  for(const c of group.manual)result.push({cycle:group.id,name:c.name,cat:'Мои позиции',unit:'',qty:null,loose:true,srcs:new Set(),manual:true,key:'c:'+c.id});
+  return result;
+}
+// Один и тот же товар может быть указан в граммах и миллилитрах.
+// Суммируем доли упаковки только при двух известных размерах одного SKU.
+function joinPackUnits(rows){
+  const grams=new Map(rows.filter(r=>r.unit==='г').map(r=>[r.name,r]));
+  const merged=new Set();
+  for(const liquid of rows){
+    if(liquid.unit!=='мл')continue;
+    const g=grams.get(liquid.name),v=activeProduct57(liquid.name);
+    if(!g||g.done!==liquid.done||S.settings.packGrams?.[g.name]||!v?.packGrams||!v.packMl||
+      v.costBlocked||v.packGramsApprox||!shopPackage(g)||!shopPackage(liquid))continue;
+    liquid.combined=quantityNumber(g.qty)+' г + '+quantityNumber(liquid.qty)+' мл';
+    liquid.qty+=g.qty*v.packMl/v.packGrams;
+    liquid.parts.push(...g.parts);
+    liquid.srcs=new Set([...g.srcs,...liquid.srcs]);
+    liquid.extra||=g.extra;
+    liquid.partial||=g.partial;
+    merged.add(g);
+  }
+  return rows.filter(r=>!merged.has(r));
+}
+function computeShopRaw(view=S.week.view,visibleOnly=false){
+  const grouped=new Map();
+  for(const group of weekEntries()){
+    if(view&&group.id!==view)continue;
+    for(const it of cycleShop(group)){
+      if(visibleOnly&&partHidden(it))continue;
+      if(!grouped.has(it.key))grouped.set(it.key,[]);
+      grouped.get(it.key).push(it);
     }
   }
-  // Меню задаёт количество порций. Разные рецепты складываем, повторный ярлык того же блюда пропускаем.
-  const planned = new Set(menuEntries.map(e => e.num));
-  const extraEntries = S.shopExtra.filter(e => !planned.has(e.num));
-  const menuMap = aggregateRecipes(menuEntries);
-  const extraMap = aggregateRecipes(extraEntries);
-  EXTRA_BY_KEY = {};
-  const items = [];
-  const seen = new Set();
-  menuMap.forEach((it, key) => { it.key = key; items.push(it); seen.add(key); });
-  extraMap.forEach((it, key) => {
-    if(seen.has(key)){
-      const t = items.find(x => x.key === key);
-      t.qty += it.qty;
-      t.loose ||= it.loose;
-      t.amountBaseSame &&= it.amountBaseSame && t.amountBase === it.amountBase;
-      it.srcs.forEach(s => t.srcs.add(s));
-      return;
-    }
-    it.key = key; it.extra = true; items.push(it);
-    EXTRA_BY_KEY[key] = Array.from(it.fromNums);
+  const rows=[...grouped.values()].map(parts=>{
+    const pending=parts.filter(p=>!partChecked(p)),done=!pending.length;
+    const show=done?parts:pending,first=show[0];
+    const qty=first.manual?null:show.reduce((v,p)=>v+p.qty,0);
+    return {...first,parts,qty,done,partial:!done&&pending.length<parts.length,
+      extra:show.some(p=>p.extra),loose:show.some(p=>p.loose),
+      amountBaseSame:show.every(p=>p.amountBaseSame&&p.amountBase===first.amountBase),
+      srcs:new Set(show.flatMap(p=>[...p.srcs]))};
   });
-  S.shopCustom.forEach(c => {
-    items.push({name: c.name, cat: 'Мои позиции', unit: '', qty: null, loose: true, srcs: new Set(), manual: true, key: 'c:' + c.id});
-  });
-  // «по вкусу» вливается в весовую строку того же продукта, если она есть
-  const byName = new Map();
-  items.forEach(it => { if(!byName.has(it.name)) byName.set(it.name, []); byName.get(it.name).push(it); });
-  const merged = [];
-  byName.forEach(arr => {
-    const quant = arr.filter(i => i.qty != null && i.qty > 0);
-    const loose = arr.filter(i => !(i.qty != null && i.qty > 0));
-    if(quant.length && loose.length){
-      loose.forEach(l => {
-        l.srcs.forEach(s => quant[0].srcs.add(s));
-        if(l.extra) quant[0].extra = true;
-        if(l.manual) quant[0].manual = true;
-        if(l.extra && EXTRA_BY_KEY[l.key]) EXTRA_BY_KEY[quant[0].key] = EXTRA_BY_KEY[l.key];
-      });
-      merged.push(...quant);
-    } else merged.push(...arr);
-  });
-  return merged;
+  return joinPackUnits(rows);
 }
-function computeShop(){
-  const visible = computeShopRaw().filter(it => !S.shopHide[it.key]);
-  if(!S.skipStock) return visible;
-  return visible.filter(it => it.manual || S.stock[it.name] !== 'ok');
+function computeShop(view=S.week.view){
+  return computeShopRaw(view,true).filter(it=>!S.skipStock||it.manual||S.stock[it.name]!=='ok');
 }
+function hiddenParts(){
+  return weekEntries().filter(g=>!S.week.view||S.week.view===g.id).flatMap(cycleShop).filter(partHidden);
+}
+
 function fmtQty(it){
+  if(it.combined)return it.combined;
   if(it.qty==null||it.qty===0)return it.loose?'по вкусу':'';
   if(it.amountBaseSame&&it.amountBase&&it.amountBaseQty>0){
     const scale=it.qty/it.amountBaseQty;
@@ -2910,19 +3107,18 @@ function fmtQty(it){
   return quantityNumber(it.qty)+(unit?NBSP+unit:'');
 }
 function renderShop(){
-  const visible = computeShopRaw().filter(it => !S.shopHide[it.key]);
+  const panel=$('#weekShop');if(panel)panel.innerHTML=weekPanel(true);
+  const visible=computeShopRaw(S.week.view,true);
   const stockHidden = visible.filter(it => !it.manual && S.stock[it.name] === 'ok').length;
   const items = computeShop();
   const hasMenu = items.some(i => !i.manual) || stockHidden > 0;
-  $('#shopSub').textContent = hasMenu
-    ? 'Список собран из меню на неделю и добавленных вручную карточек. Чекбоксы и свои позиции сохраняются.'
-    : 'Меню пока пустое: добавь блюда в планировщике или открой любую карточку и нажми «В покупки» - список соберётся автоматически.';
-  const done = items.filter(i => S.shopDone[i.key]).length;
+  $('#shopSub').textContent=cycleLabel(S.week.view)+' · '+(hasMenu?'Потребность по рецептам. Упаковки округляются после сложения.':'Добавь рецепты из меню, из карточек или введи свою позицию.');
+  const done=items.filter(i=>i.done).length;
   $('#shopProgress').textContent = items.length ? ('Куплено ' + done + ' из ' + items.length) : '';
   $('#addManualBtn').innerHTML = I('plus',15) + 'Добавить';
   $('#copyShopBtn').innerHTML = I('copy',15) + 'Копировать';
   $('#printShopBtn').innerHTML = I('print',15) + 'Печать';
-  $('#clearDoneBtn').innerHTML = I('check',15) + 'Убрать купленное';
+  $('#clearDoneBtn').innerHTML = I('check',15) + 'Скрыть купленное';
   $('#stockFilterBtn').innerHTML = I('box',15) + (S.skipStock ? 'Запасы учтены' : 'Без учёта запасов');
   $('#stockFilterBtn').className = 'btn ' + (S.skipStock ? 'btn-soft' : 'btn-ghost');
   if(!items.length){
@@ -2936,15 +3132,17 @@ function renderShop(){
     groups.get(it.cat).push(it);
   }
   let h = '';
-  DATA.shopCats.forEach(cat => {
+  [...new Set([...DATA.shopCats,'Мои позиции',...groups.keys()])].forEach(cat => {
     const g = groups.get(cat); if(!g || !g.length) return;
     h += '<div class="shop-group"><div class="shop-ghead">'+esc(cat)+'<span class="gcount">'+g.length+'</span></div>';
     h += g.map(it => {
-      const isDone = !!S.shopDone[it.key];
+      const isDone=it.done,pack=packLine(it);
       const src = Array.from(it.srcs).slice(0,6).join(', ');
       return '<label class="sitem'+(isDone?' done':'')+'" style="cursor:default">' +
         '<input type="checkbox" data-action="shop-check" data-key="'+esc(it.key)+'"'+(isDone?' checked':'')+'>' +
-        '<span class="nm"><span class="t1">'+esc(it.manual?it.name:productLabel57(it.name))+(productExcluded(it.name)?' <small class="preference-conflict">исключено</small>':'')+'</span>' + (src ? '<span class="t2">'+esc(src)+(it.extra?DOT+'добавлено из карточки':'')+'</span>' : '') + '</span>' +
+        '<span class="nm"><span class="t1">'+esc(it.manual?it.name:productLabel57(it.name))+(productExcluded(it.name)?' <small class="preference-conflict">исключено</small>':'')+'</span>' + (src ? '<span class="t2">'+esc(src)+(it.extra?DOT+'добавлено из карточки':'')+'</span>' : '') +
+        (it.partial?'<span class="pack-line">Осталось купить</span>':'')+
+        (pack?'<span class="pack-line">'+esc(pack)+'</span>':'')+'</span>' +
         '<span class="qty">'+esc(fmtQty(it))+'</span>' +
         '<button class="del" data-action="shop-del" data-key="'+esc(it.key)+'" title="Убрать из списка">'+I('trash',13)+'</button>' +
       '</label>';
@@ -2958,7 +3156,8 @@ function renderShopNote(stockHidden){
   let note = 'Похожие продукты из разных карточек сложились в одну строку. Ингредиенты «по вкусу» (специи, соль) не имеют веса - докупай по ситуации.';
   const extra = [];
   if(S.skipStock && stockHidden) extra.push('Пропущено позиций, которые уже есть в запасах: ' + stockHidden);
-  const hiddenCnt = Object.keys(S.shopHide || {}).length;
+  note+=' Отметка за неделю действует на обе закупки. При частичной покупке показывается остаток потребности. Запасы со статусом «Есть» скрываются целиком, вес автоматически не вычитается.';
+  const hiddenCnt=hiddenParts().length;
   if(hiddenCnt) extra.push('Убрано вручную строк: ' + hiddenCnt + ' - <button class="btn-linklike" data-action="shop-unhide" style="padding:2px 6px">вернуть</button>');
   $('#shopNote').innerHTML = note + (extra.length ? '<br>' + extra.join('<br>') : '');
 }
@@ -2974,12 +3173,12 @@ function finishAddToShop(num, mp){
     toast('Уже учтено в покупках по порциям из меню');
     return;
   }
-  S.shopExtra.push(mp && mp !== base ? {num: num, p: mp} : {num: num});
+  S.shopExtra.push({num,cycle:S.week.view||1,...(mp&&mp!==base?{p:mp}:{})});
   save();
   refreshModalFav(num);
   renderNav();
   if(currentView() === 'shop') renderShop();
-  toast('Ингредиенты ' + num + (mp && mp !== base ? ' на ' + mp + NBSP + pluralPort(mp) : '') + ' добавлены в список покупок');
+  toast(num+' · '+cycleLabel(S.week.view||1)+' · в покупках на '+quantityNumber(mp||base)+NBSP+pluralPort(mp||base));
 }
 function confirmAllHave(num, mp){
   const r = REC_BY_NUM[num];
@@ -3350,18 +3549,21 @@ function stockReport(){
   return out;
 }
 function shopReport(){
-  const items = computeShop().filter(i => !S.shopDone[i.key]);
+  const items=computeShop().filter(i=>!i.done);
   if(!items.length) return 'Список покупок пуст';
   const groups = new Map();
   items.forEach(i => { if(!groups.has(i.cat)) groups.set(i.cat, []); groups.get(i.cat).push(i); });
-  let out = 'Покупки:';
-  DATA.shopCats.concat(['Мои позиции']).forEach(cat => {
+  let out = 'Покупки · '+cycleLabel(S.week.view);
+  [...new Set([...DATA.shopCats,'Мои позиции',...groups.keys()])].forEach(cat => {
     const g = groups.get(cat); if(!g || !g.length) return;
     out += '\n' + cat + ':';
     g.forEach(i => {
       let line = '- ' + (i.manual?i.name:productLabel57(i.name))+(productExcluded(i.name)?' [исключённый продукт]':'');
       const q = fmtQty(i);
       if(q && q !== 'по вкусу') line += ' - ' + q;
+      const pack=packLine(i);
+      if(pack)line+=' · '+pack;
+      if(i.partial)line+=' · часть уже куплена';
       const src = Array.from(i.srcs).join(', ');
       if(src) line += ' (' + src + ')';
       out += '\n' + line;
@@ -3492,6 +3694,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-action]');
   if(!el) return;
   const a = el.dataset.action;
+  if(a.startsWith('week-')){e.stopPropagation();weekAction(a,el);return;}
   if(a.startsWith('cook-')){e.stopPropagation();handleCookingAction(a,el);return;}
   switch(a){
     case 'catalog-mode': {
@@ -3620,7 +3823,7 @@ document.addEventListener('click', e => {
       const n = el.dataset.num;
       if(!tapGuard('buy:'+n)) break;
       // Блюдо из меню уже учтено, отдельная запись дала бы дубль.
-      location.hash='shop';
+      S.week.view=0;save();location.hash='shop';
       break;
     }
     case 'to-menu': {
@@ -3868,7 +4071,7 @@ document.addEventListener('click', e => {
       const inp = $('#manualItem');
       const v = inp.value.trim();
       if(!v){ toast('Введи название позиции'); break; }
-      S.shopCustom.push({id: Date.now() + '' + Math.floor(Math.random()*999), name: v});
+      S.shopCustom.push({cycle:S.week.view||1,id: Date.now() + '' + Math.floor(Math.random()*999), name: v});
       inp.value = '';
       save(); renderShop(); renderNav();
       break;
@@ -3878,7 +4081,7 @@ document.addEventListener('click', e => {
     case 'clear-done': {
       const items = computeShop();
       let n = 0;
-      items.forEach(i => { if(S.shopDone[i.key]){ delete S.shopDone[i.key]; n++; } });
+      items.forEach(i=>{if(i.done){i.parts.forEach(p=>markPart(S.shopHide,p,partStamp(p)));n++;}});
       save(); renderShop(); renderNav();
       toast(n ? 'Убрано из списка: ' + n : 'Купленных позиций нет');
       break;
@@ -3893,7 +4096,7 @@ document.addEventListener('click', e => {
         S.shopCustom = S.shopCustom.filter(c => 'c:' + c.id !== k);
         toast('Позиция убрана из списка');
       } else {
-        S.shopHide[k] = true;
+        computeShop().find(it=>it.key===k)?.parts.forEach(p=>markPart(S.shopHide,p,partStamp(p)));
         toast('Строка убрана из списка');
       }
       save(); renderShop(); renderNav();
@@ -3907,7 +4110,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'shop-unhide': {
-      S.shopHide = {};
+      for(const p of hiddenParts())markPart(S.shopHide,p,false);
       save(); renderShop(); renderNav();
       toast('Убранные строки вернулись в список');
       break;
@@ -4039,6 +4242,7 @@ function fillFormFromRecipe(r){
 }
 document.addEventListener('change', e => {
   const t = e.target;
+  if(t.dataset.week){changeWeek(t);return;}
   if(t.id==='priceProduct'){renderPriceFields(t.value);}
   else if(t.id==='productVariant'){selectProduct57($('#priceProduct').value,t.value);}
   else if(t.id==='batchFilter'){F.batch=t.checked;renderRecipes();}
@@ -4060,7 +4264,7 @@ document.addEventListener('change', e => {
   else if(t.id === 'setName'){ S.settings.name = cleanDash(t.value.trim()); save(); renderBrand(); }
   else if(t.dataset && t.dataset.action === 'shop-check'){
     const k = t.dataset.key;
-    if(t.checked) S.shopDone[k] = true; else delete S.shopDone[k];
+    const row=computeShop().find(i=>i.key===k);if(row)markShopRow(row,t.checked);
     save(); renderShop(); renderNav();
   }
 });
@@ -4077,8 +4281,204 @@ document.addEventListener('input', e => {
 
 
 /* ---------- ГОТОВКА: независимая временная сессия ---------- */
+/* Ориентировочная очередь для одного повара. Бронируем посуду на всё блюдо.
+   Активные минуты не пересекаются. Окно для второго блюда даёт только
+   явно указанное ожидание в шагах, без изменения текста и порядка рецепта. */
+function cookwareFor(r,stages){
+  const inv=(r.inventory||'').toLowerCase()
+    .replace(/кастрюля 3 л или ковш/g,'кастрюля 3 л')
+    .replace(/ковш или кастрюля 2 л/g,'ковш')
+    .replace(/сковорода 28 см с крышкой \(или кастрюля 3-5 л\)/g,'сковорода 28 см с крышкой');
+  const items=new Set();
+  for(const s of stages){
+    if(s.pot)items.add(s.pot>3?'Кастрюля 5 л':'Кастрюля 3 л');
+    else if(s.pan)items.add('Сковорода '+s.pan+' см');
+  }
+  if(/сковород/.test(inv)&&!stages.some(s=>!s.pot&&s.pan)){
+    items.add(/сковород[^,;]*24/.test(inv)&&!/сковород[^,;]*28/.test(inv)?'Сковорода 24 см':'Сковорода 28 см');
+  }
+  if(/кастрюл|казан/.test(inv)){
+    const large=/кастрюл[^,;]*[45]\s*л|казан[^,;]*[45]\s*л/.test(inv);
+    if(large)items.delete('Кастрюля 3 л');
+    items.add(large?'Кастрюля 5 л':'Кастрюля 3 л');
+  }
+  for(const [re,label] of [[/ковш/,'Ковш'],[/духовк|противень|запекани/,'Духовка'],[/блендер/,'Блендер'],[/микроволн/,'СВЧ'],[/тостер/,'Тостер'],[/форм[аыу]/,'Форма']]){
+    if(re.test(inv))items.add(label);
+  }
+  if(r.steps.some(x=>/запекай|выпекай|разогрей духовку/i.test(x)))items.add('Духовка');
+  return [...items];
+}
+// Номер шага с ожиданием и доступные минуты. Только для проверенных шагов
+// сборника. Фразы вроде «на 1 минуту меньше» паузой не являются.
+const WAIT_WINDOWS={
+  'П-01':[4,32],'П-02':[3,25],'П-03':[4,22],'П-04':[4,35],'П-05':[3,25],
+  'П-06':[4,18],'П-07':[5,18],'П-09':[5,35],'П-10':[4,28],'П-11':[2,25],
+  'Г-01':[4,15],'Г-02':[3,12],'Г-03':[4,10],'Г-10':[3,15],
+  'М-01':[2,10],'М-02':[2,20],'М-03':[4,22],'М-05':[5,5],
+  'О-08':[5,22],'О-12':[4,25],'О-14':[5,15],'О-38':[2,10],
+  'Д-04':[4,22],'Д-10':[4,30],'Д-11':[4,18],'Д-12':[5,15],
+  'Д-13':[4,18],'Д-14':[5,20],'Д-15':[4,25],'Д-17':[4,5],
+  'З-13':[4,18],'З-17':[3,5],'З-18':[4,18],'З-46':[1,5]
+};
+function checkedPlanSteps(r){
+  const entry=reviewedQuantityRule(r);
+  return !!entry&&entry.steps.length===r.steps.length&&r.steps.every((s,i)=>entry.steps[i]?.h===quantityHash(s));
+}
+function planJob(d){
+  const r=d.recipe,stages=stageVolumes(r,d.p),gear=cookwareFor(r,stages);
+  const extra=stages.reduce((s,x)=>s+x.extraMinutes,0),batches=Math.max(1,...stages.map(x=>x.batches));
+  const duration=(r.timeTotal||0)+extra,active=Math.min(duration,(r.timeActive||r.timeTotal||0)+extra);
+  const separate=hasEvening(r)||r.overnight||!r.timeTotal||!r.steps.length;
+  const reviewed=checkedPlanSteps(r);
+  const pause=reviewed&&Object.hasOwn(WAIT_WINDOWS,r.num)?WAIT_WINDOWS[r.num]:null;
+  const gap=separate||!r.timeActive||!pause?0:Math.max(0,Math.min(pause[1],duration-active));
+  const split=gap&&duration-gap>1?pause[0]:r.steps.length;
+  // Пропорция шагов нужна только для оценки очередности, это не таймер.
+  const tail=split<r.steps.length?Math.min(duration-gap-1,Math.max(1,Math.round((duration-gap)*(r.steps.length-split)/r.steps.length))):0;
+  const lead=Math.max(1,duration-gap-tail);
+  const work=[[0,lead]];
+  if(tail)work.push([lead+gap,duration]);
+  return {d,gear,stoves:gear.filter(x=>/^(Сковорода|Кастрюля|Ковш)/.test(x)).length,
+    extra,batches,duration,active,separate,gap,split,work,
+    checkSize:!stages.length&&d.p>r.portionsBase&&gear.length>0,uncertain:!reviewed||!r.timeActive||!r.inventory};
+}
+function planCompatible(j,start,booked){
+  const end=start+j.duration;
+  const concurrent=booked.filter(k=>start<k.end&&end>k.start);
+  for(const k of concurrent){
+    if(j.uncertain||k.uncertain||j.stoves+k.stoves>2||j.gear.some(a=>k.gear.includes(a)))return false;
+    for(const [a,b] of j.work)for(const [x,y] of k.work){
+      if(start+a<k.start+y&&start+b>k.start+x)return false;
+    }
+  }
+  // Максимум два блюда одновременно, даже если свободна ещё одна конфорка.
+  return !concurrent.some((x,i)=>concurrent.slice(i+1).some(y=>x.start<y.end&&y.start<x.end));
+}
+function cookingPlan(c){
+  const jobs=c.dishes.map(planJob),separate=jobs.filter(j=>j.separate);
+  const queue=jobs.filter(j=>!j.separate),booked=[],events=[];
+  if(c.parallel)queue.sort((a,b)=>b.gap-a.gap||b.duration-a.duration);
+  let finish=0,serial=0,active=0;
+  for(const j of queue){
+    const candidates=[0,finish];
+    for(const k of booked){
+      candidates.push(k.end);
+      for(const [,end] of k.work)for(const [from] of j.work)candidates.push(k.start+end-from);
+    }
+    const start=c.parallel?candidates.filter(t=>t>=0).sort((a,b)=>a-b).find(t=>planCompatible(j,t,booked)):finish;
+    j.start=start;j.end=start+j.duration;
+    serial+=j.duration;active+=j.active;finish=Math.max(finish,j.end);
+    booked.push(j);
+    events.push({job:j,at:start,from:0,to:j.split});
+    if(j.split<j.d.recipe.steps.length)events.push({job:j,at:start+j.work[1][0],from:j.split,to:j.d.recipe.steps.length});
+  }
+  events.sort((a,b)=>a.at-b.at);
+  return {booked,events,separate,finish,serial,active};
+}
+function planProgress(c){
+  const steps=c.dishes.reduce((n,d)=>n+d.recipe.steps.length,0);
+  return c.dishes.reduce((n,d)=>n+d.done.length,0)+' из '+steps+' шагов';
+}
+function planEventHTML({job:j,at,from,to},texts){
+  const d=j.d,r=d.recipe;
+  const label=at==null?'Отдельно':at===0?'Старт':'+'+at+' мин';
+  const hints=[...j.gear];
+  if(j.gap&&!from)hints.push('ожидание на шаге '+j.split+' · около '+j.gap+' мин');
+  if(j.stoves>2)hints.push('используй посуду по очереди');
+  if(j.extra)hints.push('до '+j.batches+' партий, учтено +'+j.extra+' мин');
+  if(j.checkSize)hints.push('проверь вместимость');
+  if(readyBase(r))hints.push('нужна готовая основа');
+  if(j.separate)hints.push(hasEvening(r)||r.overnight?'с ночной паузой':'не задано время');
+  if(j.uncertain&&!j.separate)hints.push('по очереди, данные неполные');
+  const actual=texts.get(d.id);
+  let steps='';
+  for(let i=from;i<to;i++){
+    steps+=stepPhase(r,i)+'<div class="cook-step'+(d.done.includes(i)?' done':'')+'"><label><input type="checkbox" data-cook-field="step" data-id="'+esc(d.id)+'" data-index="'+i+'"'+(d.done.includes(i)?' checked':'')+'><span><b>'+(i+1)+'.</b> '+esc(actual.steps[i])+'</span></label>'+
+      cookingBtn('timer-form',I('clock',14)+' Таймер','btn-ghost','data-dish="'+esc(d.id)+'" data-step="'+i+'"')+'</div>';
+  }
+  return '<div class="plan-row"><span class="plan-minute">'+label+'</span><details><summary>'+
+    '<b>'+(from?'Завершить · ':'')+esc(r.title)+'</b><small>'+esc(r.num)+' · '+quantityNumber(d.p)+' порц. · '+(from+1)+(to>from+1?' - '+to:'')+' из '+r.steps.length+' шагов</small>'+
+    (hints.length?'<small>'+esc(hints.join(' · '))+'</small>':'')+'</summary>'+
+    (actual.warning?'<p class="set-hint quantity-hint">'+esc(actual.warning)+'</p>':'')+steps+
+    cookingBtn('plan-dish','К блюду','btn-soft','data-id="'+esc(d.id)+'"')+'</details></div>';
+}
+function planHTML(c){
+  if(c.dishes.length<2)return '';
+  const p=cookingPlan(c),texts=new Map();
+  const summary=p.booked.length?'Около '+p.finish+' мин'+(p.separate.length?' + отдельно':''):'Разные этапы';
+  let html='<section class="cook-box plan-box"><div class="cook-section-head"><h2>План готовки</h2>'+
+    cookingBtn('plan',c.planOpen?'Свернуть':'Показать','btn-soft','aria-expanded="'+c.planOpen+'"')+'</div>'+
+    '<div class="plan-stats"><strong>'+summary+'</strong><span id="planProgress">'+planProgress(c)+'</span></div>';
+  if(!c.planOpen)return html+'</section>';
+  for(const d of c.dishes)texts.set(d.id,scaledRecipeInstructions(d.recipe,d.p));
+  html+='<label class="pref-row"><input type="checkbox" data-cook-field="parallel"'+(c.parallel?' checked':'')+'> Совмещать блюда во время ожидания</label>';
+  if(p.booked.length){
+    html+='<p class="set-hint">По очереди около '+p.serial+' мин · активная работа около '+p.active+' мин. '+
+      'Отсчёт от начала, один повар и две конфорки.</p>';
+    if(c.parallel)html+='<p class="set-hint">'+(p.finish<p.serial?'Во время ожидания займись следующим блюдом. Сверяйся с рецептом и таймерами.':'Посуда или время ожидания не позволяют совместить блюда.')+' Открой этап, чтобы отметить шаги.</p>';
+    html+=p.events.map(e=>planEventHTML(e,texts)).join('');
+  }
+  if(p.separate.length){
+    html+='<p class="set-hint">Вне общего времени. Сверь вечернюю подготовку и недостающие данные в карточке.</p>'+
+      p.separate.map(job=>planEventHTML({job,at:null,from:0,to:job.d.recipe.steps.length},texts)).join('');
+  }
+  return html+'</section>';
+}
+
+/* В общей раскладке в каждом контейнере равная доля всех блюд. */
+function boxInt(value,min,max,fallback){
+  return Number.isInteger(value)&&value>=min&&value<=max?value:fallback;
+}
+function dishBoxes(d){
+  const boxes=boxInt(d.boxes,1,100,Math.ceil(portionNumber(d.p,1)));
+  return {boxes,boxWork:boxInt(d.boxWork,0,boxes,0)};
+}
+function boxCount(c){
+  return c.separate?c.dishes.reduce((n,d)=>n+d.boxes,0):c.containers;
+}
+function changeBoxes(c,d,key,t){
+  if(key==='separate'){
+    c.separate=t.checked;c.storageEat=null;
+  }else{
+    const separate=key==='boxes'||key==='boxWork',work=key==='boxWork'||key==='work';
+    const target=separate?d:c;if(!target)return;
+    const max=work?(separate?d.boxes:c.containers):100;
+    const n=boxInt(t.value===''?NaN:Number(t.value),work?0:1,max,null);
+    if(n===null){t.value=target[key];toast('Укажи целое число от '+(work?0:1)+' до '+max);return;}
+    target[key]=n;
+    if(!work){
+      const field=separate?'boxWork':'work';
+      target[field]=Math.min(target[field],n);
+      if(c.storageEat!==null)c.storageEat=Math.min(c.storageEat,boxCount(c));
+    }
+  }
+  saveCooking();renderCooking();
+}
+const macros=(total,n=1)=>'<b>'+fmtN(total.k/n)+' ккал</b> · Б '+fmtN(total.p/n)+' · Ж '+fmtN(total.f/n)+' · У '+fmtN(total.c/n)+' г';
+function boxesHTML(c){
+
+  const work=c.separate?c.dishes.reduce((n,d)=>n+d.boxWork,0):c.work;
+  const count=boxCount(c),cost=sessionCost(c);
+  function portion(d){
+    const n=d?d.boxes:c.containers,w=d?d.boxWork:c.work,part=d?{dishes:[d]}:c;
+    const field=(title,key,v,min,max)=>'<label>'+title+'<input class="inp" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" step="1" data-cook-field="'+key+'"'+
+      (d?' data-id="'+esc(d.id)+'"':'')+' value="'+v+'"></label>';
+    return '<div class="box-lot">'+(d?'<b>'+esc(d.recipe.title)+'</b>':'')+'<div class="box-inputs">'+
+      field('Всего',d?'boxes':'containers',n,1,100)+field('На работу',d?'boxWork':'work',w,0,n)+
+      '<div>Дома<strong>'+(n-w)+'</strong></div></div>'+
+      '<p class="cook-container-total">На контейнер · '+macros(cookingTotals(part),n)+'</p><p>'+esc(costText(d?sessionCost(part):cost,n))+' за контейнер</p></div>';
+  }
+  return '<section class="cook-box box-plan"><h2>Контейнеры</h2>'+
+    '<label class="pref-row"><input type="checkbox" data-cook-field="separate"'+(c.separate?' checked':'')+'> Разложить блюда отдельно</label>'+
+    '<p class="set-hint">'+(c.separate?'У каждого блюда своё число контейнеров.':'В каждом контейнере равная доля каждого блюда.')+'</p>'+
+    (c.separate?c.dishes.map(portion).join(''):portion(null))+
+    '<p class="box-totals">Всего '+count+' · на работу '+work+' · дома '+(count-work)+'</p>'+
+    '<p>Вся готовка · '+macros(cookingTotals(c))+'</p><p>Себестоимость · <b>'+esc(costText(cost))+'</b></p>'+
+    '<p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Делим поровну, без альтернативных вариантов КБЖУ. Изменение раскладки не меняет меню.</p></section>';
+}
+
 function emptyCooking(){
-  return {dishes:[],active:null,timers:[],containers:6,wake:true,storageEat:null,storageFreeze:false};
+  return {dishes:[],active:null,timers:[],containers:6,work:0,separate:false,parallel:true,planOpen:false,wake:true,storageEat:null,storageFreeze:false};
 }
 function clampCookNumber(v,min,max,fallback,step=1){
   const n=Number(v);
@@ -4088,7 +4488,10 @@ function normalizeCooking(value){
   const out=emptyCooking();
   if(!value||typeof value!=='object')return out;
   out.containers=clampCookNumber(value.containers,1,100,6);
-  out.storageEat=Number.isInteger(value.storageEat)&&value.storageEat>=0?Math.min(out.containers,value.storageEat):null;
+  out.work=boxInt(value.work,0,out.containers,0);
+  out.parallel=value.parallel!==false;
+  out.planOpen=value.planOpen===true;
+  out.separate=value.separate===true;
   out.storageFreeze=value.storageFreeze===true;
   out.wake=value.wake!==false;
   const seen=new Set();
@@ -4098,8 +4501,9 @@ function normalizeCooking(value){
     if(typeof r.num!=='string'||typeof r.title!=='string'||!Array.isArray(r.ingredients)||!Array.isArray(r.steps)||!r.kbju||!['k','p','f','c'].every(k=>Number.isFinite(r.kbju[k])))continue;
     const recipe={...timeFields(r),num:r.num,title:r.title,inventory:String(r.inventory||''),notes:String(r.notes||''),portionsBase:clampCookNumber(r.portionsBase,0.5,100,1,0.5),ingredients:r.ingredients.filter(i=>i&&typeof i.n==='string').map(i=>({n:i.n,a:String(i.a||'')})),steps:r.steps.map(String),kbju:{k:r.kbju.k,p:r.kbju.p,f:r.kbju.f,c:r.kbju.c},kbjuNote:String(r.kbjuNote||''),kbjuAlt:r.kbjuAlt&&['k','p','f','c'].every(k=>Number.isFinite(r.kbjuAlt[k]))?{k:r.kbjuAlt.k,p:r.kbjuAlt.p,f:r.kbjuAlt.f,c:r.kbjuAlt.c}:null};
     seen.add(d.id);
-    out.dishes.push({id:d.id,recipe,p:portionNumber(d.p,recipe.portionsBase),done:[...new Set((Array.isArray(d.done)?d.done:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.steps.length))],ingredientsDone:[...new Set((Array.isArray(d.ingredientsDone)?d.ingredientsDone:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.ingredients.length))]});
+    out.dishes.push({id:d.id,recipe,...dishBoxes(d),p:portionNumber(d.p,recipe.portionsBase),done:[...new Set((Array.isArray(d.done)?d.done:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.steps.length))],ingredientsDone:[...new Set((Array.isArray(d.ingredientsDone)?d.ingredientsDone:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.ingredients.length))]});
   }
+  out.storageEat=Number.isInteger(value.storageEat)&&value.storageEat>=0?Math.min(boxCount(out),value.storageEat):null;
   out.active=out.dishes.some(d=>d.id===value.active)?value.active:out.dishes[0]?.id||null;
   const timerIds=new Set();
   for(const t of (Array.isArray(value.timers)?value.timers:[]).slice(0,30)){
@@ -4123,7 +4527,11 @@ function addCookingDish(session,r,p,id){
   if(existing){session.active=existing.id;return existing;}
   if(session.dishes.length>=30)return null;
   const dish={id,recipe:cookingSnapshot(r),p:portionNumber(p,r.portionsBase||1),done:[],ingredientsDone:[]};
-  session.dishes.push(dish);session.active=id;return dish;
+  Object.assign(dish,dishBoxes(dish));
+  session.dishes.push(dish);session.active=id;
+  if(session.separate)session.storageEat=null;
+  if(session.dishes.length===2)session.planOpen=true;
+  return dish;
 }
 
 function cookingTotals(session){
@@ -4279,7 +4687,7 @@ function renderCooking(){
   const wrap=$('#cookContent');if(!wrap)return;
   const c=S.cooking,d=c.dishes.find(d=>d.id===c.active)||c.dishes[0];
   const count=c.dishes.length;
-  const head='<div class="cook-toolbar">'+cookingBtn('picker',I('plus',15)+'Добавить блюдо','btn-primary')+(count?cookingBtn('finish',I('check',15)+'Завершить','btn-soft'):'')+'</div>';
+  const head='<div class="cook-toolbar">'+cookingBtn('picker',I('plus',15)+'Добавить блюдо','btn-primary')+'<button class="btn btn-ghost" data-action="go" data-view="menu">Из меню</button>'+(count?cookingBtn('buy','В покупки')+cookingBtn('finish',I('check',15)+'Завершить','btn-soft'):'')+'</div>';
   const timers='<section class="cook-box" id="cookTimerSection"><div class="cook-section-head"><h2>Таймеры</h2>'+cookingBtn('timer-form',I('plus',14)+'Таймер','btn-soft')+'</div><div id="cookTimerList">'+timerListHTML()+'</div><p class="set-hint">Сигнал только при завершении или проверке звука; после перезапуска приложения для звука может потребоваться новое нажатие. При сворачивании или блокировке телефона звуковое оповещение не гарантируется. Если таймер закончился в фоне, уведомление появится при возвращении.</p>'+cookingBtn('sound-test',I('clock',14)+' Проверить звук','btn-ghost')+'</section>';
   if(!d){
     wrap.innerHTML=head+'<div class="empty cook-empty"><div class="big">🍳</div><div class="t serif">Что готовим?</div><p>Добавь несколько блюд. Шаги, порции и таймеры сохраняются независимо от меню и избранного.</p></div>'+timers;
@@ -4293,10 +4701,7 @@ function renderCooking(){
     return '<label class="cook-ing'+(done?' done':'')+'"><input type="checkbox" data-cook-field="ingredient" data-id="'+esc(d.id)+'" data-index="'+j+'"'+(done?' checked':'')+'><span>'+esc(i.n)+(prod?stockDot(prod):'')+'</span><b>'+esc(cookingScaledAmount(i.a,scale))+'</b></label>';
   }).join('');
   const steps=scaled.steps.map((s,j)=>stepPhase(r,j)+'<div class="cook-step'+(d.done.includes(j)?' done':'')+'"><label><input type="checkbox" data-cook-field="step" data-id="'+esc(d.id)+'" data-index="'+j+'"'+(d.done.includes(j)?' checked':'')+'><span><b>'+ (j+1)+'.</b> '+esc(s)+'</span></label>'+cookingBtn('timer-form',I('clock',15)+' Таймер','btn-ghost','data-dish="'+esc(d.id)+'" data-step="'+j+'"')+'</div>').join('');
-  const total=cookingTotals(c),n=c.containers,cost=sessionCost(c);
-  const macros=k=>'<b>'+fmtN(k.k)+' ккал</b> · Б '+fmtN(k.p)+' · Ж '+fmtN(k.f)+' · У '+fmtN(k.c)+' г';
-  const divided=Object.fromEntries(Object.entries(total).map(([k,v])=>[k,v/n]));
-  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p>'+timingHTML(r)+'<label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="any" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label>'+weightControlHTML(r,d.p,'cook',d.id)+productWarning57(r)+meatHintHTML(r,d.p)+costDetailHTML(r,d.p)+storageHTML(r)+'<p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+(scaled.warning?'<p class="set-hint quantity-hint">'+esc(scaled.warning)+'</p>':'')+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(scaled.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p>Себестоимость всей готовки: <b>'+esc(costText(cost))+'</b></p><p class="cook-container-total">На контейнер: '+esc(costText(cost,n))+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section>'+storagePlanHTML(c)+'<section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
+  wrap.innerHTML=head+planHTML(c)+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p>'+timingHTML(r)+'<label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="any" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label>'+weightControlHTML(r,d.p,'cook',d.id)+productWarning57(r)+meatHintHTML(r,d.p)+costDetailHTML(r,d.p)+storageHTML(r)+'<p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+(scaled.warning?'<p class="set-hint quantity-hint">'+esc(scaled.warning)+'</p>':'')+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(scaled.notes)+'</div>':'')+'</section></div><aside>'+timers+boxesHTML(c)+storagePlanHTML(c)+'<section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
   updateCookWakeStatus();updateCookingTimers();
 }
 function timerListHTML(){
@@ -4333,6 +4738,7 @@ function updateCookingTimers(){
     global.textContent='Готовка: '+c.dishes.length+' блюд'+(ts.length?' · '+ts.map(t=>t.status==='done'?'Готово':clockCooking(cookingTimerRemaining(t,Date.now()))).join(' / '):'');
   }
   const dock=$('#cookDock'),timerBtn=$('#cookDockTimer');
+  const overview=$('#cookOverview');if(overview)overview.hidden=c.dishes.length<2;
   if(dock) dock.hidden=currentView()!=='cook'||(!c.dishes.length&&!c.timers.length);
   if(timerBtn){
     const running=c.timers.filter(t=>t.status==='running');
@@ -4348,13 +4754,11 @@ function openCookTimer(dishId,step){
 }
 function changeCookingField(t){
   const c=S.cooking,d=c.dishes.find(d=>d.id===t.dataset.id),key=t.dataset.cookField;
+  if(['containers','work','boxes','boxWork','separate'].includes(key)){changeBoxes(c,d,key,t);return;}
+  if(key==='parallel'){c.parallel=t.checked;saveCooking();renderCooking();return;}
   if(key==='wake'){c.wake=t.checked;saveCooking();syncCookWake();updateCookWakeStatus();return;}
-  if(key==='storageEat'){const n=t.value===''?null:Number(t.value);if(n!==null&&(!Number.isInteger(n)||n<0||n>c.containers)){toast('Укажи число от 0 до '+c.containers);renderCooking();return;}c.storageEat=n;
+  if(key==='storageEat'){const n=t.value===''?null:Number(t.value);if(n!==null&&(!Number.isInteger(n)||n<0||n>boxCount(c))){toast('Укажи число от 0 до '+boxCount(c));renderCooking();return;}c.storageEat=n;
   }else if(key==='storageFreeze'){c.storageFreeze=t.checked;
-  }else if(key==='containers'){
-    const n=clampCookNumber(t.value,1,100,NaN);
-    if(!Number.isFinite(n)){t.value=c.containers;toast('Укажи от 1 до 100 контейнеров');return;}
-    c.containers=n;if(c.storageEat!==null)c.storageEat=Math.min(c.storageEat,n);
   }else if(d&&key==='portions'){
     const p=portionNumber(t.value);
     if(!Number.isFinite(p)){t.value=d.p;toast('Укажи от 0,5 до 100 порций');return;}
@@ -4366,7 +4770,12 @@ function changeCookingField(t){
     const field=key==='step'?'done':'ingredientsDone';
     d[field]=t.checked?[...new Set([...d[field],i])]:d[field].filter(x=>x!==i);
     // Keep scroll position and keyboard focus while checking off steps.
-    t.closest(key==='step'?'.cook-step':'.cook-ing')?.classList.toggle('done',t.checked);
+    if(key==='step'){
+      for(const x of $$('[data-cook-field="step"]'))if(x.dataset.id===d.id&&x.dataset.index===t.dataset.index){
+        x.checked=t.checked;x.closest('.cook-step')?.classList.toggle('done',t.checked);
+      }
+      const counter=$('#planProgress');if(counter)counter.textContent=planProgress(c);
+    }else t.closest('.cook-ing')?.classList.toggle('done',t.checked);
     const tab=$$('.cook-tab').find(x=>x.dataset.id===d.id);
     if(tab)tab.querySelector('small').textContent=quantityNumber(d.p)+' порц. · '+d.done.length+'/'+d.recipe.steps.length+' шагов';
     saveCooking();return;
@@ -4375,6 +4784,13 @@ function changeCookingField(t){
 }
 function handleCookingAction(a,el){
   const c=S.cooking,id=el.dataset.id,t=c.timers.find(x=>x.id===id);
+  if(a==='cook-buy'){openCookingShop();return;}
+  if(a==='cook-overview'){
+    if(!c.planOpen){c.planOpen=true;saveCooking();renderCooking();}
+    $('.plan-box')?.scrollIntoView({block:'start'});return;
+  }
+  if(a==='cook-plan'){c.planOpen=!c.planOpen;saveCooking();renderCooking();return;}
+  if(a==='cook-plan-dish'){c.active=id;saveCooking();renderCooking();$('#cookDishTabs')?.scrollIntoView({block:'start'});return;}
   if(a==='cook-pick'){pickCookingDish(el.dataset.num);return;}
   if(a==='cook-picker'){openCookPicker();return;}
   if(a==='cook-sound-test'){prepareCookAlarm(true);return;}
@@ -4391,6 +4807,7 @@ function handleCookingAction(a,el){
     const d=c.dishes.find(d=>d.id===id);if(!d)return;
     if(!confirm('Убрать «'+d.recipe.title+'» из готовки? Его таймеры также будут удалены.'))return;
     c.dishes=c.dishes.filter(x=>x.id!==id);c.timers=c.timers.filter(t=>t.dishId!==id);
+    if(c.separate)c.storageEat=null;
     if(c.active===id)c.active=c.dishes[0]?.id||null;
     saveCooking();renderAll();return;
   }
