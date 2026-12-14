@@ -37,7 +37,7 @@
     </div>
   </div>
   <div class="searchbar" id="searchbar">
-    <input id="searchInput" type="search" placeholder="Поиск по названию, ингредиенту или тегу..." autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Название, номер, ингредиенты или тег…" autocomplete="off">
   </div>
 </header>
 
@@ -56,7 +56,9 @@
       <summary id="filterSummary">Дополнительные фильтры</summary>
       <div class="advanced-content">
         <div class="tools-right">
-          <select class="sel" id="timeFilter" aria-label="Время приготовления"><option value="any">Любое время</option><option value="15">До 15 минут</option><option value="30">До 30 минут</option><option value="60">До 60 минут</option></select>
+          <select class="sel" id="clockFilter" aria-label="Какое время учитывать"><option value="total">Всё время</option><option value="active">Активное время</option><option value="morning">Утром · завтраки</option></select>
+          <select class="sel" id="timeFilter" aria-label="Время приготовления"><option value="any">Любое время</option><option value="15">До 15 минут</option><option value="20">До 20 минут</option><option value="30">До 30 минут</option><option value="60">До 60 минут</option></select>
+          <select class="sel" id="prepFilter" aria-label="Когда подготовить продукты"><option value="any">Любая подготовка</option><option value="night">С вечера</option><option value="now">Без заготовок</option></select>
           <select class="sel" id="sortSel" aria-label="Сортировка"><option value="def">Сортировка: по книгам</option><option value="time">Сначала быстрые</option><option value="kcal">Сначала легче</option><option value="cost">Сначала дешевле (известные цены)</option><option value="cooked">Чаще готовил</option><option value="recent">Недавно готовил</option><option value="name">По алфавиту</option></select>
         </div>
         <div class="simple-tools"><label class="sortlbl"><input type="checkbox" id="batchFilter"> Подходит для готовки на неделю</label><label class="sortlbl"><input type="checkbox" id="onlyAvailable"> Только всё в наличии</label><label class="sortlbl"><input type="checkbox" id="almostAvailable"> До 2 позиций проверить</label></div>

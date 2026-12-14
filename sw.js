@@ -1,5 +1,5 @@
 /* Кулинарная книга: офлайн-кэш */
-const CACHE = 'ration-v65';
+const CACHE = 'ration-v66';
 const PHOTO_CACHE = 'ration-photos-v1';
 const PHOTO_MAX = 64;
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
@@ -55,7 +55,10 @@ async function recipePhotoFetch(request){
       await photoWrites;
     }
     return resp;
-  }catch(e){return new Response('',{status:503});}
+  }catch(e){
+    // Uncached optional photos are unavailable offline. Do not cache a replacement.
+    return new Response(null,{status:204});
+  }
 }
 
 

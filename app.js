@@ -74,8 +74,78 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.7.1';
+const APP_VERSION = '5.8';
 const RECIPE_PHOTOS = Object.freeze({
+  "З-38": {
+    "file": "images/recipes/zav-38.webp",
+    "rev": "d98ea4e5",
+    "signature": "8eaa4abc"
+  },
+  "З-39": {
+    "file": "images/recipes/zav-39.webp",
+    "rev": "b0785806",
+    "signature": "83263e27"
+  },
+  "З-40": {
+    "file": "images/recipes/zav-40.webp",
+    "rev": "86e25840",
+    "signature": "b4b3bf2d"
+  },
+  "З-41": {
+    "file": "images/recipes/zav-41.webp",
+    "rev": "a85b1e53",
+    "signature": "dcfac8c8"
+  },
+  "З-42": {
+    "file": "images/recipes/zav-42.webp",
+    "rev": "5febf3c8",
+    "signature": "b2682cee"
+  },
+  "З-43": {
+    "file": "images/recipes/zav-43.webp",
+    "rev": "ed2ba9fb",
+    "signature": "893a3644"
+  },
+  "З-44": {
+    "file": "images/recipes/zav-44.webp",
+    "rev": "da437fa5",
+    "signature": "b08f6283"
+  },
+  "З-45": {
+    "file": "images/recipes/zav-45.webp",
+    "rev": "af4f086e",
+    "signature": "e4686df7"
+  },
+  "З-46": {
+    "file": "images/recipes/zav-46.webp",
+    "rev": "27c74756",
+    "signature": "a72b88d1"
+  },
+  "З-47": {
+    "file": "images/recipes/zav-47.webp",
+    "rev": "72e8028d",
+    "signature": "ac509c44"
+  },
+  "З-48": {
+    "file": "images/recipes/zav-48.webp",
+    "rev": "d1806132",
+    "signature": "67e7845c"
+  },
+  "З-49": {
+    "file": "images/recipes/zav-49.webp",
+    "rev": "8a393a56",
+    "signature": "c35d8561"
+  },
+  "З-50": {
+    "file": "images/recipes/zav-50.webp",
+    "rev": "1956e5d4",
+    "signature": "5b5b1657"
+  },
+  "З-51": {
+    "file": "images/recipes/zav-51.webp",
+    "rev": "5e8d5675",
+    "signature": "bad904cb"
+  },
   "З-01": {
     "file": "images/recipes/zav-01.webp",
     "rev": "4736fbed",
@@ -1046,10 +1116,12 @@ function cookingScaledAmount(value,scale){return scaledAmt(value,scale);}
 function ingredientQuantityKey(r){
   return quantityHash(JSON.stringify([r.portionsBase||1,(r.ingredients||[]).map(i=>[i.n,i.a])]));
 }
+const RECIPE_QUANTITY_RULES_58=Object.freeze({"З-38":{"i":"f0cd407b","e":"f0cd407b","steps":[{"h":"51f589ec","q":[]},{"h":"acf0b22a","q":[]},{"h":"c7b4d7c1","q":[]},{"h":"72270f43","q":[]},{"h":"032c44b7","q":[]}],"notes":{"h":"df447874","q":[]},"intro":{"h":"a5770ef3","q":[]}},"З-39":{"i":"3bed9793","e":"3bed9793","steps":[{"h":"56b5751a","q":[]},{"h":"becb6efa","q":[]},{"h":"c55d3e5a","q":[]},{"h":"eb3b3795","q":[]}],"notes":{"h":"d8af1f11","q":[]},"intro":{"h":"d78e8f88","q":[]}},"З-40":{"i":"9a441194","e":"9a441194","steps":[{"h":"51f589ec","q":[]},{"h":"cf5c08fb","q":[]},{"h":"e0e5f345","q":[]},{"h":"99caa43f","q":[]}],"notes":{"h":"1442ff80","q":[]},"intro":{"h":"af7c67e8","q":[]}},"З-41":{"i":"468befaa","e":"468befaa","steps":[{"h":"51f589ec","q":[]},{"h":"6b2ef4ea","q":[]},{"h":"c865a46f","q":[]},{"h":"842a2ffd","q":[]},{"h":"c4300070","q":[]}],"notes":{"h":"a17e440d","q":[]},"intro":{"h":"8a9422db","q":[]}},"З-42":{"i":"eeb497f3","e":"eeb497f3","steps":[{"h":"75e92083","q":[]},{"h":"9be1d085","q":[]},{"h":"da37bda3","q":[]},{"h":"e3276cc4","q":[]}],"notes":{"h":"67d67fba","q":[]},"intro":{"h":"1551ead3","q":[]}},"З-43":{"i":"844f2083","e":"844f2083","steps":[{"h":"651616fa","q":[]},{"h":"f256eb26","q":[]},{"h":"66b7fe85","q":[]}],"notes":{"h":"577d2333","q":[]},"intro":{"h":"d734a790","q":[]}},"З-44":{"i":"a7aff98b","e":"a7aff98b","steps":[{"h":"f1747b3f","q":[]},{"h":"2f5d79f7","q":[]},{"h":"0fdba653","q":[]}],"notes":{"h":"de9cc996","q":[]},"intro":{"h":"ae71258b","q":[]}},"З-45":{"i":"e67a36f8","e":"e67a36f8","steps":[{"h":"7ab807b1","q":[]},{"h":"e8d598fd","q":[]},{"h":"ee020cdd","q":[]},{"h":"6e6e0aa1","q":[]}],"notes":{"h":"08b2ef7a","q":[]},"intro":{"h":"1c2b929b","q":[]}},"З-46":{"i":"dbee7266","e":"dbee7266","steps":[{"h":"83302b63","q":[]},{"h":"72924797","q":[]},{"h":"45649dfd","q":[]},{"h":"00b253a6","q":[]}],"notes":{"h":"175aad1d","q":[]},"intro":{"h":"e71a16ee","q":[]}},"З-47":{"i":"81fc36c2","e":"81fc36c2","steps":[{"h":"93a3919b","q":[]},{"h":"3e7a3930","q":[]},{"h":"682de0c6","q":[]},{"h":"3ac279e8","q":[]}],"notes":{"h":"0f9823be","q":[]},"intro":{"h":"80fcf8bf","q":[]}},"З-48":{"i":"0e4b6235","e":"0e4b6235","steps":[{"h":"8af5b17e","q":[]},{"h":"688699b5","q":[]},{"h":"3ff117e6","q":[]},{"h":"341316e5","q":[]},{"h":"e63afa29","q":[]}],"notes":{"h":"c353fb17","q":[]},"intro":{"h":"342d9bb4","q":[]}},"З-49":{"i":"d26896f1","e":"d26896f1","steps":[{"h":"659dba92","q":[]},{"h":"948ba08c","q":[]},{"h":"8653732d","q":[]},{"h":"0efa6e70","q":[]}],"notes":{"h":"6046a560","q":[]},"intro":{"h":"1f70cb6f","q":[]}},"З-50":{"i":"fabf58c6","e":"fabf58c6","steps":[{"h":"8dd055d4","q":[]},{"h":"cf5ce27b","q":[]},{"h":"1885dcb0","q":[]},{"h":"9c56b702","q":[]}],"notes":{"h":"facdef10","q":[]},"intro":{"h":"9f9835b1","q":[]}},"З-51":{"i":"476a7d55","e":"476a7d55","steps":[{"h":"1df6bec4","q":[]},{"h":"f0142fba","q":[]},{"h":"b0188ed1","q":[]}],"notes":{"h":"5a9004c1","q":[]},"intro":{"h":"83e00b4d","q":[]}}});
+const NOTES_58=Object.freeze({"З-01":"b4485460","О-01":"9b8a9a34","П-01":"2fe4bb39","П-02":"6fd6db78","П-03":"601a6d98","Г-01":"8ee30509","О-04":"656489ab","О-08":"d8b2c5c7","Г-02":"4db75031","Г-03":"73c03bbb","М-01":"38bb6bf4","М-03":"7205c511","Г-06":"7e8c38be","Д-06":"f51c710a","О-09":"aaad8dd6","О-10":"0bb22792","О-13":"387b33e1","О-14":"6135eb79","О-15":"526d2089","Г-08":"41c2593e","Г-11":"b53917e7","З-13":"429c55e2","П-07":"85e8751b","З-14":"48fd0108","П-09":"6679a1c1","П-10":"06a01072","М-06":"ff1660b1","О-19":"0f01b497","П-11":"3b0d5098","Г-13":"c7258373","З-17":"27616f04","З-18":"ad542258","Д-16":"6cfc559c","Д-17":"7b1e4ead"});
 function reviewedQuantityRule(r){
   if(!r||!Array.isArray(r.ingredients))return null;
   const key=ingredientQuantityKey(r);
-  for(const table of [RECIPE_QUANTITY_RULES,RECIPE_QUANTITY_RULES_54]){
+  for(const table of [RECIPE_QUANTITY_RULES_58,RECIPE_QUANTITY_RULES,RECIPE_QUANTITY_RULES_54]){
     const entry=Object.prototype.hasOwnProperty.call(table,r.num)?table[r.num]:null;
     if(entry&&(key===entry.i||key===entry.e))return entry;
   }
@@ -1057,6 +1129,7 @@ function reviewedQuantityRule(r){
 }
 function reviewedLine(r,entry,kind,index,source,p){
   const scale=p/(r.portionsBase||1),s=String(source||'');
+  if(kind==='notes' && NOTES_58[r.num]===quantityHash(s))return {text:s,reviewed:true};
   let rule=kind==='steps'?entry?.steps[index]:entry?.[kind];
   // Reordering unchanged steps is safe; never apply a rule to altered text.
   if(kind==='steps'&&entry&&(!rule||rule.h!==quantityHash(s))){const original=entry.steps.findIndex(x=>x.h===quantityHash(s));rule=entry.steps[original];if(original>=0)index=original;}
@@ -1166,6 +1239,7 @@ const BATCH_NOTES=Object.freeze({"О-23":"Мясо заранее, лаваш, �
 const DEFAULT_PANS={24:2,28:3.3};
 const SEED_56_HASHES=Object.freeze({"З-01":"d33978a9","З-02":"28a5cdcb","З-03":"c798ec4e","З-04":"1b8a2b23","З-05":"962651ab","З-06":"b659fa54","О-01":"dda6cd60","О-02":"e9bc6206","О-03":"f88c476d","П-01":"a912d368","П-02":"a8d0a741","П-03":"3ffcafbd","П-04":"29a95ecf","П-05":"2a2e7300","Г-01":"ea15eee9","З-07":"d51c8c9e","О-04":"e78b363c","О-08":"604874e0","Д-01":"17b761aa","З-08":"f7d959c2","О-05":"7cdcda9a","О-06":"eea76033","О-07":"2e95440c","Г-02":"7708e85d","Г-03":"054e80d1","Г-04":"75946e70","М-01":"0be0c9bd","М-02":"1b343bf0","М-03":"995b026e","М-04":"ecd64fab","Д-02":"9e8a3e92","Д-03":"0293424f","Д-04":"f3632996","Д-05":"aa415411","З-09":"b6ca23e6","З-10":"25d153c6","З-11":"ad5b3884","З-12":"ab34a824","Г-05":"5a3f1396","Г-06":"120dc886","П-06":"92369a8a","Д-06":"509ed59b","Д-07":"9335ae4d","Д-08":"d2ed45c8","О-09":"6979c438","О-10":"28da45cf","О-11":"bab3a191","О-12":"4d730929","О-13":"5b7a2113","О-14":"02da4cfa","О-15":"5a48671b","Г-07":"41d03e7a","Г-08":"074758a1","Г-09":"4a9904c9","Г-10":"0951f184","Г-11":"c0f13ad1","М-05":"df063641","З-13":"ab0c9d1b","Д-09":"5c576e95","Д-10":"a136a3fa","Д-11":"c03620f2","П-07":"29824e99","П-08":"4550fd21","З-14":"a25bf69e","З-15":"920bd267","О-16":"87aed89e","О-17":"03e1f059","О-18":"549141bd","П-09":"1e1a0425","П-10":"69215533","Г-12":"79e387d4","М-06":"f18ffe79","Д-12":"05565723","Д-13":"9bb03ee8","Д-14":"24ccc557","Д-15":"4294ea5a","З-16":"7402caf8","О-19":"36623ece","П-11":"8e7a3056","Г-13":"99f4dadf","З-17":"4406e430","З-18":"2821dbd6","Д-16":"dbe1c6b3","Д-17":"d4edc5a1","З-19":"0f6164c1","З-20":"ffc87b5f","З-21":"1fe9a219","З-22":"03845c70","З-23":"d9062562","З-24":"654b5294","З-25":"c0766067","З-26":"12461884","З-27":"cdc22d97","З-28":"1840c155","З-29":"470d0354","З-30":"835abbbf","З-31":"98b4acd1","З-32":"83a7becb","З-33":"e9bb2fff","З-34":"9150720f","О-20":"35bfa7f6","О-21":"f1e498cc","О-22":"1ff5a014","Г-14":"dc215652","Г-15":"c5012873","З-35":"d2498985","З-36":"b334a74d","З-37":"568b9e33","Г-16":"85d836dd","О-23":"2ea512c8","О-24":"483c8286","О-25":"5cdb4d8a","О-26":"74029287","О-27":"c3d3f4a7","О-28":"c1d7aaa3","О-29":"18c807bf","О-30":"a194f298","О-31":"8ab96528","О-32":"42c4bce4","О-33":"fbb3b0f2","О-34":"7a94bdc3","О-35":"56a71a77","О-36":"20b3f190","О-37":"3afccbbc","О-38":"30ab87e6","О-39":"e9a51bd1","О-40":"2b20f7fd","О-41":"74f7588e","О-42":"c3f467e2","О-43":"f2897efe","О-44":"0ec066ce","О-45":"32bb0fb3","О-46":"f76dd2ba","О-47":"d297ecdd","О-48":"c5a5f6ea","С-01":"013ceebe","С-02":"ccc57b6c","С-03":"068d6042","С-04":"be2c01ad","С-05":"31479efe","С-06":"e893e3da","С-07":"afcd88a2","С-08":"dd2d7e07"});
 const SEED_57_HASHES=Object.freeze({"З-01":"0c2da799","З-02":"804a3cad","З-03":"d735aac9","З-04":"9fe76881","З-05":"928820ea","З-06":"da6bf7b0","О-01":"33db8901","О-02":"c7219050","О-03":"9615e14c","П-01":"01eff466","П-02":"271bba99","П-03":"509c8333","П-04":"ffb14c99","П-05":"df7c6a3d","Г-01":"b20c2396","З-07":"b022fa49","О-04":"eb554bcc","О-08":"cff9e66e","Д-01":"4ab76dd3","З-08":"eb8f2ea2","О-05":"d7ba675e","О-06":"23b79aa5","О-07":"d3206256","Г-02":"91389d82","Г-03":"52ac4c03","Г-04":"830ca9c7","М-01":"08674f64","М-02":"ccea7aae","М-03":"96c43e6f","М-04":"920a02ff","Д-02":"6d85f08e","Д-03":"efe761d6","Д-04":"934dc628","Д-05":"2d357a95","З-09":"b1f3a000","З-10":"405f72ef","З-11":"7c9013d6","З-12":"eea7ecc5","Г-05":"83ede878","Г-06":"d02fa50d","П-06":"26447079","Д-06":"10f95462","Д-07":"57396abf","Д-08":"ba3f2642","О-09":"d360380a","О-10":"c5f7096f","О-11":"2a139d66","О-12":"5d7e4368","О-13":"f7bbcdea","О-14":"43e2005d","О-15":"622be636","Г-07":"9f9e7a58","Г-08":"cb0c17bd","Г-09":"d66da9c0","Г-10":"e44d9431","Г-11":"de123a6c","М-05":"4783a370","З-13":"34350bb1","Д-09":"4700e1d4","Д-10":"c60243cc","Д-11":"1d56bb5e","П-07":"42e643d7","П-08":"e6f9e903","З-14":"01fda8c3","З-15":"83cff0bd","О-16":"7af4d7eb","О-17":"731a53a1","О-18":"8f42b3f4","П-09":"4026be4b","П-10":"23bd2901","Г-12":"b781f4ee","М-06":"e1b36520","Д-12":"a2f45ef5","Д-13":"7b775f53","Д-14":"dae1bbf5","Д-15":"329f81e1","З-16":"01271ef7","О-19":"272baac8","П-11":"9259527a","Г-13":"f91671d9","З-17":"5e5fce18","З-18":"50559168","Д-16":"aec27bd0","Д-17":"a37b6874","З-19":"a2aea453","З-20":"0c01b9a3","З-21":"c71e6269","З-22":"6fb5152f","З-23":"f70b863d","З-24":"abd7434e","З-25":"65607eec","З-26":"330d046e","З-27":"f12ebc6c","З-28":"fa8b919a","З-29":"f63506e3","З-30":"5a348d8a","З-31":"1821cfda","З-32":"ec86042b","З-33":"6baefea0","З-34":"2304f9c9","О-20":"fb63c7e0","О-21":"6386ae13","О-22":"2096d1b9","Г-14":"4afb8bb7","Г-15":"76ff0124","З-35":"1ad32cdf","З-36":"05099859","З-37":"4203abfe","Г-16":"4c126964","О-23":"7b562101","О-24":"ad0cbf0c","О-25":"b4957503","О-26":"266c0d0d","О-27":"2021ebe9","О-28":"fbabaf5e","О-29":"3bf10ca2","О-30":"9b7d2da5","О-31":"4161f996","О-32":"77e88037","О-33":"924a2d41","О-34":"8607fca9","О-35":"8c37c1e1","О-36":"d1b06347","О-37":"acd357a6","О-38":"8cc95312","О-39":"cc5ca5a7","О-40":"0b6a6e28","О-41":"a511db2a","О-42":"1b802023","О-43":"edd80c12","О-44":"f5064c75","О-45":"628f410b","О-46":"b96c6ed4","О-47":"9844e530","О-48":"fff225ed","С-01":"58e88dc3","С-02":"65bf9d85","С-03":"efd2d77d","С-04":"b4b8c509","С-05":"def53f2c","С-06":"9ede0072","С-07":"f99d210f","С-08":"f2882cb7"});
+const SEED_571_HASHES=Object.freeze({"З-01":"0c2da799","З-02":"804a3cad","З-03":"d735aac9","З-04":"9fe76881","З-05":"928820ea","З-06":"da6bf7b0","О-01":"33db8901","О-02":"c7219050","О-03":"9615e14c","П-01":"01eff466","П-02":"271bba99","П-03":"509c8333","П-04":"ffb14c99","П-05":"df7c6a3d","Г-01":"b20c2396","З-07":"b022fa49","О-04":"eb554bcc","О-08":"8228a676","Д-01":"a89db797","З-08":"eb8f2ea2","О-05":"492016de","О-06":"23b79aa5","О-07":"2812da92","Г-02":"91389d82","Г-03":"b4a37ef3","Г-04":"830ca9c7","М-01":"08674f64","М-02":"ccea7aae","М-03":"96c43e6f","М-04":"920a02ff","Д-02":"6d85f08e","Д-03":"602b99da","Д-04":"934dc628","Д-05":"2d357a95","З-09":"b1f3a000","З-10":"405f72ef","З-11":"7c9013d6","З-12":"5a39a2fb","Г-05":"83ede878","Г-06":"d02fa50d","П-06":"26447079","Д-06":"3a7c0145","Д-07":"b9ac5fde","Д-08":"5e1e7e53","О-09":"d360380a","О-10":"c5f7096f","О-11":"2a139d66","О-12":"5d7e4368","О-13":"f7bbcdea","О-14":"43e2005d","О-15":"622be636","Г-07":"9f9e7a58","Г-08":"cb0c17bd","Г-09":"d66da9c0","Г-10":"e44d9431","Г-11":"de123a6c","М-05":"4783a370","З-13":"34350bb1","Д-09":"17ca563f","Д-10":"d6f78e4f","Д-11":"1d56bb5e","П-07":"42e643d7","П-08":"e6f9e903","З-14":"01fda8c3","З-15":"83cff0bd","О-16":"7af4d7eb","О-17":"731a53a1","О-18":"8f42b3f4","П-09":"4026be4b","П-10":"23bd2901","Г-12":"b781f4ee","М-06":"630c4e9c","Д-12":"b45616e2","Д-13":"ce90ef18","Д-14":"dd7f2e16","Д-15":"2581999f","З-16":"01271ef7","О-19":"272baac8","П-11":"9259527a","Г-13":"f91671d9","З-17":"49a203a9","З-18":"ce35d809","Д-16":"c6c0b286","Д-17":"5e5800e7","З-19":"a2aea453","З-20":"0c01b9a3","З-21":"c71e6269","З-22":"6fb5152f","З-23":"f70b863d","З-24":"abd7434e","З-25":"65607eec","З-26":"330d046e","З-27":"f12ebc6c","З-28":"fa8b919a","З-29":"f63506e3","З-30":"5a348d8a","З-31":"1821cfda","З-32":"ec86042b","З-33":"6baefea0","З-34":"2304f9c9","О-20":"fb63c7e0","О-21":"6386ae13","О-22":"2096d1b9","Г-14":"4afb8bb7","Г-15":"76ff0124","З-35":"1ad32cdf","З-36":"05099859","З-37":"4203abfe","Г-16":"4c126964","О-23":"7b562101","О-24":"ad0cbf0c","О-25":"b4957503","О-26":"266c0d0d","О-27":"2021ebe9","О-28":"fbabaf5e","О-29":"3bf10ca2","О-30":"10cf9347","О-31":"37d78572","О-32":"cf3a00ef","О-33":"924a2d41","О-34":"8607fca9","О-35":"8c37c1e1","О-36":"d1b06347","О-37":"acd357a6","О-38":"8cc95312","О-39":"cc5ca5a7","О-40":"0b6a6e28","О-41":"a511db2a","О-42":"1b802023","О-43":"edd80c12","О-44":"f5064c75","О-45":"628f410b","О-46":"b96c6ed4","О-47":"9844e530","О-48":"fff225ed","С-01":"58e88dc3","С-02":"072d8e74","С-03":"efd2d77d","С-04":"b4b8c509","С-05":"def53f2c","С-06":"9ede0072","С-07":"f99d210f","С-08":"f2882cb7"});
 function recipeSeedHash(r){return quantityHash(JSON.stringify(Object.keys(r).filter(k=>k!=='custom').sort().map(k=>[k,r[k]])));}
 function normalizePreferences(x){
   x.excludedProducts=Array.isArray(x.excludedProducts)?[...new Set(x.excludedProducts.filter(n=>typeof n==='string'&&n.trim()).map(n=>n.trim().slice(0,200)))].slice(0,500):[];
@@ -1317,7 +1391,7 @@ const DAY_NAMES = DATA.days.map(d => d[1]);
 const SLOT_IDS = DATA.slots.map(s => s[0]);
 const SLOT_NAMES = DATA.slots.map(s => s[1]);
 
-const STORAGE_56=Object.freeze({"З-01":{"sig":"ad47ace7","exp":"ad47ace7","rice":false,"kind":"fresh","hours":24},"З-02":{"sig":"b8027ea0","exp":"b8027ea0","rice":false,"kind":"fresh","hours":24},"З-03":{"sig":"3a38ae79","exp":"3a38ae79","rice":false,"kind":"fresh","hours":24},"З-04":{"sig":"bb9cd113","exp":"bb9cd113","rice":true,"kind":"component","hours":24},"З-05":{"sig":"3598d22b","exp":"3598d22b","rice":false,"kind":"cold","hours":48},"З-06":{"sig":"01438617","exp":"01438617","rice":false,"kind":"fresh","hours":24},"О-01":{"sig":"b7bd0ff9","exp":"b7bd0ff9","rice":false,"kind":"component","hours":48},"О-02":{"sig":"8b02e4c1","exp":"8b02e4c1","rice":false,"kind":"component","hours":48},"О-03":{"sig":"96b2a437","exp":"96b2a437","rice":false,"kind":"component","hours":48},"П-01":{"sig":"d68fb25d","exp":"d68fb25d","rice":true,"kind":"component","hours":24},"П-02":{"sig":"817c4d36","exp":"817c4d36","rice":false,"kind":"component","hours":48},"П-03":{"sig":"6ca7e56f","exp":"6ca7e56f","rice":false,"kind":"component","hours":48},"П-04":{"sig":"d8f04eb6","exp":"d8f04eb6","rice":false,"kind":"freeze","hours":48},"П-05":{"sig":"459f66b8","exp":"459f66b8","rice":false,"kind":"freeze","hours":48},"Г-01":{"sig":"bab41b5e","exp":"bab41b5e","rice":false,"kind":"freeze","hours":48},"З-07":{"sig":"fa6917c2","exp":"fa6917c2","rice":false,"kind":"fresh","hours":24},"О-04":{"sig":"2ffc05df","exp":"2ffc05df","rice":false,"kind":"fresh","hours":24},"О-08":{"sig":"303cea35","exp":"303cea35","rice":false,"kind":"component","hours":48},"Д-01":{"sig":"0430063f","exp":"0430063f","rice":false,"kind":"frozen","hours":24},"З-08":{"sig":"31e4d4e3","exp":"31e4d4e3","rice":false,"kind":"fresh","hours":24},"О-05":{"sig":"96c8fda9","exp":"96c8fda9","rice":false,"kind":"freeze","hours":48},"О-06":{"sig":"ad1defd2","exp":"ad1defd2","rice":true,"kind":"freeze","hours":24},"О-07":{"sig":"14c68713","exp":"14c68713","rice":false,"kind":"component","hours":48},"Г-02":{"sig":"fbf3e180","exp":"fbf3e180","rice":false,"kind":"component","hours":48},"Г-03":{"sig":"255742e8","exp":"255742e8","rice":true,"kind":"freeze","hours":24},"Г-04":{"sig":"b5240959","exp":"b5240959","rice":true,"kind":"freeze","hours":24},"М-01":{"sig":"97dc804d","exp":"97dc804d","rice":false,"kind":"component","hours":48},"М-02":{"sig":"41cbfe2a","exp":"41cbfe2a","rice":false,"kind":"freeze","hours":48},"М-03":{"sig":"ac653e52","exp":"ac653e52","rice":false,"kind":"freeze","hours":48},"М-04":{"sig":"88de8684","exp":"88de8684","rice":false,"kind":"component","hours":48},"Д-02":{"sig":"9a58fe19","exp":"9a58fe19","rice":false,"kind":"frozen","hours":24},"Д-03":{"sig":"ceb8ec94","exp":"ceb8ec94","rice":false,"kind":"cold","hours":48},"Д-04":{"sig":"a8d1d5b6","exp":"a8d1d5b6","rice":false,"kind":"component","hours":48},"Д-05":{"sig":"94406ba5","exp":"94406ba5","rice":false,"kind":"cold","hours":48},"З-09":{"sig":"f67af7ca","exp":"f67af7ca","rice":false,"kind":"fresh","hours":24},"З-10":{"sig":"2e260880","exp":"2e260880","rice":false,"kind":"fresh","hours":24},"З-11":{"sig":"c646f5b5","exp":"c646f5b5","rice":false,"kind":"fresh","hours":24},"З-12":{"sig":"461df743","exp":"461df743","rice":false,"kind":"fresh","hours":24},"Г-05":{"sig":"59789531","exp":"59789531","rice":false,"kind":"component","hours":48},"Г-06":{"sig":"2f6362c2","exp":"2f6362c2","rice":false,"kind":"component","hours":48},"П-06":{"sig":"39b0c572","exp":"39b0c572","rice":true,"kind":"freeze","hours":24},"Д-06":{"sig":"227ddb48","exp":"227ddb48","rice":false,"kind":"cold","hours":48},"Д-07":{"sig":"9b4595a7","exp":"9b4595a7","rice":false,"kind":"frozen","hours":24},"Д-08":{"sig":"b58ad5e9","exp":"b58ad5e9","rice":false,"kind":"fresh","hours":24},"О-09":{"sig":"7e71e89c","exp":"7e71e89c","rice":false,"kind":"freeze","hours":48},"О-10":{"sig":"af23badd","exp":"af23badd","rice":true,"kind":"component","hours":24},"О-11":{"sig":"4dc88069","exp":"4dc88069","rice":true,"kind":"freeze","hours":24},"О-12":{"sig":"05dcc020","exp":"05dcc020","rice":false,"kind":"component","hours":48},"О-13":{"sig":"c5a5a7eb","exp":"c5a5a7eb","rice":false,"kind":"freeze","hours":48},"О-14":{"sig":"50e9e523","exp":"50e9e523","rice":false,"kind":"freeze","hours":48},"О-15":{"sig":"3744e7aa","exp":"3744e7aa","rice":false,"kind":"component","hours":48},"Г-07":{"sig":"f5ad0848","exp":"f5ad0848","rice":false,"kind":"component","hours":48},"Г-08":{"sig":"aab3e26e","exp":"aab3e26e","rice":false,"kind":"component","hours":48},"Г-09":{"sig":"254a9912","exp":"254a9912","rice":false,"kind":"component","hours":48},"Г-10":{"sig":"09983fbb","exp":"09983fbb","rice":false,"kind":"freeze","hours":48},"Г-11":{"sig":"a081dc68","exp":"a081dc68","rice":false,"kind":"component","hours":48},"М-05":{"sig":"0eee88bd","exp":"0eee88bd","rice":false,"kind":"component","hours":48},"З-13":{"sig":"28e88a4b","exp":"28e88a4b","rice":false,"kind":"fresh","hours":24},"Д-09":{"sig":"cc711cef","exp":"cc711cef","rice":false,"kind":"fresh","hours":24},"Д-10":{"sig":"2c4bc140","exp":"2c4bc140","rice":false,"kind":"cold","hours":48},"Д-11":{"sig":"27e847e4","exp":"27e847e4","rice":false,"kind":"component","hours":48},"П-07":{"sig":"64386805","exp":"64386805","rice":false,"kind":"component","hours":48},"П-08":{"sig":"ad598a31","exp":"ad598a31","rice":true,"kind":"freeze","hours":24},"З-14":{"sig":"6f67e22a","exp":"6f67e22a","rice":false,"kind":"fresh","hours":24},"З-15":{"sig":"063c39e2","exp":"063c39e2","rice":false,"kind":"fresh","hours":24},"О-16":{"sig":"58369a98","exp":"58369a98","rice":false,"kind":"freeze","hours":48},"О-17":{"sig":"f77d8ff5","exp":"f77d8ff5","rice":false,"kind":"component","hours":48},"О-18":{"sig":"25c0bd67","exp":"25c0bd67","rice":false,"kind":"component","hours":48},"П-09":{"sig":"ca562151","exp":"ca562151","rice":false,"kind":"freeze","hours":48},"П-10":{"sig":"e4c4f433","exp":"e4c4f433","rice":false,"kind":"component","hours":48},"Г-12":{"sig":"739a7527","exp":"739a7527","rice":false,"kind":"component","hours":48},"М-06":{"sig":"43e28f60","exp":"43e28f60","rice":false,"kind":"freeze","hours":48},"Д-12":{"sig":"6360f87a","exp":"6360f87a","rice":false,"kind":"fresh","hours":24},"Д-13":{"sig":"3556b39c","exp":"3556b39c","rice":false,"kind":"frozen","hours":24},"Д-14":{"sig":"ffde97d2","exp":"ffde97d2","rice":false,"kind":"cold","hours":48},"Д-15":{"sig":"4cc83029","exp":"4cc83029","rice":false,"kind":"component","hours":48},"З-16":{"sig":"eb463d47","exp":"eb463d47","rice":false,"kind":"fresh","hours":24},"О-19":{"sig":"664bc7e7","exp":"664bc7e7","rice":true,"kind":"component","hours":24},"П-11":{"sig":"6c251558","exp":"6c251558","rice":false,"kind":"component","hours":48},"Г-13":{"sig":"70735826","exp":"70735826","rice":true,"kind":"freeze","hours":24},"З-17":{"sig":"58122b2c","exp":"58122b2c","rice":false,"kind":"fresh","hours":24},"З-18":{"sig":"5b3646b9","exp":"5b3646b9","rice":false,"kind":"fresh","hours":24},"Д-16":{"sig":"e10e19e2","exp":"e10e19e2","rice":false,"kind":"fresh","hours":24},"Д-17":{"sig":"a5003b2a","exp":"a5003b2a","rice":false,"kind":"fresh","hours":24},"З-19":{"sig":"40493b62","exp":"40493b62","rice":false,"kind":"fresh","hours":24},"З-20":{"sig":"e7845e61","exp":"e7845e61","rice":false,"kind":"fresh","hours":24},"З-21":{"sig":"1347360c","exp":"1347360c","rice":false,"kind":"fresh","hours":24},"З-22":{"sig":"952464af","exp":"952464af","rice":false,"kind":"fresh","hours":24},"З-23":{"sig":"26f513c0","exp":"26f513c0","rice":false,"kind":"fresh","hours":24},"З-24":{"sig":"a7c7f7f3","exp":"a7c7f7f3","rice":false,"kind":"fresh","hours":24},"З-25":{"sig":"d72d4fb1","exp":"d72d4fb1","rice":false,"kind":"fresh","hours":24},"З-26":{"sig":"ab7dbc98","exp":"ab7dbc98","rice":false,"kind":"fresh","hours":24},"З-27":{"sig":"ca2ed30a","exp":"ca2ed30a","rice":false,"kind":"fresh","hours":24},"З-28":{"sig":"af4bf3b5","exp":"af4bf3b5","rice":false,"kind":"fresh","hours":24},"З-29":{"sig":"e3de37d2","exp":"e3de37d2","rice":false,"kind":"fresh","hours":24},"З-30":{"sig":"7c285859","exp":"7c285859","rice":false,"kind":"fresh","hours":24},"З-31":{"sig":"1b1fc428","exp":"1b1fc428","rice":false,"kind":"fresh","hours":24},"З-32":{"sig":"c1460534","exp":"c1460534","rice":false,"kind":"component","hours":48},"З-33":{"sig":"56fc7f64","exp":"56fc7f64","rice":false,"kind":"component","hours":48},"З-34":{"sig":"8b26023f","exp":"8b26023f","rice":false,"kind":"component","hours":48},"О-20":{"sig":"3557fd49","exp":"3557fd49","rice":false,"kind":"fresh","hours":24},"О-21":{"sig":"0b9c502f","exp":"0b9c502f","rice":false,"kind":"fresh","hours":24},"О-22":{"sig":"4060e28a","exp":"4060e28a","rice":false,"kind":"fresh","hours":24},"Г-14":{"sig":"05afd320","exp":"05afd320","rice":false,"kind":"fresh","hours":24},"Г-15":{"sig":"8daa317c","exp":"8daa317c","rice":false,"kind":"fresh","hours":24},"З-35":{"sig":"95c43a67","exp":"95c43a67","rice":false,"kind":"fresh","hours":24},"З-36":{"sig":"1712e887","exp":"1712e887","rice":false,"kind":"fresh","hours":24},"З-37":{"sig":"5ece833b","exp":"5ece833b","rice":false,"kind":"fresh","hours":24},"Г-16":{"sig":"e6a2816d","exp":"e6a2816d","rice":false,"kind":"fresh","hours":24},"О-23":{"sig":"7229ac3b","exp":"7229ac3b","rice":false,"kind":"fresh","hours":24},"О-24":{"sig":"597a25b4","exp":"597a25b4","rice":false,"kind":"fresh","hours":24},"О-25":{"sig":"009ce2ff","exp":"009ce2ff","rice":false,"kind":"fresh","hours":24},"О-26":{"sig":"a2a24826","exp":"a2a24826","rice":false,"kind":"fresh","hours":24},"О-27":{"sig":"1407fdd1","exp":"1407fdd1","rice":false,"kind":"fresh","hours":24},"О-28":{"sig":"7ab279bf","exp":"7ab279bf","rice":false,"kind":"fresh","hours":24},"О-29":{"sig":"9cada666","exp":"9cada666","rice":true,"kind":"component","hours":24},"О-30":{"sig":"f3aaa036","exp":"f3aaa036","rice":false,"kind":"fresh","hours":24},"О-31":{"sig":"9df52823","exp":"9df52823","rice":false,"kind":"fresh","hours":24},"О-32":{"sig":"cad4b69c","exp":"cad4b69c","rice":false,"kind":"fresh","hours":24},"О-33":{"sig":"2b3ec6db","exp":"2b3ec6db","rice":false,"kind":"fresh","hours":24},"О-34":{"sig":"a32a5c1b","exp":"a32a5c1b","rice":false,"kind":"fresh","hours":24},"О-35":{"sig":"5a7d82d6","exp":"5a7d82d6","rice":false,"kind":"fresh","hours":24},"О-36":{"sig":"3db50cba","exp":"3db50cba","rice":true,"kind":"component","hours":24},"О-37":{"sig":"714bef33","exp":"714bef33","rice":true,"kind":"component","hours":24},"О-38":{"sig":"8a29bda9","exp":"8a29bda9","rice":false,"kind":"component","hours":48},"О-39":{"sig":"e9947170","exp":"e9947170","rice":false,"kind":"component","hours":48},"О-40":{"sig":"0d1290de","exp":"0d1290de","rice":true,"kind":"fresh","hours":24},"О-41":{"sig":"1d806f13","exp":"1d806f13","rice":true,"kind":"freeze","hours":24},"О-42":{"sig":"a5cbd75e","exp":"a5cbd75e","rice":true,"kind":"freeze","hours":24},"О-43":{"sig":"c901fff0","exp":"c901fff0","rice":false,"kind":"component","hours":48},"О-44":{"sig":"24caf1de","exp":"24caf1de","rice":false,"kind":"component","hours":48},"О-45":{"sig":"cce164d0","exp":"cce164d0","rice":true,"kind":"component","hours":24},"О-46":{"sig":"de3bef5a","exp":"de3bef5a","rice":true,"kind":"component","hours":24},"О-47":{"sig":"8813c7ce","exp":"8813c7ce","rice":true,"kind":"freeze","hours":24},"О-48":{"sig":"53b412cb","exp":"53b412cb","rice":true,"kind":"component","hours":24},"С-01":{"sig":"8a4e0447","exp":"8a4e0447","rice":false,"kind":"cold","hours":24},"С-02":{"sig":"3e6b0720","exp":"3e6b0720","rice":false,"kind":"cold","hours":24},"С-03":{"sig":"49ea686a","exp":"49ea686a","rice":false,"kind":"cold","hours":24},"С-04":{"sig":"163a65d5","exp":"163a65d5","rice":false,"kind":"cold","hours":24},"С-05":{"sig":"bdf9c720","exp":"bdf9c720","rice":false,"kind":"cold","hours":24},"С-06":{"sig":"b313dc9d","exp":"b313dc9d","rice":false,"kind":"cold","hours":24},"С-07":{"sig":"64b7cf4f","exp":"64b7cf4f","rice":false,"kind":"cold","hours":24},"С-08":{"sig":"3365f229","exp":"3365f229","rice":false,"kind":"component","hours":24}});
+const STORAGE_56=Object.freeze({"З-38":{"sig":"8eaa4abc","exp":"8eaa4abc","rice":false,"kind":"fresh","hours":24},"З-39":{"sig":"83263e27","exp":"83263e27","rice":false,"kind":"fresh","hours":24},"З-40":{"sig":"b4b3bf2d","exp":"b4b3bf2d","rice":false,"kind":"fresh","hours":24},"З-41":{"sig":"dcfac8c8","exp":"dcfac8c8","rice":false,"kind":"fresh","hours":24},"З-42":{"sig":"b2682cee","exp":"b2682cee","rice":false,"kind":"fresh","hours":24},"З-43":{"sig":"893a3644","exp":"893a3644","rice":false,"kind":"fresh","hours":24},"З-44":{"sig":"b08f6283","exp":"b08f6283","rice":false,"kind":"fresh","hours":24},"З-45":{"sig":"e4686df7","exp":"e4686df7","rice":false,"kind":"fresh","hours":24},"З-46":{"sig":"a72b88d1","exp":"a72b88d1","rice":false,"kind":"fresh","hours":24},"З-47":{"sig":"ac509c44","exp":"ac509c44","rice":false,"kind":"fresh","hours":24},"З-48":{"sig":"67e7845c","exp":"67e7845c","rice":false,"kind":"fresh","hours":24},"З-49":{"sig":"c35d8561","exp":"c35d8561","rice":false,"kind":"fresh","hours":24},"З-50":{"sig":"5b5b1657","exp":"5b5b1657","rice":false,"kind":"fresh","hours":24},"З-51":{"sig":"bad904cb","exp":"bad904cb","rice":false,"kind":"fresh","hours":24},"З-01":{"sig":"ad47ace7","exp":"ad47ace7","rice":false,"kind":"fresh","hours":24},"З-02":{"sig":"b8027ea0","exp":"b8027ea0","rice":false,"kind":"fresh","hours":24},"З-03":{"sig":"3a38ae79","exp":"3a38ae79","rice":false,"kind":"fresh","hours":24},"З-04":{"sig":"bb9cd113","exp":"bb9cd113","rice":true,"kind":"component","hours":24},"З-05":{"sig":"3598d22b","exp":"3598d22b","rice":false,"kind":"cold","hours":48},"З-06":{"sig":"01438617","exp":"01438617","rice":false,"kind":"fresh","hours":24},"О-01":{"sig":"b7bd0ff9","exp":"b7bd0ff9","rice":false,"kind":"component","hours":48},"О-02":{"sig":"8b02e4c1","exp":"8b02e4c1","rice":false,"kind":"component","hours":48},"О-03":{"sig":"96b2a437","exp":"96b2a437","rice":false,"kind":"component","hours":48},"П-01":{"sig":"d68fb25d","exp":"d68fb25d","rice":true,"kind":"component","hours":24},"П-02":{"sig":"817c4d36","exp":"817c4d36","rice":false,"kind":"component","hours":48},"П-03":{"sig":"6ca7e56f","exp":"6ca7e56f","rice":false,"kind":"component","hours":48},"П-04":{"sig":"d8f04eb6","exp":"d8f04eb6","rice":false,"kind":"freeze","hours":48},"П-05":{"sig":"459f66b8","exp":"459f66b8","rice":false,"kind":"freeze","hours":48},"Г-01":{"sig":"bab41b5e","exp":"bab41b5e","rice":false,"kind":"freeze","hours":48},"З-07":{"sig":"fa6917c2","exp":"fa6917c2","rice":false,"kind":"fresh","hours":24},"О-04":{"sig":"2ffc05df","exp":"2ffc05df","rice":false,"kind":"fresh","hours":24},"О-08":{"sig":"303cea35","exp":"303cea35","rice":false,"kind":"component","hours":48},"Д-01":{"sig":"0430063f","exp":"0430063f","rice":false,"kind":"frozen","hours":24},"З-08":{"sig":"31e4d4e3","exp":"31e4d4e3","rice":false,"kind":"fresh","hours":24},"О-05":{"sig":"96c8fda9","exp":"96c8fda9","rice":false,"kind":"freeze","hours":48},"О-06":{"sig":"ad1defd2","exp":"ad1defd2","rice":true,"kind":"freeze","hours":24},"О-07":{"sig":"14c68713","exp":"14c68713","rice":false,"kind":"component","hours":48},"Г-02":{"sig":"fbf3e180","exp":"fbf3e180","rice":false,"kind":"component","hours":48},"Г-03":{"sig":"255742e8","exp":"255742e8","rice":true,"kind":"freeze","hours":24},"Г-04":{"sig":"b5240959","exp":"b5240959","rice":true,"kind":"freeze","hours":24},"М-01":{"sig":"97dc804d","exp":"97dc804d","rice":false,"kind":"component","hours":48},"М-02":{"sig":"41cbfe2a","exp":"41cbfe2a","rice":false,"kind":"freeze","hours":48},"М-03":{"sig":"ac653e52","exp":"ac653e52","rice":false,"kind":"freeze","hours":48},"М-04":{"sig":"88de8684","exp":"88de8684","rice":false,"kind":"component","hours":48},"Д-02":{"sig":"9a58fe19","exp":"9a58fe19","rice":false,"kind":"frozen","hours":24},"Д-03":{"sig":"ceb8ec94","exp":"ceb8ec94","rice":false,"kind":"cold","hours":48},"Д-04":{"sig":"a8d1d5b6","exp":"a8d1d5b6","rice":false,"kind":"component","hours":48},"Д-05":{"sig":"94406ba5","exp":"94406ba5","rice":false,"kind":"cold","hours":48},"З-09":{"sig":"f67af7ca","exp":"f67af7ca","rice":false,"kind":"fresh","hours":24},"З-10":{"sig":"2e260880","exp":"2e260880","rice":false,"kind":"fresh","hours":24},"З-11":{"sig":"c646f5b5","exp":"c646f5b5","rice":false,"kind":"fresh","hours":24},"З-12":{"sig":"461df743","exp":"461df743","rice":false,"kind":"fresh","hours":24},"Г-05":{"sig":"59789531","exp":"59789531","rice":false,"kind":"component","hours":48},"Г-06":{"sig":"2f6362c2","exp":"2f6362c2","rice":false,"kind":"component","hours":48},"П-06":{"sig":"39b0c572","exp":"39b0c572","rice":true,"kind":"freeze","hours":24},"Д-06":{"sig":"227ddb48","exp":"227ddb48","rice":false,"kind":"cold","hours":48},"Д-07":{"sig":"9b4595a7","exp":"9b4595a7","rice":false,"kind":"frozen","hours":24},"Д-08":{"sig":"b58ad5e9","exp":"b58ad5e9","rice":false,"kind":"fresh","hours":24},"О-09":{"sig":"7e71e89c","exp":"7e71e89c","rice":false,"kind":"freeze","hours":48},"О-10":{"sig":"af23badd","exp":"af23badd","rice":true,"kind":"component","hours":24},"О-11":{"sig":"4dc88069","exp":"4dc88069","rice":true,"kind":"freeze","hours":24},"О-12":{"sig":"05dcc020","exp":"05dcc020","rice":false,"kind":"component","hours":48},"О-13":{"sig":"c5a5a7eb","exp":"c5a5a7eb","rice":false,"kind":"freeze","hours":48},"О-14":{"sig":"50e9e523","exp":"50e9e523","rice":false,"kind":"freeze","hours":48},"О-15":{"sig":"3744e7aa","exp":"3744e7aa","rice":false,"kind":"component","hours":48},"Г-07":{"sig":"f5ad0848","exp":"f5ad0848","rice":false,"kind":"component","hours":48},"Г-08":{"sig":"aab3e26e","exp":"aab3e26e","rice":false,"kind":"component","hours":48},"Г-09":{"sig":"254a9912","exp":"254a9912","rice":false,"kind":"component","hours":48},"Г-10":{"sig":"09983fbb","exp":"09983fbb","rice":false,"kind":"freeze","hours":48},"Г-11":{"sig":"a081dc68","exp":"a081dc68","rice":false,"kind":"component","hours":48},"М-05":{"sig":"0eee88bd","exp":"0eee88bd","rice":false,"kind":"component","hours":48},"З-13":{"sig":"28e88a4b","exp":"28e88a4b","rice":false,"kind":"fresh","hours":24},"Д-09":{"sig":"cc711cef","exp":"cc711cef","rice":false,"kind":"fresh","hours":24},"Д-10":{"sig":"2c4bc140","exp":"2c4bc140","rice":false,"kind":"cold","hours":48},"Д-11":{"sig":"27e847e4","exp":"27e847e4","rice":false,"kind":"component","hours":48},"П-07":{"sig":"64386805","exp":"64386805","rice":false,"kind":"component","hours":48},"П-08":{"sig":"ad598a31","exp":"ad598a31","rice":true,"kind":"freeze","hours":24},"З-14":{"sig":"6f67e22a","exp":"6f67e22a","rice":false,"kind":"fresh","hours":24},"З-15":{"sig":"063c39e2","exp":"063c39e2","rice":false,"kind":"fresh","hours":24},"О-16":{"sig":"58369a98","exp":"58369a98","rice":false,"kind":"freeze","hours":48},"О-17":{"sig":"f77d8ff5","exp":"f77d8ff5","rice":false,"kind":"component","hours":48},"О-18":{"sig":"25c0bd67","exp":"25c0bd67","rice":false,"kind":"component","hours":48},"П-09":{"sig":"ca562151","exp":"ca562151","rice":false,"kind":"freeze","hours":48},"П-10":{"sig":"e4c4f433","exp":"e4c4f433","rice":false,"kind":"component","hours":48},"Г-12":{"sig":"739a7527","exp":"739a7527","rice":false,"kind":"component","hours":48},"М-06":{"sig":"43e28f60","exp":"43e28f60","rice":false,"kind":"freeze","hours":48},"Д-12":{"sig":"6360f87a","exp":"6360f87a","rice":false,"kind":"fresh","hours":24},"Д-13":{"sig":"3556b39c","exp":"3556b39c","rice":false,"kind":"frozen","hours":24},"Д-14":{"sig":"ffde97d2","exp":"ffde97d2","rice":false,"kind":"cold","hours":48},"Д-15":{"sig":"4cc83029","exp":"4cc83029","rice":false,"kind":"component","hours":48},"З-16":{"sig":"eb463d47","exp":"eb463d47","rice":false,"kind":"fresh","hours":24},"О-19":{"sig":"664bc7e7","exp":"664bc7e7","rice":true,"kind":"component","hours":24},"П-11":{"sig":"6c251558","exp":"6c251558","rice":false,"kind":"component","hours":48},"Г-13":{"sig":"70735826","exp":"70735826","rice":true,"kind":"freeze","hours":24},"З-17":{"sig":"58122b2c","exp":"58122b2c","rice":false,"kind":"fresh","hours":24},"З-18":{"sig":"5b3646b9","exp":"5b3646b9","rice":false,"kind":"fresh","hours":24},"Д-16":{"sig":"e10e19e2","exp":"e10e19e2","rice":false,"kind":"fresh","hours":24},"Д-17":{"sig":"a5003b2a","exp":"a5003b2a","rice":false,"kind":"fresh","hours":24},"З-19":{"sig":"40493b62","exp":"40493b62","rice":false,"kind":"fresh","hours":24},"З-20":{"sig":"e7845e61","exp":"e7845e61","rice":false,"kind":"fresh","hours":24},"З-21":{"sig":"1347360c","exp":"1347360c","rice":false,"kind":"fresh","hours":24},"З-22":{"sig":"952464af","exp":"952464af","rice":false,"kind":"fresh","hours":24},"З-23":{"sig":"26f513c0","exp":"26f513c0","rice":false,"kind":"fresh","hours":24},"З-24":{"sig":"a7c7f7f3","exp":"a7c7f7f3","rice":false,"kind":"fresh","hours":24},"З-25":{"sig":"d72d4fb1","exp":"d72d4fb1","rice":false,"kind":"fresh","hours":24},"З-26":{"sig":"ab7dbc98","exp":"ab7dbc98","rice":false,"kind":"fresh","hours":24},"З-27":{"sig":"ca2ed30a","exp":"ca2ed30a","rice":false,"kind":"fresh","hours":24},"З-28":{"sig":"af4bf3b5","exp":"af4bf3b5","rice":false,"kind":"fresh","hours":24},"З-29":{"sig":"e3de37d2","exp":"e3de37d2","rice":false,"kind":"fresh","hours":24},"З-30":{"sig":"7c285859","exp":"7c285859","rice":false,"kind":"fresh","hours":24},"З-31":{"sig":"1b1fc428","exp":"1b1fc428","rice":false,"kind":"fresh","hours":24},"З-32":{"sig":"c1460534","exp":"c1460534","rice":false,"kind":"component","hours":48},"З-33":{"sig":"56fc7f64","exp":"56fc7f64","rice":false,"kind":"component","hours":48},"З-34":{"sig":"8b26023f","exp":"8b26023f","rice":false,"kind":"component","hours":48},"О-20":{"sig":"3557fd49","exp":"3557fd49","rice":false,"kind":"fresh","hours":24},"О-21":{"sig":"0b9c502f","exp":"0b9c502f","rice":false,"kind":"fresh","hours":24},"О-22":{"sig":"4060e28a","exp":"4060e28a","rice":false,"kind":"fresh","hours":24},"Г-14":{"sig":"05afd320","exp":"05afd320","rice":false,"kind":"fresh","hours":24},"Г-15":{"sig":"8daa317c","exp":"8daa317c","rice":false,"kind":"fresh","hours":24},"З-35":{"sig":"95c43a67","exp":"95c43a67","rice":false,"kind":"fresh","hours":24},"З-36":{"sig":"1712e887","exp":"1712e887","rice":false,"kind":"fresh","hours":24},"З-37":{"sig":"5ece833b","exp":"5ece833b","rice":false,"kind":"fresh","hours":24},"Г-16":{"sig":"e6a2816d","exp":"e6a2816d","rice":false,"kind":"fresh","hours":24},"О-23":{"sig":"7229ac3b","exp":"7229ac3b","rice":false,"kind":"fresh","hours":24},"О-24":{"sig":"597a25b4","exp":"597a25b4","rice":false,"kind":"fresh","hours":24},"О-25":{"sig":"009ce2ff","exp":"009ce2ff","rice":false,"kind":"fresh","hours":24},"О-26":{"sig":"a2a24826","exp":"a2a24826","rice":false,"kind":"fresh","hours":24},"О-27":{"sig":"1407fdd1","exp":"1407fdd1","rice":false,"kind":"fresh","hours":24},"О-28":{"sig":"7ab279bf","exp":"7ab279bf","rice":false,"kind":"fresh","hours":24},"О-29":{"sig":"9cada666","exp":"9cada666","rice":true,"kind":"component","hours":24},"О-30":{"sig":"f3aaa036","exp":"f3aaa036","rice":false,"kind":"fresh","hours":24},"О-31":{"sig":"9df52823","exp":"9df52823","rice":false,"kind":"fresh","hours":24},"О-32":{"sig":"cad4b69c","exp":"cad4b69c","rice":false,"kind":"fresh","hours":24},"О-33":{"sig":"2b3ec6db","exp":"2b3ec6db","rice":false,"kind":"fresh","hours":24},"О-34":{"sig":"a32a5c1b","exp":"a32a5c1b","rice":false,"kind":"fresh","hours":24},"О-35":{"sig":"5a7d82d6","exp":"5a7d82d6","rice":false,"kind":"fresh","hours":24},"О-36":{"sig":"3db50cba","exp":"3db50cba","rice":true,"kind":"component","hours":24},"О-37":{"sig":"714bef33","exp":"714bef33","rice":true,"kind":"component","hours":24},"О-38":{"sig":"8a29bda9","exp":"8a29bda9","rice":false,"kind":"component","hours":48},"О-39":{"sig":"e9947170","exp":"e9947170","rice":false,"kind":"component","hours":48},"О-40":{"sig":"0d1290de","exp":"0d1290de","rice":true,"kind":"fresh","hours":24},"О-41":{"sig":"1d806f13","exp":"1d806f13","rice":true,"kind":"freeze","hours":24},"О-42":{"sig":"a5cbd75e","exp":"a5cbd75e","rice":true,"kind":"freeze","hours":24},"О-43":{"sig":"c901fff0","exp":"c901fff0","rice":false,"kind":"component","hours":48},"О-44":{"sig":"24caf1de","exp":"24caf1de","rice":false,"kind":"component","hours":48},"О-45":{"sig":"cce164d0","exp":"cce164d0","rice":true,"kind":"component","hours":24},"О-46":{"sig":"de3bef5a","exp":"de3bef5a","rice":true,"kind":"component","hours":24},"О-47":{"sig":"8813c7ce","exp":"8813c7ce","rice":true,"kind":"freeze","hours":24},"О-48":{"sig":"53b412cb","exp":"53b412cb","rice":true,"kind":"component","hours":24},"С-01":{"sig":"8a4e0447","exp":"8a4e0447","rice":false,"kind":"cold","hours":24},"С-02":{"sig":"3e6b0720","exp":"3e6b0720","rice":false,"kind":"cold","hours":24},"С-03":{"sig":"49ea686a","exp":"49ea686a","rice":false,"kind":"cold","hours":24},"С-04":{"sig":"163a65d5","exp":"163a65d5","rice":false,"kind":"cold","hours":24},"С-05":{"sig":"bdf9c720","exp":"bdf9c720","rice":false,"kind":"cold","hours":24},"С-06":{"sig":"b313dc9d","exp":"b313dc9d","rice":false,"kind":"cold","hours":24},"С-07":{"sig":"64b7cf4f","exp":"64b7cf4f","rice":false,"kind":"cold","hours":24},"С-08":{"sig":"3365f229","exp":"3365f229","rice":false,"kind":"component","hours":24}});
 
 /* ---------- 5.6: approximate costs and storage guidance ---------- */
 function normalizePriceCatalog(value){
@@ -1386,7 +1460,7 @@ function productSummary57(name){
 function nutritionAuditHTML(r){
   const x=r.audit57;
   if(!x||r.custom||!Array.isArray(x.missing)||!Array.isArray(x.flags)||!Array.isArray(x.estimated)||!Array.isArray(x.omitted))return '';
-  return '<details class="cost-box"><summary>'+esc(x.status==='recalculated'?'КБЖУ: оценка 5.7':'КБЖУ: прежняя оценка (неполный аудит)')+'</summary><p class="set-hint">'+esc((x.status==='recalculated'?'Пересчёт по основному товару, сырому/сухому весу. Фактическая этикетка и выход могут отличаться.':'Старое значение сохранено: недостаточно данных для полного пересчёта.')+' Замена цены/артикула в запасах не пересчитывает сохранённые КБЖУ рецептов автоматически.')+'</p>'+(x.missing.length?'<p class="set-hint">Не хватает: '+esc(x.missing.join('; '))+'</p>':'')+(x.estimated.length?'<p class="set-hint">Оценочные данные: '+esc(x.estimated.join('; '))+'</p>':'')+(x.omitted.length?'<p class="set-hint">Не учтено без точного веса: '+esc(x.omitted.join('; '))+'</p>':'')+x.flags.map(n=>'<p class="set-hint">'+esc(n)+'</p>').join('')+'</details>';
+  return '<details class="cost-box"><summary>'+esc(x.status==='recalculated'?'КБЖУ: оценка '+(x.edition==='5.8'?'5.8':'5.7'):'КБЖУ: прежняя оценка (неполный аудит)')+'</summary><p class="set-hint">'+esc((x.status==='recalculated'?'Оценка по ингредиентам. Этикетка и фактический выход могут отличаться.':'Старое значение сохранено: недостаточно данных для полного пересчёта.')+' Замена цены/артикула в запасах не пересчитывает сохранённые КБЖУ рецептов автоматически.')+'</p>'+(x.missing.length?'<p class="set-hint">Не хватает: '+esc(x.missing.join('; '))+'</p>':'')+(x.estimated.length?'<p class="set-hint">Оценочные данные: '+esc(x.estimated.join('; '))+'</p>':'')+(x.omitted.length?'<p class="set-hint">Не учтено без точного веса: '+esc(x.omitted.join('; '))+'</p>':'')+x.flags.map(n=>'<p class="set-hint">'+esc(n)+'</p>').join('')+'</details>';
 }
 
 function amountForPrice(raw,unit,name,priceRecord=null){
@@ -1634,8 +1708,8 @@ function stackDishes(target, extra){
   if(target.t === 'c') target.qty = Math.min(20, (target.qty||1) + (extra.qty||1));
   else {
     const personal = ownPortions(target) + ownPortions(extra);
-    target.p = Math.min(8, Math.round(((target.p||1) + (extra.p||1)) * 2) / 2);
-    target.own = Math.min(target.p, personal);
+    target.p = Number(((target.p||1) + (extra.p||1)).toPrecision(14));
+    target.own = Math.min(target.p, Number(personal.toPrecision(14)));
   }
   return target;
 }
@@ -1647,6 +1721,7 @@ function mergeSeed(d){
   if(d.recipes){
     d.recipes=d.recipes.map(r=>{
       const s=seedById[r.num];if(!s||r.custom)return r;
+      if(d.seedVersion==='5.7.1'&&recipeSeedHash(r)===SEED_571_HASHES[r.num])return JSON.parse(JSON.stringify(s));
       if(d.seedVersion==='5.7'&&recipeSeedHash(r)===SEED_57_HASHES[r.num])return JSON.parse(JSON.stringify(s));
       if(d.seedVersion==='5.6'&&recipeSeedHash(r)===SEED_56_HASHES[r.num])return JSON.parse(JSON.stringify(s));
       if(recipeSeedHash(r)===SEED_55_HASHES[r.num]&&d.seedVersion==='5.5')return JSON.parse(JSON.stringify(s));
@@ -1721,7 +1796,7 @@ function renderBrand(){
 }
 
 /* ---------- фильтры (не сохраняются) ---------- */
-const F = {book:'all', tags:new Set(), time:'any', q:'', fav:false, sort:'def', quick:'', batch:false};
+const F = {clock:'total', prep:'any', book:'all', tags:new Set(), time:'any', q:'', fav:false, sort:'def', quick:'', batch:false};
 
 /* ---------- навигация ---------- */
 function currentView(){
@@ -1811,6 +1886,51 @@ function availHTML(r){
 }
 
 /* ---------- РЕЦЕПТЫ ---------- */
+// Ночная пауза не входит в общее время.
+function hasEvening(r){
+  return Number.isInteger(r.eveningSteps) && r.eveningSteps>0 && r.eveningSteps<r.steps.length &&
+    r.timeMorning>0 && r.timeMorning<r.timeTotal;
+}
+function clockMinutes(r){
+  if(F.clock==='morning')return r.timeMorning || (r.book==='zav' ? r.timeTotal : null);
+  if(F.clock==='active')return r.timeActive || null;
+  return r.timeTotal;
+}
+function readyBase(r){
+  return r.ingredients.some(i=>/^(Готовое запеченное филе грудки|Домашние сырники)/.test(ingredientStockName(i.n)||i.n));
+}
+function shortClock(r){
+  const morning=hasEvening(r);
+  const label=F.clock==='active' && r.timeActive ? 'Активно '+r.timeActive : morning ? 'Утром '+r.timeMorning : r.timeTotal;
+  return esc(label)+NBSP+'мин'+(morning?' · с вечера':r.overnight?' · за ночь':readyBase(r)?' · из готового':'');
+}
+function timingHTML(r){
+  if(!r.timeTotal)return '';
+  const row=(title,value)=>'<div><small>'+title+'</small><strong>'+esc(value)+NBSP+'мин</strong></div>';
+  const split=hasEvening(r);
+  return '<div class="recipe-timing">'+(split?row('С вечера',r.timeTotal-r.timeMorning)+row('Утром',r.timeMorning):'')+
+    row(split?'Оба этапа':'Всего',r.timeTotal)+(r.timeActive?row('Активно',r.timeActive):'')+'</div>'+
+    '<p class="timing-caption">Оценка для исходного количества порций.'+
+    (split||r.overnight?' Ночная пауза не включена.':'')+
+    (readyBase(r)?' Нужна готовая основа.':'')+' При готовке партиями времени понадобится больше.</p>';
+}
+function stepPhase(r,i){
+  if(!hasEvening(r))return '';
+  const label=i===0?'С вечера':i===r.eveningSteps?'Утром':'';
+  return label?'<span class="step-phase">'+label+'</span>':'';
+}
+function timeFields(r){
+  const fields={};
+  for(const key of ['timeTotal','timeMorning','timeActive','eveningSteps'])
+    if(Number.isInteger(r[key])&&r[key]>=0)fields[key]=r[key];
+  if(r.overnight===true)fields.overnight=true;
+  return fields;
+}
+function describeTime(r){
+  if(!r.timeTotal)return '';
+  return (hasEvening(r)?'Вечером '+(r.timeTotal-r.timeMorning)+' мин + утром '+r.timeMorning:r.timeTotal)+' мин'+
+    (r.timeActive?' · активно '+r.timeActive+' мин':'')+(r.overnight?' + ночь в холодильнике':'');
+}
 function filtered(){
   let list = allowedRecipes().filter(r => {
     if(F.batch&&batchRating(r)!=='high')return false;
@@ -1818,17 +1938,23 @@ function filtered(){
     if(F.quick==='almost' && (availInfo(r).missing>2 || availInfo(r).unlinked.length)) return false;
     if(F.fav && !S.fav[r.num]) return false;
     if(F.book !== 'all' && r.book !== F.book) return false;
-    if(F.time !== 'any' && r.timeTotal > +F.time) return false;
+    const duration=clockMinutes(r);
+    if(F.clock==='morning' && r.book!=='zav' && !hasEvening(r))return false;
+    if(F.prep==='night' && !hasEvening(r))return false;
+    if(F.prep==='now' && (hasEvening(r)||r.overnight||readyBase(r)||r.tags.includes('накануне')))return false;
+    if(F.time!=='any' && (!duration || duration>+F.time))return false;
     if(F.tags.size){ for(const t of F.tags){ if(!r.tags.includes(t)) return false; } }
     if(F.q){
       const q = F.q.toLowerCase();
       const hay = (r.title + ' ' + r.intro + ' ' + r.tags.join(' ') + ' ' + r.ingredients.map(i => i.n + ' ' + i.a).join(' ')).toLowerCase();
-      if(hay.indexOf(q) === -1) return false;
+      const fold=s=>s.toLowerCase().replace(/ё/g,'е');
+      const code=fold(r.num).replace('-','');
+      if(!code.includes(fold(q).replace(/[- ]/g,'')) && !fold(q).split(/\s+/).every(word=>fold(hay).includes(word)))return false;
     }
     return true;
   });
   switch(F.sort){
-    case 'time': list.sort((a,b) => (a.timeTotal||0) - (b.timeTotal||0)); break;
+    case 'time': list.sort((a,b) => (clockMinutes(a)||Infinity) - (clockMinutes(b)||Infinity)); break;
     case 'kcal': list.sort((a,b) => (a.kbju.k||0) - (b.kbju.k||0)); break;
     case 'cost': {const costs=new Map(list.map(r=>[r.num,recipeCost(r,1)]));const rank=r=>{const c=costs.get(r.num);return c.known&&!c.missing.length?c.total:Infinity;};list.sort((a,b)=>{const x=rank(a),y=rank(b);return x===y?0:x<y?-1:1;});break;}
     case 'recent': {
@@ -1960,7 +2086,7 @@ function cardHTML(r){
         '<p class="card-intro">'+esc(r.intro)+'</p>' +
       '</div></div>' +
       '<div class="meta">' +
-        '<span>'+I('clock',13)+r.timeTotal+NBSP+'мин</span>' +
+        '<span>'+I('clock',13)+shortClock(r)+'</span>' +
         '<span>'+I('users',13)+esc(shortPortions(r.portionsText))+'</span>' +
         (cooked ? '<span class="cooked-badge">'+I('chef',12)+'готовил'+NBSP+cooked+'</span>' : '') +
       '</div>' +
@@ -1986,20 +2112,22 @@ function tileHTML(r){
   const label=av.missing?'Проверить '+av.missing:'В наличии';
   const details=[...av.out.map(n=>n+': нет'),...av.low.map(n=>n+': мало'),...av.unset.map(n=>n+': не отмечено'),...av.unlinked.map(n=>n+': не привязано')].join('; ');
   return '<article class="card recipe-tile'+(photo?' has-photo':'')+'" style="--book-color:'+esc(b.color)+'" data-action="open" data-num="'+num+'">'+
-    '<button type="button" class="tile-main" data-action="open" data-num="'+num+'" aria-label="'+esc(r.title)+'">'+photo+'<span class="tile-title">'+esc(r.title)+'</span>'+cardCostHTML(r)+'</button>'+
+    '<button type="button" class="tile-main" data-action="open" data-num="'+num+'" aria-label="'+esc(r.title)+'">'+photo+'<span class="tile-title">'+esc(r.title)+'</span><span class="tile-time">'+shortClock(r)+'</span>'+cardCostHTML(r)+'</button>'+
     '<div class="tile-footer"><span class="avail '+status+'" title="'+esc(details)+'"><span class="dot"></span>'+esc(label)+'</span><div class="tile-actions">'+
     '<button type="button" class="favbtn'+(fav?' on':'')+'" data-action="fav" data-num="'+num+'" aria-label="'+(fav?'Убрать из избранного':'В избранное')+'" aria-pressed="'+fav+'">'+I('heart',19)+'</button>'+
     '<button type="button" class="fab tile-cook" data-action="cook-pick" data-num="'+num+'" aria-label="Добавить в готовку" title="Добавить в готовку">'+I('chef',19)+'</button></div></div></article>';
 }
 function renderRecipes(){
   renderBookChips(); renderTagChips();
-  const count=F.tags.size+Number(F.batch)+Number(F.time!=='any')+Number(F.sort!=='def')+Number(F.quick==='stock'||F.quick==='almost');
+  const count=F.tags.size+Number(F.clock!=='total')+Number(F.prep!=='any')+Number(F.batch)+Number(F.time!=='any')+Number(F.sort!=='def')+Number(F.quick==='stock'||F.quick==='almost');
   $('#filterSummary').textContent='Дополнительные фильтры'+(count?' ('+count+')':'');
   $('#onlyAvailable').checked=F.quick==='stock';
   $('#batchFilter').checked=!!F.batch;
   const pref=$('#quickExclusions');pref.hidden=!(S.settings.excludedProducts||[]).length;pref.textContent=S.settings.exclusionsEnabled===false?'Исключения: пауза':'Без исключённых продуктов';pref.setAttribute('aria-pressed',String(S.settings.exclusionsEnabled!==false));
   $('#almostAvailable').checked=F.quick==='almost';
   $('#timeFilter').value = F.time;
+  if($('#clockFilter'))$('#clockFilter').value=F.clock;
+  if($('#prepFilter'))$('#prepFilter').value=F.prep;
   $('#sortSel').value = F.sort;
   $('#availSort').checked = !!S.settings.availSort;
   const list = filtered();
@@ -2080,7 +2208,7 @@ function openRecipeModal(num){
         '<div class="htxt">' +
           '<div class="panel-kicker"><span class="bookchip" style="color:'+b.color+';background:'+b.bg+'"><span class="dot"></span>'+esc(b.title)+'</span><span class="card-num">'+r.num+'</span></div>' +
           '<div class="panel-title">'+esc(r.title)+'</div>' +
-          '<div class="panel-sub"><span class="ms">'+I('clock',12)+esc(r.timeText)+'</span><span class="ms">'+I('users',12)+esc(r.portionsText)+'</span><span class="ms">'+I('chef',12)+esc(r.inventory)+'</span></div>' +
+          '<div class="panel-sub"><span class="ms">'+I('clock',12)+(hasEvening(r)?'Вечером '+(r.timeTotal-r.timeMorning)+' мин · утром '+r.timeMorning+' мин':esc(r.timeText))+'</span><span class="ms">'+I('users',12)+esc(r.portionsText)+'</span><span class="ms">'+I('chef',12)+esc(r.inventory)+'</span></div>' +
         '</div>' +
         '<button class="close-x" data-action="close">'+I('x',17)+'</button>' +
       '</div>' +
@@ -2106,7 +2234,7 @@ function openRecipeModal(num){
         '</div>' +
         '<div class="rcol">' + recipePhoto(r,'detail') +
           '<p class="intro-p" id="recipeScaledIntro">'+esc(r.intro)+'</p>' +
-          '<div class="sect-h">Как готовить</div>' +
+          timingHTML(r)+'<div class="sect-h">Как готовить</div>' +
           '<p class="set-hint quantity-hint" id="recipeScaleHint" hidden></p><ol class="steps" id="recipeScaledSteps">'+steps+'</ol>' +
           (r.notes ? '<div class="sect-h">Заметки и советы</div><div class="notes-box" id="recipeScaledNotes">'+esc(r.notes)+'</div>' : '') +
         '</div>' +
@@ -2139,8 +2267,8 @@ function renderModalScale(r){
   }).join('');
   pw.innerHTML = productWarning57(r)+meatHintHTML(r, p)+costDetailHTML(r,p)+nutritionAuditHTML(r)+storageHTML(r);
   const scaled=scaledRecipeInstructions(r,p),steps=panel.querySelector('#recipeScaledSteps'),notes=panel.querySelector('#recipeScaledNotes'),intro=panel.querySelector('#recipeScaledIntro'),hint=panel.querySelector('#recipeScaleHint');
-  if(steps)steps.innerHTML=scaled.steps.map(s=>'<li>'+esc(s)+'</li>').join('');
-  if(notes)notes.textContent=scaled.notes+(r.audit57?.status==='recalculated'?'\nКБЖУ выше пересчитаны по данным 5.7; прежние числовые ориентиры КБЖУ в тексте относятся к старой версии.':'');
+  if(steps)steps.innerHTML=scaled.steps.map((s,i)=>'<li>'+stepPhase(r,i)+esc(s)+'</li>').join('');
+  if(notes)notes.textContent=scaled.notes;
   if(intro)intro.textContent=scaled.intro;
   if(hint){hint.hidden=!scaled.warning;hint.textContent=scaled.warning;}
 }
@@ -2217,6 +2345,9 @@ function editorHTML(){
         fld('Название', '<input class="inp" id="ed-title" value="'+esc(r.title)+'">', 'full') +
         fld('Описание (1-2 предложения)', '<textarea class="inp" id="ed-intro">'+esc(r.intro)+'</textarea>', 'full') +
         fld('Время, мин (итого)', '<input class="inp" id="ed-time" inputmode="numeric" value="'+esc(r.timeTotal||'')+'">') +
+        fld('Активное время, мин', '<input class="inp" id="ed-active" type="number" min="1" value="'+esc(r.timeActive||'')+'">') +
+        fld('Утром, мин (если готовишь с вечера)', '<input class="inp" id="ed-morning" type="number" min="1" value="'+esc(hasEvening(r)?r.timeMorning:'')+'">') +
+        fld('Сколько первых шагов выполнить вечером', '<input class="inp" id="ed-night" type="number" min="1" value="'+esc(r.eveningSteps||'')+'">') +
         fld('Порции (текстом)', '<input class="inp" id="ed-portions" value="'+esc(r.portionsText||'')+'">') +
         fld('Инвентарь', '<input class="inp" id="ed-inventory" value="'+esc(r.inventory||'')+'">') +
         fld('Теги через запятую', '<input class="inp" id="ed-tags" value="'+esc((r.tags||[]).join(', '))+'">') +
@@ -2281,6 +2412,7 @@ function normalizeRecipe(o){
     intro: cleanDash(String(o.intro || '').trim()),
     inventory: cleanDash(String(o.inventory || '').trim()) || 'плита',
     portionsText: cleanDash(String(o.portionsText || '').trim()) || '1 порция',
+    ...timeFields(o),
     timeTotal: Math.max(0, Math.round(numOf(o.timeTotal))),
     tags: (o.tags || []).map(t => cleanDash(String(t).trim())).filter(Boolean),
     ingredients: (o.ingredients || []).map(i => Array.isArray(i)
@@ -2295,7 +2427,7 @@ function normalizeRecipe(o){
   };
   const m = r.portionsText.match(/\d+(?:[.,]\d+)?/);
   r.portionsBase = m ? parseFloat(m[0].replace(',', '.')) : 1;
-  r.timeText = r.timeTotal ? r.timeTotal + ' мин' : '';
+  r.timeText = describeTime(r);
   return r;
 }
 function parseRecipeJson(){
@@ -2312,6 +2444,10 @@ function collectForm(){
     inventory: cleanDash(g('ed-inventory').trim()) || 'плита',
     portionsText: cleanDash(g('ed-portions').trim()) || '1 порция',
     timeTotal: Math.max(0, Math.round(numOf(g('ed-time')))),
+    timeActive: Number(g('ed-active')) || 0,
+    timeMorning: Number(g('ed-morning')) || 0,
+    eveningSteps: Number(g('ed-night')) || 0,
+    overnight: !!EDIT.r.overnight,
     tags: g('ed-tags').split(',').map(s => cleanDash(s.trim())).filter(Boolean),
     ingredients: g('ed-ings').split('\n').map(line => {
       const parts = line.split(' - ');
@@ -2335,12 +2471,14 @@ function collectForm(){
   } else EDIT.newBook = null;
   const m = r.portionsText.match(/\d+(?:[.,]\d+)?/);
   r.portionsBase = m ? parseFloat(m[0].replace(',', '.')) : 1;
-  r.timeText = r.timeTotal ? r.timeTotal + ' мин' : '';
+  r.timeText = describeTime(r);
   return {r: r, errs: errs};
 }
 function validateRecipe(r){
   const errs = [];
   if(!/^[A-ZА-ЯЁ]{1,3}-\d{1,3}$/.test(r.num)) errs.push('- Номер должен быть вида «Х-01» (буква, дефис, цифры)');
+  if(r.timeActive && (!Number.isInteger(r.timeActive)||r.timeActive<0||r.timeActive>r.timeTotal))errs.push('- Проверь активное время');
+  if((r.eveningSteps || (r.timeMorning && r.timeMorning!==r.timeTotal)) && (!hasEvening(r)||!Number.isInteger(r.timeMorning)))errs.push('- Для вечерней подготовки укажи время утром меньше общего и оставь хотя бы один утренний шаг');
   if(!r.title) errs.push('- Название обязательно');
   if(!BOOK[r.book]) errs.push('- Книга не выбрана (или id новой книги заполнен неверно)');
   if(EDIT.origNum ? (r.num !== EDIT.origNum && REC_BY_NUM[r.num]) : REC_BY_NUM[r.num]) errs.push('- Номер ' + r.num + ' уже занят другой карточкой');
@@ -2431,7 +2569,7 @@ function renderPicker(q){
     const has = inSlot[r.num] || 0;
     return '<div class="pick-row" data-action="pick" data-num="'+r.num+'" style="'+(added?'opacity:.5':'')+'">' +
       '<span class="pick-num" style="color:'+b.color+';background:'+b.bg+'">'+r.num+'</span>' +
-      '<span class="pt"><span class="t1">'+esc(r.title)+'</span><span class="t2">'+esc(shortPortions(r.portionsText))+DOT+r.timeTotal+NBSP+'мин'+(has?DOT+'уже в меню'+(has>1?' ×'+has:''):'')+(added?DOT+'добавлено':'')+'</span></span>' +
+      '<span class="pt"><span class="t1">'+esc(r.title)+'</span><span class="t2">'+esc(shortPortions(r.portionsText))+DOT+shortClock(r)+(has?DOT+'уже в меню'+(has>1?' ×'+has:''):'')+(added?DOT+'добавлено':'')+'</span></span>' +
       '<span class="pk">'+fmtN(r.kbju.k)+'</span></div>';
   }).join('') || '<div class="empty" style="padding:30px"><div class="t serif">Не нашлось</div></div>';
 }
@@ -2549,7 +2687,7 @@ function dishBuyBadge(r){
   const av = availInfo(r);
   if(!av.missing) return '';
   const names = [...av.out.map(n=>n+' (нет)'),...av.low.map(n=>n+' (мало)'),...av.unset.map(n=>n+' (не отмечено)'),...av.unlinked.map(n=>n+' (не привязан)')].join(', ');
-  return '<button class="buybadge" data-action="dish-buy" data-num="'+r.num+'" title="Нет, мало или неизвестно в запасах: ' + esc(names) + '. Нажми - добавлю список продуктов в покупки">проверь' + NBSP + av.missing + '</button>';
+  return '<button class="buybadge" data-action="dish-buy" data-num="'+r.num+'" title="Нет, мало или неизвестно в запасах: ' + esc(names) + '. Нажми, чтобы открыть покупки из меню">проверь' + NBSP + av.missing + '</button>';
 }
 function renderMenu(){
   const TT = targets();
@@ -2671,6 +2809,8 @@ function parseAmount(a){
   const m = String(a).trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
   if(!m) return {q:null, unit:''};
   let unit = (m[2] || 'шт').trim().toLowerCase();
+  // Скобки с пояснением не меняют единицу измерения.
+  unit = unit.replace(/^(г|мл|шт)\.?\s*\([^()]*\)$/u, '$1');
   if(unit === 'г' || unit === 'г.') unit = 'г';
   if(unit === 'мл') unit = 'мл';
   if(unit === 'шт.' || unit === 'шт') unit = 'шт';
@@ -2710,7 +2850,9 @@ function computeShopRaw(){
       menuEntries.push({num: dish.n, p: dish.p});
     }
   }
-  const extraEntries = S.shopExtra.map(e => ({num: e.num, p: e.p}));
+  // Меню задаёт количество порций. Разные рецепты складываем, повторный ярлык того же блюда пропускаем.
+  const planned = new Set(menuEntries.map(e => e.num));
+  const extraEntries = S.shopExtra.filter(e => !planned.has(e.num));
   const menuMap = aggregateRecipes(menuEntries);
   const extraMap = aggregateRecipes(extraEntries);
   EXTRA_BY_KEY = {};
@@ -2720,6 +2862,9 @@ function computeShopRaw(){
   extraMap.forEach((it, key) => {
     if(seen.has(key)){
       const t = items.find(x => x.key === key);
+      t.qty += it.qty;
+      t.loose ||= it.loose;
+      t.amountBaseSame &&= it.amountBaseSame && t.amountBase === it.amountBase;
       it.srcs.forEach(s => t.srcs.add(s));
       return;
     }
@@ -2799,7 +2944,7 @@ function renderShop(){
       const src = Array.from(it.srcs).slice(0,6).join(', ');
       return '<label class="sitem'+(isDone?' done':'')+'" style="cursor:default">' +
         '<input type="checkbox" data-action="shop-check" data-key="'+esc(it.key)+'"'+(isDone?' checked':'')+'>' +
-        '<span class="nm"><span class="t1">'+esc(it.name)+(productExcluded(it.name)?' <small class="preference-conflict">исключено</small>':'')+'</span>' + (src ? '<span class="t2">'+esc(src)+(it.extra?DOT+'добавлено из карточки':'')+'</span>' : '') + '</span>' +
+        '<span class="nm"><span class="t1">'+esc(it.manual?it.name:productLabel57(it.name))+(productExcluded(it.name)?' <small class="preference-conflict">исключено</small>':'')+'</span>' + (src ? '<span class="t2">'+esc(src)+(it.extra?DOT+'добавлено из карточки':'')+'</span>' : '') + '</span>' +
         '<span class="qty">'+esc(fmtQty(it))+'</span>' +
         '<button class="del" data-action="shop-del" data-key="'+esc(it.key)+'" title="Убрать из списка">'+I('trash',13)+'</button>' +
       '</label>';
@@ -2825,6 +2970,10 @@ function renderShopNote(stockHidden){
 function finishAddToShop(num, mp){
   if(recipeExcluded(REC_BY_NUM[num]).length){toast('Рецепт содержит исключённые продукты');return;}
   const base = (REC_BY_NUM[num] && REC_BY_NUM[num].portionsBase) || 1;
+  if(DAY_IDS.some(d => SLOT_IDS.some(sl => (S.menu[d]?.slots?.[sl]||[]).some(e=>e.t==='r' && e.n===num)))){
+    toast('Уже учтено в покупках по порциям из меню');
+    return;
+  }
   S.shopExtra.push(mp && mp !== base ? {num: num, p: mp} : {num: num});
   save();
   refreshModalFav(num);
@@ -2947,7 +3096,7 @@ const RECIPES_FILE_HEADER = [
 "       intro       - описание в 1-3 предложения (зачем блюдо в рационе);",
 "       inventory   - нужная техника: плита / духовка / блендер / морозилка;",
 "       portionsText / portionsBase - порции текстом и число (для пересчёта);",
-"       timeText / timeTotal - время текстом и в минутах (фильтр \"до 15/30/60\");",
+"       timeTotal - суммарно без ночной паузы, timeActive - активные минуты, timeMorning - минуты утром, eveningSteps - число первых вечерних шагов;",
 "       tags        - теги; набор тегов задаётся в config.js (filterTags);",
 "       ingredients - список продуктов: n - название (лучше совпадает с",
 "                     каталогом запасов в config.js - тогда работает учёт",
@@ -3076,35 +3225,81 @@ function openSettings(){
     '</div></div>');
   preferenceRows();
 }
-function applyImportText(){
-  const ta = $('#dataArea');
-  if(!ta || !ta.value.trim()){ toast('Сначала вставь текст данных'); return; }
-  try{
-    const o = JSON.parse(ta.value);
-    if(o && Array.isArray(o.recipes) && !('stock' in o) && !('menu' in o)){
-      if(!S.recipes) S.recipes = RECIPES.map(x => JSON.parse(JSON.stringify(x)));
-      if(Array.isArray(o.customBooks)) o.customBooks.forEach(nb => {
-        if(nb && nb.id && !S.customBooks.some(b => b.id === nb.id)) S.customBooks.push(nb);
-      });
-      let added = 0, updated = 0;
-      o.recipes.forEach(nr => {
-        if(!nr || !nr.num || !nr.title) throw new Error('битая карточка в патче');
-        const i = S.recipes.findIndex(x => x.num === nr.num);
-        if(i >= 0){ S.recipes[i] = nr; updated++; } else { S.recipes.push(nr); added++; }
-        if(S.deletedNums) S.deletedNums = S.deletedNums.filter(x => x !== nr.num);
-      });
-      rebuildIndexes(); save(); closeAllModals(); renderAll();
-      toast('Патч применён: новых ' + added + DOT + 'обновлено ' + updated);
-    } else if(o && ('stock' in o || 'menu' in o)){
-      const d = Object.assign(defaultState(), o);
-      migrateState(d); mergeSeed(d);
-      S = d;
-      rebuildIndexes(); save(); closeAllModals(); renderAll();
-      toast('Данные восстановлены');
-    } else throw new Error('не похоже на данные');
-  }catch(err){ toast('Не похоже на данные книги - проверь текст'); }
+/* Сначала проверяем весь импорт на отдельной копии. */
+function checkImportRecipes(rows,books){
+  const ids=new Set(),known=new Set([...SEED.books,...books].map(b=>b.id));
+  const nonempty=s=>typeof s==='string' && s.trim().length;
+  const macros=m=>m && ['k','p','f','c'].every(f=>Number.isFinite(m[f])&&m[f]>=0);
+  for(const r of rows){
+    if(!r || !/^[A-ZА-ЯЁ]{1,3}-\d{1,3}$/u.test(r.num) || ids.has(r.num) ||
+      !known.has(r.book) || !nonempty(r.title) || !Number.isFinite(r.portionsBase) || r.portionsBase<=0 ||
+      !Array.isArray(r.ingredients) || !r.ingredients.length || !r.ingredients.every(i=>i&&nonempty(i.n)&&nonempty(i.a)) ||
+      !Array.isArray(r.steps) || !r.steps.length || !r.steps.every(nonempty) ||
+      !Array.isArray(r.tags) || !r.tags.every(nonempty) || !macros(r.kbju) || (r.kbjuAlt && !macros(r.kbjuAlt)) ||
+      (r.eveningSteps && (!hasEvening(r)||!Number.isInteger(r.timeMorning))) ||
+      (r.timeActive && (!Number.isInteger(r.timeActive)||r.timeActive<0||r.timeActive>r.timeTotal)))
+        throw new Error('Некорректная или повторная карточка');
+    ids.add(r.num);
+  }
 }
-
+function importCandidate(o){
+  const record=v=>v && typeof v==='object' && !Array.isArray(v);
+  if(!record(o))throw new Error('Нет данных');
+  if('customBooks' in o && (!Array.isArray(o.customBooks) || !o.customBooks.every(b=>b &&
+    /^[a-z][a-z0-9]{1,11}$/.test(b.id) && typeof b.title==='string' && b.title.trim())))throw new Error('Книги');
+  if(!('stock' in o) && !('menu' in o) && Array.isArray(o.recipes)){
+    const state=JSON.parse(JSON.stringify(S));
+    if(!state.recipes)state.recipes=JSON.parse(JSON.stringify(RECIPES));
+    for(const b of o.customBooks||[])if(!state.customBooks.some(x=>x.id===b.id))state.customBooks.push(b);
+    checkImportRecipes(o.recipes,state.customBooks);
+    const byId=new Map(state.recipes.map(r=>[r.num,r]));
+    let added=0;
+    for(const r of o.recipes){
+      if(!byId.has(r.num))added++;
+      byId.set(r.num,r);
+    }
+    state.recipes=[...byId.values()];
+    const supplied=new Set(o.recipes.map(r=>r.num));
+    state.deletedNums=state.deletedNums.filter(n=>!supplied.has(n));
+    return {state,message:'Патч применён: новых '+added+DOT+'обновлено '+(o.recipes.length-added)};
+  }
+  if(!record(o.stock)||!record(o.menu))throw new Error('Неполная резервная копия');
+  const state=defaultState();
+  for(const k of Object.keys(state))if(Object.hasOwn(o,k))state[k]=o[k];
+  for(const k of ['fav','cooked','settings','shopDone','shopHide'])if(!record(state[k]))throw new Error(k);
+  for(const k of ['deletedNums','customStock','shopCustom','shopExtra','cookLog'])if(!Array.isArray(state[k]))throw new Error(k);
+  if(state.recipes!==null){
+    if(!Array.isArray(state.recipes))throw new Error('Карточки');
+    checkImportRecipes(state.recipes,state.customBooks);
+  }
+  for(const day of Object.values(state.menu)){
+    if(!record(day)||!record(day.slots))throw new Error('Меню');
+    for(const slot of Object.values(day.slots))if(!Array.isArray(slot)||!slot.every(record))throw new Error('Приём пищи');
+  }
+  migrateState(state);
+  mergeSeed(state);
+  return {state,message:'Данные восстановлены'};
+}
+function applyImportText(){
+  const ta=$('#dataArea');
+  if(!ta || !ta.value.trim()){toast('Сначала вставь текст данных');return;}
+  const before=S;
+  let candidate;
+  try{
+    candidate=importCandidate(JSON.parse(ta.value));
+    S=candidate.state;
+    applyTheme();
+    renderAll();
+    localStorage.setItem(LS_KEY,JSON.stringify(S));
+    clearTimeout(saveTimer);
+  }catch(err){
+    if(S!==before){S=before;applyTheme();renderAll();}
+    toast(err.name==='QuotaExceededError'?'Недостаточно места. Данные не изменены':'Импорт отменён. Проверь структуру данных и карточки');
+    return;
+  }
+  closeAllModals();
+  toast(candidate.message);
+}
 /* ---------- копирование и тост ---------- */
 let toastTimer = null;
 let toastAction = null;
@@ -3164,7 +3359,7 @@ function shopReport(){
     const g = groups.get(cat); if(!g || !g.length) return;
     out += '\n' + cat + ':';
     g.forEach(i => {
-      let line = '- ' + i.name+(productExcluded(i.name)?' [исключённый продукт]':'');
+      let line = '- ' + (i.manual?i.name:productLabel57(i.name))+(productExcluded(i.name)?' [исключённый продукт]':'');
       const q = fmtQty(i);
       if(q && q !== 'по вкусу') line += ' - ' + q;
       const src = Array.from(i.srcs).join(', ');
@@ -3303,7 +3498,7 @@ document.addEventListener('click', e => {
       if(!['list','tiles'].includes(el.dataset.mode))break;
       S.settings.catalogMode=el.dataset.mode;save();renderRecipes();break;
     }
-    case 'reset-filters': F.tags.clear(); F.time='any';F.sort='def';F.quick='';F.batch=false;renderRecipes();break;
+    case 'reset-filters': F.tags.clear(); F.time='any';F.clock='total';F.prep='any';F.sort='def';F.quick='';F.batch=false;renderRecipes();break;
     case 'toggle-exclusions': S.settings.exclusionsEnabled=S.settings.exclusionsEnabled===false;refreshPreferenceUI();break;
     case 'weight-preset': applyWeight(el,el.dataset.grams);break;
     case 'exclude-clear': S.settings.excludedProducts=[];refreshPreferenceUI();break;
@@ -3424,7 +3619,8 @@ document.addEventListener('click', e => {
       e.stopPropagation();
       const n = el.dataset.num;
       if(!tapGuard('buy:'+n)) break;
-      if(!confirmAllHave(n, null)) finishAddToShop(n, null);
+      // Блюдо из меню уже учтено, отдельная запись дала бы дубль.
+      location.hash='shop';
       break;
     }
     case 'to-menu': {
@@ -3618,7 +3814,7 @@ document.addEventListener('click', e => {
       } else {
         const previous=dish.p||1, personal=ownPortions(dish);
         let p = previous + (a === 'dish-inc' ? 0.5 : -0.5);
-        dish.p = Math.max(0.5, Math.min(8, Math.round(p * 2) / 2));
+        dish.p = Math.max(0.5, Number(p.toPrecision(14)));
         if(dish.own !== undefined && personal!==previous) dish.own=Math.min(personal,dish.p);
         else if(dish.own!==undefined) dish.own=dish.p;
       }
@@ -3832,6 +4028,7 @@ function fillFormFromRecipe(r){
   const nb = $('#edNewBook');
   if(nb) nb.classList.remove('show');
   set('ed-title', r.title || ''); set('ed-intro', r.intro || '');
+  set('ed-active',r.timeActive||''); set('ed-morning',hasEvening(r)?r.timeMorning:''); set('ed-night',r.eveningSteps||'');
   set('ed-time', r.timeTotal || ''); set('ed-portions', r.portionsText || '');
   set('ed-inventory', r.inventory || ''); set('ed-tags', (r.tags || []).join(', '));
   set('ed-k', r.kbju.k); set('ed-p', r.kbju.p); set('ed-f', r.kbju.f); set('ed-c', r.kbju.c);
@@ -3851,6 +4048,8 @@ document.addEventListener('change', e => {
   else if(t.dataset?.excludeProduct){const n=preferenceCanon(t.dataset.excludeProduct),set=new Set((S.settings.excludedProducts||[]).map(preferenceCanon));if(t.checked)set.add(n);else set.delete(n);S.settings.excludedProducts=[...set];refreshPreferenceUI();}
   else if(t.id==='pan24'||t.id==='pan28'){const k=t.id.slice(3),v=Number(t.value);if(v>=.5&&v<=12){S.settings.panLiters[k]=v;save();}else{t.value=S.settings.panLiters[k]||DEFAULT_PANS[k];toast('Укажи объём от 0,5 до 12 л');}}
   else if(t.id==='packProduct'){$('#packGrams').value=packageSize(t.value)||'';}
+  else if(t.id === 'clockFilter'){F.clock=t.value; renderRecipes();}
+  else if(t.id === 'prepFilter'){F.prep=t.value; renderRecipes();}
   else if(t.id === 'timeFilter'){ F.time = t.value; renderRecipes(); }
   else if(t.id==='onlyAvailable'){F.quick=t.checked?'stock':'';renderRecipes();}
   else if(t.id==='almostAvailable'){F.quick=t.checked?'almost':'';renderRecipes();}
@@ -3897,7 +4096,7 @@ function normalizeCooking(value){
     if(!d||typeof d.id!=='string'||seen.has(d.id)||!d.recipe)continue;
     const r=d.recipe;
     if(typeof r.num!=='string'||typeof r.title!=='string'||!Array.isArray(r.ingredients)||!Array.isArray(r.steps)||!r.kbju||!['k','p','f','c'].every(k=>Number.isFinite(r.kbju[k])))continue;
-    const recipe={num:r.num,title:r.title,inventory:String(r.inventory||''),notes:String(r.notes||''),portionsBase:clampCookNumber(r.portionsBase,0.5,100,1,0.5),ingredients:r.ingredients.filter(i=>i&&typeof i.n==='string').map(i=>({n:i.n,a:String(i.a||'')})),steps:r.steps.map(String),kbju:{k:r.kbju.k,p:r.kbju.p,f:r.kbju.f,c:r.kbju.c},kbjuNote:String(r.kbjuNote||''),kbjuAlt:r.kbjuAlt&&['k','p','f','c'].every(k=>Number.isFinite(r.kbjuAlt[k]))?{k:r.kbjuAlt.k,p:r.kbjuAlt.p,f:r.kbjuAlt.f,c:r.kbjuAlt.c}:null};
+    const recipe={...timeFields(r),num:r.num,title:r.title,inventory:String(r.inventory||''),notes:String(r.notes||''),portionsBase:clampCookNumber(r.portionsBase,0.5,100,1,0.5),ingredients:r.ingredients.filter(i=>i&&typeof i.n==='string').map(i=>({n:i.n,a:String(i.a||'')})),steps:r.steps.map(String),kbju:{k:r.kbju.k,p:r.kbju.p,f:r.kbju.f,c:r.kbju.c},kbjuNote:String(r.kbjuNote||''),kbjuAlt:r.kbjuAlt&&['k','p','f','c'].every(k=>Number.isFinite(r.kbjuAlt[k]))?{k:r.kbjuAlt.k,p:r.kbjuAlt.p,f:r.kbjuAlt.f,c:r.kbjuAlt.c}:null};
     seen.add(d.id);
     out.dishes.push({id:d.id,recipe,p:portionNumber(d.p,recipe.portionsBase),done:[...new Set((Array.isArray(d.done)?d.done:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.steps.length))],ingredientsDone:[...new Set((Array.isArray(d.ingredientsDone)?d.ingredientsDone:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<recipe.ingredients.length))]});
   }
@@ -3917,7 +4116,7 @@ function cookingId(){
   return typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 }
 function cookingSnapshot(r){
-  return {num:r.num,title:r.title,inventory:r.inventory||'',notes:r.notes||'',portionsBase:r.portionsBase||1,ingredients:r.ingredients.flatMap(expandIngredient).map(i=>({n:i.n,a:i.a})),steps:r.steps.slice(),kbju:{k:r.kbju.k,p:r.kbju.p,f:r.kbju.f,c:r.kbju.c},kbjuNote:r.kbju.note||'',kbjuAlt:r.kbjuAlt?{k:r.kbjuAlt.k,p:r.kbjuAlt.p,f:r.kbjuAlt.f,c:r.kbjuAlt.c}:null};
+  return {...timeFields(r),num:r.num,title:r.title,inventory:r.inventory||'',notes:r.notes||'',portionsBase:r.portionsBase||1,ingredients:r.ingredients.flatMap(expandIngredient).map(i=>({n:i.n,a:i.a})),steps:r.steps.slice(),kbju:{k:r.kbju.k,p:r.kbju.p,f:r.kbju.f,c:r.kbju.c},kbjuNote:r.kbju.note||'',kbjuAlt:r.kbjuAlt?{k:r.kbjuAlt.k,p:r.kbjuAlt.p,f:r.kbjuAlt.f,c:r.kbjuAlt.c}:null};
 }
 function addCookingDish(session,r,p,id){
   const existing=session.dishes.find(d=>d.recipe.num===r.num);
@@ -4093,11 +4292,11 @@ function renderCooking(){
     const prod=ingredientStockName(i.n);
     return '<label class="cook-ing'+(done?' done':'')+'"><input type="checkbox" data-cook-field="ingredient" data-id="'+esc(d.id)+'" data-index="'+j+'"'+(done?' checked':'')+'><span>'+esc(i.n)+(prod?stockDot(prod):'')+'</span><b>'+esc(cookingScaledAmount(i.a,scale))+'</b></label>';
   }).join('');
-  const steps=scaled.steps.map((s,j)=>'<div class="cook-step'+(d.done.includes(j)?' done':'')+'"><label><input type="checkbox" data-cook-field="step" data-id="'+esc(d.id)+'" data-index="'+j+'"'+(d.done.includes(j)?' checked':'')+'><span><b>'+ (j+1)+'.</b> '+esc(s)+'</span></label>'+cookingBtn('timer-form',I('clock',15)+' Таймер','btn-ghost','data-dish="'+esc(d.id)+'" data-step="'+j+'"')+'</div>').join('');
+  const steps=scaled.steps.map((s,j)=>stepPhase(r,j)+'<div class="cook-step'+(d.done.includes(j)?' done':'')+'"><label><input type="checkbox" data-cook-field="step" data-id="'+esc(d.id)+'" data-index="'+j+'"'+(d.done.includes(j)?' checked':'')+'><span><b>'+ (j+1)+'.</b> '+esc(s)+'</span></label>'+cookingBtn('timer-form',I('clock',15)+' Таймер','btn-ghost','data-dish="'+esc(d.id)+'" data-step="'+j+'"')+'</div>').join('');
   const total=cookingTotals(c),n=c.containers,cost=sessionCost(c);
   const macros=k=>'<b>'+fmtN(k.k)+' ккал</b> · Б '+fmtN(k.p)+' · Ж '+fmtN(k.f)+' · У '+fmtN(k.c)+' г';
   const divided=Object.fromEntries(Object.entries(total).map(([k,v])=>[k,v/n]));
-  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p><label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="any" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label>'+weightControlHTML(r,d.p,'cook',d.id)+productWarning57(r)+meatHintHTML(r,d.p)+costDetailHTML(r,d.p)+storageHTML(r)+'<p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+(scaled.warning?'<p class="set-hint quantity-hint">'+esc(scaled.warning)+'</p>':'')+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(scaled.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p>Себестоимость всей готовки: <b>'+esc(costText(cost))+'</b></p><p class="cook-container-total">На контейнер: '+esc(costText(cost,n))+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section>'+storagePlanHTML(c)+'<section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
+  wrap.innerHTML=head+tabs+'<div class="cook-layout"><div><section class="cook-box"><div class="cook-section-head"><h2>'+esc(r.title)+'</h2>'+cookingBtn('remove',I('x',15),'btn-ghost','data-id="'+esc(d.id)+'" aria-label="Убрать блюдо"')+'</div><p class="set-hint">'+esc(r.inventory)+'</p>'+timingHTML(r)+'<label class="cook-port">Расчётных порций <input type="number" min="0.5" max="100" step="any" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label>'+weightControlHTML(r,d.p,'cook',d.id)+productWarning57(r)+meatHintHTML(r,d.p)+costDetailHTML(r,d.p)+storageHTML(r)+'<p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p><h3>Ингредиенты</h3>'+ingredients+(scaled.warning?'<p class="set-hint quantity-hint">'+esc(scaled.warning)+'</p>':'')+recipeSubstitutionHTML(r)+'<h3>Шаги приготовления</h3>'+steps+(r.notes?'<h3>Заметки</h3><div class="notes-box">'+esc(scaled.notes)+'</div>':'')+'</section></div><aside>'+timers+'<section class="cook-box"><h2>Контейнеры</h2><p class="set-hint">Все выбранные блюда суммарно, при равном распределении.</p><label class="cook-port">Контейнеров <input type="number" min="1" max="100" step="1" value="'+n+'" data-cook-field="containers"></label><p>Весь объём: '+macros(total)+'</p><p class="cook-container-total">На контейнер: '+macros(divided)+'</p><p>Себестоимость всей готовки: <b>'+esc(costText(cost))+'</b></p><p class="cook-container-total">На контейнер: '+esc(costText(cost,n))+'</p><p class="set-hint">Объём контейнера не определяет вес или КБЖУ. Расчёт верен при равномерном распределении всех блюд; альтернативные варианты КБЖУ не включены.</p></section>'+storagePlanHTML(c)+'<section class="cook-box"><label class="cook-wake"><input type="checkbox" data-cook-field="wake"'+(c.wake?' checked':'')+'> Не выключать экран</label><p class="set-hint" id="cookWakeStatus"></p>'+cookingBtn('wake','Включить удержание','btn-ghost')+'</section></aside></div>';
   updateCookWakeStatus();updateCookingTimers();
 }
 function timerListHTML(){

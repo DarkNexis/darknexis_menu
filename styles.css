@@ -598,3 +598,46 @@ button.num:hover{background:var(--terra); color:#fff}
 
 /* 5.6.1: public catalog search */
 .vv-result{border-top:1px solid var(--line);padding:10px 0}.vv-result b{display:block}.vv-result .btn{margin-top:4px}.vv-result a{font-size:13px;color:var(--terra)}
+
+/* 5.8 · этапы приготовления */
+.recipe-timing{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:14px 0 6px}
+.recipe-timing>div{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+.recipe-timing small,.recipe-timing strong{display:block;color:var(--ink2);line-height:1.35}
+.recipe-timing small{font-size:12px}
+.recipe-timing strong{font-size:15px;margin-top:3px}
+.timing-caption{font-size:12px;color:var(--ink2);line-height:1.45;margin:6px 0 14px}
+.step-phase{display:block;font-weight:800;font-size:13px;color:var(--terra-dark);margin:14px 0 6px}
+.steps .step-phase{margin:0 0 4px}
+.advanced-content .tools-right .sel{max-width:100%;min-width:0}
+@media(max-width:600px){
+  .recipe-timing{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .advanced-content .tools-right{display:grid;grid-template-columns:1fr 1fr}
+  .advanced-content .tools-right .sel{width:100%;text-overflow:ellipsis}
+  #prepFilter,#sortSel{grid-column:1/-1}
+}
+@media print{.recipe-timing,.step-phase{break-inside:avoid;color:black}}
+
+.panel-head .htxt{min-width:0;overflow-wrap:anywhere}
+.panel-sub .ms{max-width:100%;white-space:normal;line-height:1.55}
+.panel-sub .ms svg{flex:none}
+.tile-time{font-size:12px;line-height:1.5;color:var(--ink2);display:block}
+@media(max-width:600px){
+  .panel[data-recipe] .panel-head{padding:12px 15px 9px}
+  .panel[data-recipe] .panel-sub .ms:last-child{display:none}
+  .panel[data-recipe] .panel-foot{gap:6px;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+  .panel[data-recipe] .panel-foot .btn{font-size:12px;min-height:36px;padding:7px 10px}
+  .panel[data-recipe] .panel-title{font-size:18px;line-height:1.22}
+}
+@media print{
+  body:has(.overlay:last-child [data-recipe]) main,
+  .overlay:has(.panel[data-recipe]) :is(.panel-foot,.close-x,.port-btn){display:none!important}
+  body:has(.overlay:last-child [data-recipe]),.overlay:has(.panel[data-recipe]),
+  .panel[data-recipe],.panel[data-recipe] .panel-body{
+    background:white!important;color:black;overflow:visible!important;height:auto;max-height:none;box-shadow:none
+  }
+  .overlay:last-child:has(.panel[data-recipe]),.overlay:last-child .panel[data-recipe]{
+    display:block!important;position:static;padding:0;width:100%
+  }
+  .panel[data-recipe] .rgrid{display:block}
+  .panel[data-recipe] .steps li{break-inside:avoid}
+}
