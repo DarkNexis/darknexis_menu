@@ -25,36 +25,37 @@
       <div class="brand-mark serif">К</div>
       <div>
         <div class="brand-name">Кулинарная книга</div>
-        <div class="brand-sub" id="brandSub">Мой рацион&nbsp;·&nbsp;издание 5.9</div>
+        <div class="brand-sub" id="brandSub">Мой рацион</div>
       </div>
     </div>
     <nav class="nav-desktop" id="navDesktop"></nav>
     <div class="top-actions">
-      <button class="icon-btn search-toggle" data-action="toggle-search" aria-label="Поиск" id="searchToggleBtn"></button>
-      <button class="icon-btn" data-action="export-recipes" aria-label="Выгрузить рецепты" title="Скачать recipes.js - весь сборник файлом"><span id="expIco"></span></button>
+      <button class="icon-btn" data-action="add-recipe" id="addRecipeBtn" aria-label="Добавить рецепт" title="Добавить рецепт"></button>
       <button class="icon-btn" data-action="open-settings" aria-label="Настройки" id="settingsTopBtn"><span id="setIco"></span></button>
       <button class="btn btn-ghost" data-action="open-tips"><span id="tipsIco"></span><span class="tips-btn-label">Памятки</span></button>
     </div>
-  </div>
-  <div class="searchbar" id="searchbar">
-    <input id="searchInput" type="search" placeholder="Название, номер, ингредиенты или тег…" autocomplete="off">
   </div>
 </header>
 
 <main>
   <section class="view" id="view-recipes">
-    <div class="bookchips" id="bookChips"></div>
-    <div class="simple-tools">
-      <label class="sortlbl"><input type="checkbox" id="availSort"> сперва те, на что хватает запасов</label>
-      <button class="btn btn-soft" data-action="add-recipe" id="addRecipeBtn"></button><button type="button" class="btn btn-soft" data-action="toggle-exclusions" id="quickExclusions" aria-pressed="true" hidden></button>
+    <div class="searchbar" id="searchbar">
+      <label class="catalog-search"><span id="searchIcon"></span><input id="searchInput" type="search" placeholder="Поиск рецептов" aria-label="Название, номер, ингредиент или тег" autocomplete="off"></label>
+      <button class="icon-btn" data-action="filters" id="filtersBtn" aria-controls="filters" aria-expanded="false" aria-label="Фильтры" title="Фильтры"></button>
       <div class="catalog-mode" role="group" aria-label="Вид каталога">
-        <button type="button" data-action="catalog-mode" data-mode="list" aria-pressed="true" class="on">Список</button>
-        <button type="button" data-action="catalog-mode" data-mode="tiles" aria-pressed="false">Плитки</button>
+        <button type="button" data-action="catalog-mode" data-mode="list" aria-label="Список" title="Список" aria-pressed="true" class="on"></button>
+        <button type="button" data-action="catalog-mode" data-mode="tiles" aria-label="Плитки" title="Плитки" aria-pressed="false"></button>
       </div>
     </div>
-    <details class="advanced-filters">
-      <summary id="filterSummary">Дополнительные фильтры</summary>
+    <div class="bookchips" id="bookChips" aria-label="Книги"></div>
+    <div class="catalog-info" id="catalogInfo"></div>
+    <details class="advanced-filters" id="filters">
+      <summary id="filterSummary">Фильтры</summary>
       <div class="advanced-content">
+        <div class="simple-tools">
+          <label class="sortlbl"><input type="checkbox" id="availSort"> Сначала из моих запасов</label>
+          <button type="button" class="btn btn-soft" data-action="toggle-exclusions" id="quickExclusions" aria-pressed="true" hidden></button>
+        </div>
         <div class="tools-right">
           <select class="sel" id="clockFilter" aria-label="Какое время учитывать"><option value="total">Всё время</option><option value="active">Активное время</option><option value="morning">Утром · завтраки</option></select>
           <select class="sel" id="timeFilter" aria-label="Время приготовления"><option value="any">Любое время</option><option value="15">До 15 минут</option><option value="20">До 20 минут</option><option value="30">До 30 минут</option><option value="60">До 60 минут</option></select>
@@ -63,7 +64,7 @@
         </div>
         <div class="simple-tools"><label class="sortlbl"><input type="checkbox" id="batchFilter"> Подходит для готовки на неделю</label><label class="sortlbl"><input type="checkbox" id="onlyAvailable"> Только всё в наличии</label><label class="sortlbl"><input type="checkbox" id="almostAvailable"> До 2 позиций проверить</label></div>
         <details class="advanced-tags"><summary>Теги</summary><div class="tagchips open" id="tagChips"></div></details>
-        <div class="simple-tools"><button class="btn btn-ghost" data-action="reset-filters">Сбросить дополнительные фильтры</button><button class="btn btn-soft" data-action="random" id="randomBtn"></button></div>
+        <div class="simple-tools"><button class="btn btn-ghost" data-action="reset-filters">Сбросить дополнительные фильтры</button><button class="btn btn-soft" data-action="random" id="randomBtn"></button><button class="btn btn-primary" data-action="filters" id="filterApply">Показать</button></div>
       </div>
     </details>
     <div class="grid" id="recipeGrid"></div>
@@ -75,53 +76,57 @@
   </section>
 
   <section class="view" id="view-cook">
-    <div class="view-title serif">Готовлю сейчас</div>
-    <div class="view-sub">Параллельная готовка нескольких блюд, таймеры и контейнеры</div>
+    <div class="cook-dock" id="cookDock" hidden><button data-action="cook-overview" id="cookOverview" hidden>План</button><button data-action="cook-jump" data-target="dishes">Блюда</button><button data-action="cook-jump" data-target="timers" id="cookDockTimer">Таймеры</button></div>
     <div id="cookContent"></div>
   </section>
   <section class="view" id="view-menu">
     <div class="view-title serif">Меню на неделю</div>
     <div class="view-sub" id="menuSub"></div>
-    <div id="weekMenu"></div>
+    <details class="section-fold"><summary>Две готовки в неделю</summary><div id="weekMenu"></div></details>
     <div id="menuList"></div>
+    <details class="section-fold"><summary>Статистика и действия с меню</summary>
     <div class="shop-toolbar" style="margin-top:16px">
       <button class="btn btn-ghost" data-action="open-stats" id="statBtn"></button>
       <button class="btn btn-ghost" data-action="copy-menu" id="copyMenuBtn"></button>
       <button class="btn btn-soft" data-action="collect-menu" id="collectMenuBtn"></button>
       <button class="btn btn-ghost" data-action="print-menu" id="printMenuBtn"></button>
       <button class="btn btn-danger" data-action="clear-menu" id="clearMenuBtn"></button>
-      <span class="cnt" id="menuWeekSum"></span>
-    </div>
+    </div></details>
+    <div id="menuWeekSum"></div>
   </section>
 
   <section class="view" id="view-shop">
-    <div class="view-title serif">Список покупок</div>
-    <div class="view-sub" id="shopSub"></div>
-    <div id="weekShop"></div>
-    <div class="addrow">
-      <input id="manualItem" type="text" placeholder="Добавить свою позицию, например: свечи для торта...">
+    <div class="page-head"><div class="view-title serif">Покупки</div><span class="cnt" id="shopProgress"></span>
+      <button class="icon-btn" data-action="reveal" aria-controls="manualAdd" aria-label="Добавить позицию" aria-expanded="false">+</button>
+      <button class="icon-btn" data-action="reveal" aria-controls="shopTools" aria-label="Действия с покупками" aria-expanded="false">•••</button>
+    </div>
+    <div class="addrow" id="manualAdd" hidden>
+      <input id="manualItem" type="text" placeholder="Своя позиция" aria-label="Своя позиция">
       <button class="btn btn-primary" data-action="add-manual" id="addManualBtn"></button>
     </div>
-    <div class="shop-toolbar">
-      <button class="btn btn-soft" data-action="toggle-stock-filter" id="stockFilterBtn"></button>
-      <button class="btn btn-ghost" data-action="copy-shop" id="copyShopBtn"></button>
-      <button class="btn btn-ghost" data-action="print-shop" id="printShopBtn"></button>
-      <button class="btn btn-danger" data-action="clear-done" id="clearDoneBtn"></button>
-      <span class="cnt" id="shopProgress"></span>
+    <div id="shopTools" hidden>
+      <div class="shop-toolbar">
+        <button class="btn btn-ghost" data-action="copy-shop" id="copyShopBtn"></button>
+        <button class="btn btn-ghost" data-action="print-shop" id="printShopBtn"></button>
+        <button class="btn btn-danger" data-action="clear-done" id="clearDoneBtn"></button>
+      </div>
+      <div class="view-sub" id="shopSub"></div>
     </div>
+    <div id="weekShop"></div>
+    <button class="btn btn-soft" data-action="toggle-stock-filter" id="stockFilterBtn"></button>
     <div id="shopList"></div>
     <div class="shop-note" id="shopNote"></div>
   </section>
 
   <section class="view" id="view-stock">
-    <div class="view-title serif">Мои запасы</div>
-    <div class="view-sub">Отмечай, что есть дома - приложение подскажет, какие рецепты можно готовить прямо сейчас, а список соберётся в отчёт для чата</div>
+    <div class="page-head"><div class="view-title serif">Мои запасы</div>
+      <button class="icon-btn" data-action="reveal" aria-controls="stockAdd" aria-label="Добавить свой продукт" aria-expanded="false">+</button></div>
     <div class="stock-toolbar">
       <input id="stockSearch" type="search" placeholder="Найти продукт...">
       <div class="stock-stats" id="stockStats"></div>
     </div>
-    <div class="addrow" style="margin-bottom:14px">
-      <input id="customStockName" type="text" placeholder="Свой продукт, например: Фарш говяжий...">
+    <div class="addrow" id="stockAdd" hidden>
+      <input id="customStockName" type="text" placeholder="Название продукта" aria-label="Название продукта">
       <button class="btn btn-primary" data-action="add-custom-stock" id="addStockBtn"></button>
     </div>
     <div id="stockList"></div>
@@ -133,8 +138,6 @@
   </section>
 </main>
 
-<button class="cook-return" id="cookReturn" data-action="go" data-view="cook" hidden></button>
-<div class="cook-dock" id="cookDock" hidden><button data-action="cook-overview" id="cookOverview" hidden>План</button><button data-action="cook-jump" data-target="dishes">Блюда</button><button data-action="cook-jump" data-target="timers" id="cookDockTimer">Таймеры</button></div>
 <nav class="bottomnav"><div class="bn-in" id="bottomNav"></div></nav>
 
 <div class="modal-root" id="modalRoot"></div>
