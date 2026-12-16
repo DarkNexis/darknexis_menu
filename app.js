@@ -77,9 +77,17 @@ function I(name, size){
 
 /* ---------- константы данных ---------- */
 const SEED = DATA;
-const APP_VERSION = '5.12';
+const APP_VERSION = '5.13';
 const PLAIN_POTATO_PHOTO = {"file": "images/recipes/osn-39-base.webp", "rev": "7d7712b5", "signature": "3b044b7a"};
 const RECIPE_PHOTOS = Object.freeze({
+  "Д-18": {"file": "images/recipes/des-18.webp", "rev": "b2a9a2e1", "signature": "6fd9fd4e"},
+  "Д-19": {"file": "images/recipes/des-19.webp", "rev": "eaadff86", "signature": "babcf24e"},
+  "Д-20": {"file": "images/recipes/des-20.webp", "rev": "95accf60", "signature": "56eb650a"},
+  "Д-21": {"file": "images/recipes/des-21.webp", "rev": "2c40e19b", "signature": "b2bc77cb"},
+  "Д-22": {"file": "images/recipes/des-22.webp", "rev": "beed1bf2", "signature": "87d20dca"},
+  "Д-23": {"file": "images/recipes/des-23.webp", "rev": "995c80ff", "signature": "e128f801"},
+  "Д-24": {"file": "images/recipes/des-24.webp", "rev": "ee5d017e", "signature": "e2a52eaa"},
+  "Д-25": {"file": "images/recipes/des-25.webp", "rev": "886d1782", "signature": "66ac403f"},
   "С-09": {"file": "images/recipes/sauce-09.webp", "rev": "5cc1197e", "signature": "08e4764f"},
   "С-10": {"file": "images/recipes/sauce-10.webp", "rev": "8835cb1b", "signature": "4ab30117"},
 
@@ -1160,16 +1168,83 @@ function servingRecipe(num,key){
 }
 function forMeal(dish){return servingRecipe(dish.n,dish.sauce);}
 function sameServing(a,b){return !!a&&!!b&&a.num===b.num&&(a.sauceKey||'')===(b.sauceKey||'');}
+// Число коржей, размеры формы и выход зависят от технологии, а не только от веса.
+// Время для фильтра задано по верхней границе, включая охлаждение.
+const FESTIVE = {
+  'Д-18':['11-15 ч','80-100 мин',8],
+  'Д-19':['1 ч 30 мин','15 мин',2],
+  'Д-20':['9-13 ч','35-45 мин',10],
+  'Д-21':['1 ч 45 мин','30-40 мин',10],
+  'Д-22':['2 ч 30 мин','25 мин',10],
+  'Д-23':['3-4 ч','45-55 мин',10],
+  'Д-24':['35-45 мин','15 мин',2],
+  'Д-25':['2 ч 15 мин','35 мин',10]
+};
+function festiveRecipe(r){
+  if(!r||r.custom||!Object.hasOwn(FESTIVE,r.num)||!Array.isArray(r.ingredients)||!Array.isArray(r.steps))return false;
+  return r.portionsBase===FESTIVE[r.num][2]&&recipePhotoSignature(r)===RECIPE_PHOTOS[r.num].signature;
+}
+function dessertTimes(r,p){
+  return r.num==='Д-18'&&p<=2?['9-13 ч','45-55 мин']:FESTIVE[r.num];
+}
+function dessertTimingHTML(r,p){
+  const [total,active]=dessertTimes(r,p);
+  return '<div class="recipe-timing"><div><small>Работа руками</small><strong>'+active+
+    '</strong></div><div><small>До подачи</small><strong>'+total+'</strong></div></div>'+
+    '<p class="timing-caption">Включены ожидание и охлаждение. Оценка для '+(r.num==='Д-18'&&p<=2?'двух пирожных':'базового объёма')+'. Дополнительные партии займут больше времени.</p>';
+}
+function dessertHint(r,p){
+  const n=Math.max(1,Math.round(p)),runs=Math.ceil(p/10);
+  const pieces=(count,forms)=>count+' '+quantityNoun(count,forms);
+  const fraction=p!==n?' Для дробного выхода продукты пересчитаны по весу. Изделия лучше готовить целиком.':'';
+  let msg='';
+  switch(r.num){
+    case 'Д-18':
+      msg=p<6?pieces(n,['пирожное','пирожных','пирожных'])+' по 4 слоя.':
+        pieces(n,['корж','коржа','коржей'])+' по 18-19 см. '+pieces(Math.ceil(n/10),['торт','торта','тортов'])+'.';
+      break;
+    case 'Д-19': msg=pieces(n,['стакан','стакана','стаканов'])+' по 180-220 мл.'; break;
+    case 'Д-20': msg='Формы по 1,8 л · '+runs+' шт. Распредели поровну, оставь место под крышку. Для малой порции возьми стаканы.';break;
+    case 'Д-21': msg=pieces(n,['формочка','формочки','формочек'])+' с дном 4 см.';break;
+    case 'Д-22': msg='Площадь дна на весь объём около '+quantityNumber(40*p)+' см². Для формы 20 × 20 см заходов: '+runs+'. Держи слой около 2 см, при малой порции возьми меньшую форму.';break;
+    case 'Д-23': msg=pieces(n,['булочка','булочки','булочек'])+'. До 10 за раз с зазорами 3-4 см. Если тесно, раздели на партии.';break;
+    case 'Д-24': msg='Груши в один слой. При необходимости вари партиями.';break;
+    case 'Д-25': msg=pieces(Math.round(p*2),['печенье','печенья','печений'])+'. По 10 на противень. Число заходов - '+Math.ceil(p/5)+'. Оставляй зазоры 5 см.';break;
+  }
+  const eggs=r.ingredients.find(i=>i.n==='Яйца куриные С1');
+  const count=eggs?parseFloat(eggs.a)*p/r.portionsBase:0;
+  if(count)msg+=' Размешай и отвесь '+quantityNumber(count*50)+' г яйца без скорлупы.';
+  if(['Д-22','Д-23','Д-25'].includes(r.num)&&p!==r.portionsBase)msg+=' Время выпечки указано на один заход.';
+  return '<div class="pkg-hint">'+esc(msg+fraction)+'</div>';
+}
+function dessertSteps(r,p,steps){
+  const n=Math.max(1,Math.round(p));
+  if(r.num==='Д-18'){
+    steps[2]='Раздели тесто на равные части ('+n+' шт.), прикрой. Раскатывай по кругу 20-21 см, наколи вилкой. Сверь с плоским дном сковороды.';
+    if(p<6){
+      steps[2]+=' Если дно меньше 20 см, из каждой части сделай четыре маленьких коржа по 8-9 см.';
+      steps[4]='Из каждого тёплого большого коржа вырежи стаканом 4 круга по 7,5 см, из маленького - один. Сначала наметь все кружки. Остуди, обрезки измельчи.';
+      steps[5]='Собери пирожные по 4 коржа. На каждую прослойку положи около 18 г крема. Остатком обмажь верх и бока, покрой крошкой. Накрой и охлади 8-12 часов.';
+    }else if(n>10)steps[5]='Распредели коржи поровну между тортами ('+Math.ceil(n/10)+' шт.), разница в один слой допустима. '+steps[5].replace('Собери торт на подложке','Собирай на отдельных подложках');
+  }
+  if(r.num==='Д-23'){
+    const rolls=Math.ceil(n/10);
+    const shape=rolls===1?'Раскатай прямоугольник '+(4*n)+' × 30 см.':
+      'Раздели тесто на рулеты ('+rolls+' шт.). На каждую булочку отведи 4 см длины, глубина пласта 30 см. Всего нужно '+(4*n)+' см длины.';
+    steps[2]=steps[2].replace('Раскатай прямоугольник 40 × 30 см.',shape);
+  }
+}
+
 function verifiedDish(r){
-  if(!r||r.custom||!Object.hasOwn(REVIEWED_59,r.num))return null;
+  if(!r||r.custom||(!Object.hasOwn(REVIEWED_59,r.num)&&!Object.hasOwn(FESTIVE,r.num)))return null;
   const item=verifiedDishes.get(r.num+'|'+recipePhotoSignature(r));
   return item&&r.portionsBase===item.recipe.portionsBase?item:null;
 }
 // В этих строках меняется только масса. Минуты, толщина, температура и число слоёв постоянны.
 function indexReviewed(r){
-  const rule=(s='')=>({h:quantityHash(s),q:quantityTokens(s).flatMap((t,i)=>
+  const rule=(s='',fixed=false)=>({h:quantityHash(s),q:fixed?[]:quantityTokens(s).flatMap((t,i)=>
     /^\s*(г|мл)(?=[\s),.]|$)/u.test(s.slice(t.index+t[0].length))?[[i,t[0]]]:[])});
-  const entry={i:ingredientQuantityKey(r),steps:r.steps.map(s=>rule(s)),intro:rule(r.intro),notes:rule(r.notes)};
+  const entry={i:ingredientQuantityKey(r),steps:r.steps.map((s,i)=>rule(s,r.num==='Д-21'||(r.num==='Д-25'&&i===2))),intro:rule(r.intro),notes:rule(r.notes)};
   verifiedDishes.set(r.num+'|'+recipePhotoSignature(r),{recipe:r,entry});
 }
 function assembleDish(r,key,source){
@@ -1241,6 +1316,10 @@ function assembleDish(r,key,source){
   return out;
 }
 function registerServings(){
+  for(const r of SEED.recipes)if(festiveRecipe(r)){
+    // Масса на одну конфету и одно печенье не меняется вместе с числом порций.
+    indexReviewed(r);
+  }
   const source=new Map(SEED.recipes.filter(r=>Object.hasOwn(REVIEWED_59,r.num)&&recipeSeedHash(r)===REVIEWED_59[r.num]).map(r=>[r.num,r]));
   for(const r of source.values()){
     const plan=SERVING[r.num];
@@ -1377,6 +1456,9 @@ function scaledRecipeInstructions(r,p){
   const newMacros=r.audit57?.status==='recalculated'||String(r.kbjuNote||'').startsWith('Оценка 5.7');
   const noteText=newMacros?notes.text.replace(/фарш птицы 7%/g,'фарш индейки (оценка по этикетке)'):notes.text;
   const steps=stepResults.map(x=>x.text);
+  if(festiveRecipe(r)){
+    dessertSteps(r,p,steps);
+  }
   panStepHint(r,p,steps);
   return {steps,notes:noteText,intro:intro.text,warning};
 }
@@ -1502,6 +1584,10 @@ function stageVolumes(r,p){
   return layers.map(x=>fryingStage(r,scale,x)).filter(Boolean).concat(stages);
 }
 function serviceTime(r,p,stages=stageVolumes(r,p)){
+  if(festiveRecipe(r)){
+    const mini=r.num==='Д-18'&&p<=2,high=mini?780:r.timeTotal;
+    return {high,low:high,first:0,extra:0,active:mini?55:r.timeActive,prep:0};
+  }
   const scale=p/(r.portionsBase||1),full=stages.filter(x=>x.mass);
   const prep=full.length?Math.max(0,Math.ceil(scale-1))*5:0;
   const extra=stages.reduce((s,x)=>s+x.extraMinutes,prep);
@@ -1517,6 +1603,10 @@ function serviceTime(r,p,stages=stageVolumes(r,p)){
 }
 function timeRange(a,b){return (a===b?'около '+b:a+'-'+b)+' мин';}
 function timePreview(r,p){
+  if(festiveRecipe(r)){
+    const [total,active]=dessertTimes(r,p);
+    return '<div class="service-time"><b>Работа · '+active+'</b><span>До подачи · '+total+'</span></div>';
+  }
   if(!r.timeTotal)return '';
   const stages=stageVolumes(r,p),{low,high,first,extra}=serviceTime(r,p,stages);
   if(!extra&&low===high)return '';
@@ -1550,6 +1640,7 @@ function batchAdviceHTML(r,p){
   return '<details class="batch-advice"><summary>'+esc(title)+'</summary><p>'+esc(note+(String(r.num).startsWith('С-')?' Для холодного соуса соблюдай срок из рецепта.':store))+'</p></details>';
 }
 function capacityHTML(r,p){
+  if(festiveRecipe(r))return dessertHint(r,p);
   const stages=stageVolumes(r,p),flag=stages.some(x=>x.level==='danger')?'danger':stages.some(x=>x.level==='warn')?'warn':'ok';
   const layer=/пицца|бургер|тако|кармашк|шницел|кацу|стейк|кесадиль/i.test(r.title);
   const layerHint=layer?'<p class="set-hint">Готовь изделия по одному или свободным слоем; площадь дна важнее общего объёма.</p>':'';
@@ -1690,7 +1781,7 @@ function productSummary57(name){
 function nutritionAuditHTML(r){
   const x=r.audit57;
   if(!x||r.custom||!Array.isArray(x.missing)||!Array.isArray(x.flags)||!Array.isArray(x.estimated)||!Array.isArray(x.omitted))return '';
-  return '<details class="cost-box"><summary>'+esc(x.status==='recalculated'?'КБЖУ: оценка '+(x.edition==='5.9'?'5.9':x.edition==='5.8'?'5.8':'5.7'):'КБЖУ: прежняя оценка (неполный аудит)')+'</summary><p class="set-hint">'+esc((x.status==='recalculated'?'Оценка по ингредиентам. Этикетка и фактический выход могут отличаться.':'Старое значение сохранено: недостаточно данных для полного пересчёта.')+' Замена цены/артикула в запасах не пересчитывает сохранённые КБЖУ рецептов автоматически.')+'</p>'+(x.missing.length?'<p class="set-hint">Не хватает: '+esc(x.missing.join('; '))+'</p>':'')+(x.estimated.length?'<p class="set-hint">Оценочные данные: '+esc(x.estimated.join('; '))+'</p>':'')+(x.omitted.length?'<p class="set-hint">Не учтено без точного веса: '+esc(x.omitted.join('; '))+'</p>':'')+x.flags.map(n=>'<p class="set-hint">'+esc(n)+'</p>').join('')+'</details>';
+  return '<details class="cost-box"><summary>'+esc(x.status==='recalculated'?'КБЖУ: оценка '+(x.edition==='5.10'?'5.10':x.edition==='5.9'?'5.9':x.edition==='5.8'?'5.8':'5.7'):'КБЖУ: прежняя оценка (неполный аудит)')+'</summary><p class="set-hint">'+esc((x.status==='recalculated'?'Оценка по ингредиентам. Этикетка и фактический выход могут отличаться.':'Старое значение сохранено: недостаточно данных для полного пересчёта.')+' Замена цены/артикула в запасах не пересчитывает сохранённые КБЖУ рецептов автоматически.')+'</p>'+(x.missing.length?'<p class="set-hint">Не хватает: '+esc(x.missing.join('; '))+'</p>':'')+(x.estimated.length?'<p class="set-hint">Оценочные данные: '+esc(x.estimated.join('; '))+'</p>':'')+(x.omitted.length?'<p class="set-hint">Не учтено без точного веса: '+esc(x.omitted.join('; '))+'</p>':'')+x.flags.map(n=>'<p class="set-hint">'+esc(n)+'</p>').join('')+'</details>';
 }
 
 function amountForPrice(raw,unit,name,priceRecord=null){
@@ -1864,6 +1955,7 @@ function applyPriceImport(){
   }catch(e){toast('Некорректный JSON: проверь названия, цену, количество и единицу');}
 }
 function storageRule(r){
+  if(festiveRecipe(r))return {hours:24,kind:r.num==='Д-24'?'frozen':'cold',reviewed:true,rice:false};
   const ref=STORAGE_56[r.num],signature=recipePhotoSignature(r);
   const checked=verifiedDish(r);
   if(checked&&['С-09','С-10'].includes(r.num))return {hours:24,kind:'cold',reviewed:true,rice:false};
@@ -1912,7 +2004,9 @@ function migrateState(d){
     const num=e.n||e.num,group=variations.get(num);
     if(!group)return;
     if(group.has(e.sauce))return;
-    e.sauce=sauces[num]||(num==='О-39'&&d.seedVersion!==SEED.version?'cheese':SERVING[num].standard);
+    // До сборника 5.9 единственным вариантом О-39 был сырный соус.
+    const oldPotato=num==='О-39'&&(!d.seedVersion||/^([1-4]\.|5\.[0-8](?:\.|$))/.test(d.seedVersion));
+    e.sauce=sauces[num]||(oldPotato?'cheese':SERVING[num].standard);
   };
   for(const e of d.shopExtra||[])if(e)pin(e);
   d.week=weekSettings(d.week);
@@ -2158,11 +2252,13 @@ function readyBase(r){
   return r.ingredients.some(i=>/^(Готовое запеченное филе грудки|Домашние сырники)/.test(ingredientStockName(i.n)||i.n));
 }
 function shortClock(r){
+  if(festiveRecipe(r))return F.clock==='active'?'Активно '+FESTIVE[r.num][1]:FESTIVE[r.num][0];
   const morning=hasEvening(r);
   const label=F.clock==='active' && r.timeActive ? 'Активно '+r.timeActive : morning ? 'Утром '+r.timeMorning : r.timeTotal;
   return esc(label)+NBSP+'мин'+(morning?' · с вечера':r.overnight?' · за ночь':readyBase(r)?' · из готового':'');
 }
-function timingHTML(r){
+function timingHTML(r,p=r.portionsBase){
+  if(festiveRecipe(r))return dessertTimingHTML(r,p);
   if(!r.timeTotal)return '';
   const row=(title,value)=>'<div><small>'+title+'</small><strong>'+esc(value)+NBSP+'мин</strong></div>';
   const split=hasEvening(r);
@@ -2198,7 +2294,8 @@ function filtered(){
     if(F.book !== 'all' && r.book !== F.book) return false;
     const duration=clockMinutes(r);
     if(F.clock==='morning' && r.book!=='zav' && !hasEvening(r))return false;
-    if(F.prep==='night' && !hasEvening(r))return false;
+    if(F.prep==='night' && !hasEvening(r) && !(festiveRecipe(r)&&r.tags.includes('накануне')))return false;
+    if(F.prep==='festive'&&!r.tags.includes('Для праздника'))return false;
     if(F.prep==='dinner'&&(!['osn','paket'].includes(r.book)||!r.timeTotal||r.timeTotal>30))return false;
     if((F.prep==='now'||F.prep==='dinner') && (hasEvening(r)||r.overnight||readyBase(r)||r.tags.includes('накануне')))return false;
     if(F.time!=='any' && (!duration || duration>+F.time))return false;
@@ -2565,6 +2662,7 @@ function openRecipeModal(num,meal=null,port=null){
             '<input type="number" step="any" min="0.5" max="100" inputmode="decimal" class="port-val" id="portVal" aria-label="Количество порций">' +
             '<button class="port-btn" data-action="port-inc" aria-label="Больше">'+I('plus',13)+'</button>' +
             '<span class="port-base">В рецепте <br>'+esc(r.portionsText)+'</span></div>' +
+          (festiveRecipe(r)&&['Д-18','Д-21'].includes(r.num)?'<div class="dessert-presets"><button class="tchip" data-action="port-preset" data-p="2">На двоих</button><button class="tchip" data-action="port-preset" data-p="'+r.portionsBase+'">На '+r.portionsBase+' порций</button></div>':'')+
           (primaryMeat(r)?'<details class="fold"><summary>Рассчитать по весу</summary><div id="weightWrap"></div></details>':'')+
           sauceLine(r,'detail')+'<div id="recipeForecast" aria-live="polite"></div><div id="recipeAlerts"></div>' +
           '<div class="sect-h">Ингредиенты</div><div id="ingsWrap"></div>' +
@@ -2585,7 +2683,7 @@ function openRecipeModal(num,meal=null,port=null){
           '<div class="port-total" id="portTotal"></div>' +
           '<div id="pkgWrap"></div></details>'+
           '<details class="fold"><summary>Инвентарь, время и хранение</summary>'+
-          timingHTML(r)+storageHTML(r)+
+          '<div id="recipeTime">'+timingHTML(r)+'</div>'+storageHTML(r)+
           (av.mapped || av.unlinked.length ? '<div class="kbju-note" style="margin-top:9px">Запасы: зелёная точка - есть, жёлтая - мало, красная - нет, серая - не отмечено. «Не привязан» означает отсутствие связи с каталогом.</div>' : '') +
           '<div class="sect-h">Инвентарь</div><div class="inv-line">'+I('chef',15)+esc(r.inventory)+'</div>' +
           (tags ? '<div class="tagline">'+tags+'</div>' : '') +
@@ -2609,10 +2707,19 @@ function renderModalScale(r){
   const iw = panel.querySelector('#ingsWrap'), pw = panel.querySelector('#pkgWrap');
   if(!pv) return;
   pv.value = p;
-  const forecast=timePreview(r,p);
+  const festive=festiveRecipe(r);
+  if(festive){
+    panel.querySelector('#recipeTime').innerHTML=timingHTML(r,p);
+    panel.querySelectorAll('[data-action="port-preset"]').forEach(el=>{
+      el.classList.toggle('active',+el.dataset.p===p);
+      el.setAttribute('aria-pressed',String(+el.dataset.p===p));
+    });
+  }
+  const forecast=festive?'':timePreview(r,p);
   panel.querySelector('#recipeForecast').innerHTML=forecast;
   if(!hasEvening(r))panel.querySelector('.overview-meta span').innerHTML=I('clock',14)+
-    (forecast?'Активно ~'+serviceTime(r,p).active+' мин':esc(r.timeText));
+    (festive?'До подачи '+dessertTimes(r,p)[0]+' · работа '+dessertTimes(r,p)[1]:
+      forecast?'Активно ~'+serviceTime(r,p).active+' мин':esc(r.timeText));
   const weightWrap=panel.querySelector('#weightWrap');if(weightWrap)weightWrap.innerHTML=weightControlHTML(r,p,'modal');
   const scale = p / (r.portionsBase || 1);
   pt.innerHTML = 'Итого на ' + quantityNumber(p) + NBSP + pluralPort(p) + ': <b>' + fmtN(r.kbju.k * p) + '</b>' + NBSP + 'ккал' + DOT + 'Б ' + fmtN(r.kbju.p * p) + DOT + 'Ж ' + fmtN(r.kbju.f * p) + DOT + 'У ' + fmtN(r.kbju.c * p);
@@ -4140,7 +4247,7 @@ document.addEventListener('click', e => {
       if(r)openModal('<div class="panel small photo-zoom"><div class="panel-head"><div class="htxt panel-title">'+esc(r.title)+'</div><button data-action="close" aria-label="Закрыть" class="close-x">'+I('x',18)+'</button></div><div class="panel-body">'+recipePhoto(r,'detail')+'</div></div>',{center:true});
       break;
     }
-    case 'port-inc': case 'port-dec': {
+    case 'port-preset': case 'port-inc': case 'port-dec': {
       const panel = el.closest('.panel[data-recipe]');
       if(!panel) break;
       const num = panel.dataset.recipe;
@@ -4148,6 +4255,7 @@ document.addEventListener('click', e => {
       if(!r) break;
       const base = r.portionsBase || 1;
       let p = ((MODAL_PORT && MODAL_PORT.num === num) ? MODAL_PORT.p : base) + (a === 'port-inc' ? 1 : -1);
+      if(a==='port-preset')p=portionNumber(el.dataset.p,base);
       MODAL_PORT = {...MODAL_PORT,num: num, p: Math.max(.5, Math.min(100, p))};
       renderModalScale(r);
       break;
@@ -4724,7 +4832,8 @@ function checkedPlanSteps(r){
 function planJob(d){
   const r=d.recipe,stages=stageVolumes(r,d.p),gear=cookwareFor(r,stages);
   const {extra,high:duration,active}=serviceTime(r,d.p,stages),batches=Math.max(1,...stages.map(x=>x.batches));
-  const separate=hasEvening(r)||r.overnight||!r.timeTotal||!r.steps.length;
+  const separate=hasEvening(r)||r.overnight||!r.timeTotal||!r.steps.length||
+    (festiveRecipe(r)&&['Д-18','Д-20'].includes(r.num));
   const reviewed=checkedPlanSteps(r);
   const pause=reviewed&&Object.hasOwn(WAIT_WINDOWS,r.num)?WAIT_WINDOWS[r.num]:null;
   const gap=separate||!r.timeActive||!pause?0:Math.max(0,Math.min(pause[1],duration-active));
@@ -4784,7 +4893,7 @@ function planEventHTML({job:j,at,from,to},texts){
   if(j.extra)hints.push('до '+j.batches+' партий, учтено +'+j.extra+' мин');
   if(j.checkSize)hints.push('проверь вместимость');
   if(readyBase(r))hints.push('нужна готовая основа');
-  if(j.separate)hints.push(hasEvening(r)||r.overnight?'с ночной паузой':'не задано время');
+  if(j.separate)hints.push(festiveRecipe(r)?'с длительной пропиткой':hasEvening(r)||r.overnight?'с ночной паузой':'не задано время');
   if(j.uncertain&&!j.separate)hints.push('по очереди, данные неполные');
   const actual=texts.get(d.id);
   let steps='';
@@ -5143,7 +5252,7 @@ function renderCooking(){
   wrap.dataset.active=d.id;
   const cap=capacityHTML(r,d.p),alert=/capacity-warn|capacity-danger|pkg-hint/.test(cap);
   const portion='<label class="cook-port">Порций <input type="number" inputmode="decimal" min="0.5" max="100" step="any" data-cook-field="portions" data-id="'+esc(d.id)+'" value="'+d.p+'"></label>';
-  const settings=portion+weightControlHTML(r,d.p,'cook',d.id)+'<p class="set-hint">'+esc(r.inventory)+'</p>'+timingHTML(r)+
+  const settings=portion+weightControlHTML(r,d.p,'cook',d.id)+'<p class="set-hint">'+esc(r.inventory)+'</p>'+timingHTML(r,d.p)+
     (alert?'':cap)+packHintsHTML(r,d.p)+costDetailHTML(r,d.p)+
     '<p class="set-hint">КБЖУ на весь объём: '+macros(Object.fromEntries(Object.entries(r.kbju).map(([k,v])=>[k,v*d.p])))+(r.kbjuNote?' · '+esc(r.kbjuNote):'')+'</p>';
   const accord=(id,title,body)=>'<details class="fold" id="'+id+'"'+(scopes.has(id)&&same?' open':'')+'><summary>'+title+'</summary>'+body+'</details>';

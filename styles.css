@@ -933,3 +933,7 @@ input.port-val{width:55px;min-width:0;min-height:40px;background:transparent;bor
 .serving-menu select{min-height:40px}
 @media(max-width:480px){.serving-line select[data-share]{flex:1 0 100%;font-size:16px}.serving-line select{max-width:100%}}
 @media print{.serving-line select{border:0;appearance:none;color:#222;background:white}.service-time b{color:#222}}
+
+.dessert-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.dessert-presets .tchip{min-height:40px;font-size:14px}
+@media print{.dessert-presets{display:none}}
